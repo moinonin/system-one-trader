@@ -147,8 +147,9 @@ The spec's eight phases (§21) are expanded into **14 sprints**. The frontend is
 | 17 | Pluggable feature schemas + teacher distillation (generalization, advanced) | new | 16 |
 | 18 | Distributed-user operational hardening (generalization) | new | 12 |
 | 19 | Reporting & observability: unified CLI output rendering | [docs/reporting.md](reporting.md) | 12 |
+| 20 | Backtesting replay & reconciliation (forecast engine, built backwards from the live ledger) | new | 19 |
 
-Sprints 15, 16, and 18 are independent of Sprint 14 (no API dependency) and may run before it. Sprint 17 depends on 16. Sprint 19 (reporting) is also independent and shipped alongside 15–18.
+Sprints 15, 16, and 18 are independent of Sprint 14 (no API dependency) and may run before it. Sprint 17 depends on 16. Sprint 19 (reporting) is also independent and shipped alongside 15–18. **Sprint 20 is next in execution order, ahead of Sprint 14**; it depends on 19 (uses the output renderer) and shares no dependency with 14–18.
 
 **Critical path:** 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 12 → 13 → 14.
 
@@ -764,6 +765,111 @@ s1 notify test         [--channel webhook|telegram] [--json]
 
 ---
 
+## Sprint 20 — Backtesting replay & reconciliation (forecast engine)
+
+**Philosophy — build the engine backwards.** A backtester is only useful for
+forecasting if it is first *proven* to reproduce reality. This sprint develops
+the engine in reverse: it must consume the trader's own historical trades and
+regenerate the recorded net total PnL to the cent. Only then does its
+forecasting mode earn any credibility. A user who has never traded can
+hand the engine their own (or the operator's) ledger and get a cost-accurate
+reconciliation before trusting any forward projection.
+
+**Motivation (observed):**
+
+- Sprint 11 shipped `s1 backtest run|matrix|compare|report` (single-symbol,
+  model-in-the-loop) but its accounting (`simulator.py`) has never been proven
+  byte-identical to the live loop's `net = gross - open_fee_share - close_fee`
+  (`src/system1/trading/loop.py:880`).
+- The live paper ledger `data/system1.db` accumulates reconciliation corpus as
+  the trader runs (19 trades at sprint-writing time).
+- Freqtrade-format ledgers (`docs/tradesv3rotichUSDT10.sqlite` — 302 trades,
+  `docs/tradesv3binance.sqlite` — 747) already drive calibration; they are the
+  *generic* import format external traders bring.
+
+**Two tiers (agreed contract):**
+
+- **Tier A — fill-level reconciliation (the proof).** Replay *recorded fills*
+  from a ledger through the simulator's accounting and require the net total
+  PnL to match the ledger's to the cent. No model, no candles, no lookahead:
+  the replay reads only entry/exit prices, quantity, fees, and direction
+  already on the trade rows.
+- **Tier B — decision-level forecasting (the payoff).** Re-run the model over
+  historical candles with the same gates the loop uses and produce a forward
+  forecast report with statistical tolerance bands. Explicitly in-sample;
+  never claims held-out performance.
+
+**Deliverables:**
+
+1. **Shared accounting module** — `src/system1/execution/accounting.py`:
+   extract the loop's fill/net primitives (`open_fee`, `close_fee`,
+   slipped fill price, `net = gross - open_fee_share - close_fee`) into one
+   module consumed by *both* `trading/loop.py` and the replay engine, so
+   "mirror the trader" is structural, not aspirational. `loop.py` switches to
+   it behind the existing test suite (behaviour byte-identical; safe because
+   the running trader only picks the change up on restart).
+2. **Ledger adapters** — `src/system1/backtesting/ledgers.py`:
+   `System1LedgerAdapter` (reads `trades`/`orders` from `data/system1.db`,
+   read-only SQLite URI) and `FreqtradeLedgerAdapter` (Freqtrade sqlite:
+   `open_rate`/`close_rate`/`fee_open`/`fee_close`/`amount`). Both emit
+   `RecordedTrade` records. **Point-in-time rule:** adapters use recorded
+   fill prices only — never `max_rate`/`min_rate` (whole-hold excursions are
+   post-close knowledge; see REBUTTAL.md).
+3. **Replay engine** — `src/system1/backtesting/replay.py`:
+   `ReplayEngine.replay(trades) -> ReconciliationReport` with per-trade
+   replayed net, absolute/relative delta, and ledger-level summary (total
+   recorded vs replayed net, max/mean |delta|, fee-drag bps, PASS/FAIL at
+   tolerance, default 0.01 USDT).
+4. **Cost-model calibration** — reconciliation against *foreign* ledgers
+   (different fee/slippage reality) reports realized cost bps vs the model's
+   5.5 taker + 2 slippage and emits `cost_model.json`; Tier B consumes it so
+   forecasts use measured costs, not assumed ones.
+5. **Tier B forecast** — extend `BacktestEngine` to multi-symbol portfolio
+   replay with one shared balance, position-head exits (HOLD/EXIT/REDUCE/
+   INCREASE + `min_hold` grace parity), stop/TP via candle touch with the
+   loop's distance math, risk gates via the same `RiskEngine`, optional
+   funding per symbol (default 0, flagged in the report). Output: expected
+   trades/period, WR, PF, net PnL with bootstrap CI, cost breakdown
+   (fees/slippage/funding), sensitivity to ±1 bps cost error. Every report
+   carries the in-sample caveat and states no held-out split.
+6. **CLI** (Sprint 19 renderer, `--format table|json|csv`):
+   - `s1 backtest reconcile --ledger data/system1.db [--tolerance 0.01]` —
+     Tier A report; non-zero exit on FAIL.
+   - `s1 backtest forecast --symbols ... --timeframe 15m --start ... --end ...
+     --stake ... [--cost-model cost_model.json] [--report out.md]` — Tier B.
+
+**Files to create/modify:** `src/system1/execution/accounting.py` (new),
+`trading/loop.py` (consume accounting), `backtesting/ledgers.py` (new),
+`backtesting/replay.py` (new), `backtesting/engine.py` (multi-symbol + funding),
+`backtesting/simulator.py` (route through accounting), `services/backtest_service.py`,
+`cli/backtest.py` (two commands), `tests/backtesting/` (adapters, replay parity,
+forecast smoke), `TRADER_ENG_SPEC.md` §9 (accounting module + replay contract).
+
+**Acceptance criteria:**
+
+- `s1 backtest reconcile --ledger data/system1.db` prints PASS with total net
+  delta 0.00 at default tolerance; every per-trade |delta| ≤ 0.01 USDT.
+- Freqtrade ledgers reconcile on prices/quantities; fee deltas surface as
+  cost-model calibration (reported, not failures).
+- A seeded fixture ledger with a known hand-computed net reconciles exactly
+  (unit-level proof of the shared accounting module).
+- `s1 backtest forecast` runs multi-symbol over cached candles with model
+  gates; the report shows CI + cost breakdown + in-sample caveat.
+- Regression: full loop test suite stays green after the accounting extraction.
+- No command in this sprint touches the running trader's DB write path.
+
+**Definition of done:**
+
+```
+- [ ] s1 backtest reconcile + s1 backtest forecast exist and match this guide's command table
+- [ ] pytest green, including new tests for adapters, replay parity, forecast smoke
+- [ ] system1.db reconciliation PASS at 0.01 tolerance (evidence in docs/reports/sprint-20.md)
+- [ ] No CLI import reachable from core/domain packages
+- [ ] Phase report written to docs/reports/sprint-20.md
+```
+
+---
+
 ## 4. Command reference
 
 The canonical CLI surface. `s1 <group> --help` must match this table at all times.
@@ -810,6 +916,8 @@ Root-level commands: `s1 status` — the operational dashboard (spec §19 layout
 | 16 | `model bootstrap`, `model calibrate`, `model provenance` |
 | 17 | `features validate`, `teacher check`, `notify test` *(moved from 18: teacher/settings group)* |
 | 18 | funding accrual + circuit breaker + resolved-symbol persistence *(behavioural; no new commands)* |
+| 19 | unified output rendering — `--format table|json|csv` on trade/risk/portfolio/order reporting commands *(shipped)* |
+| 20 | `backtest reconcile`, `backtest forecast` |
 
 *Note:* `risk reset-overrides`, `risk lock/unlock/locks`, and `model train` already shipped with Sprints 8/10/7 respectively; the table above lists only new commands.
 

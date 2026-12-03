@@ -236,6 +236,11 @@ tests/                # model, unit, cli suites (79 passing)
 - **Sprint 19 (shipped)** — Reporting & observability: unified
   `--format table|json|csv` output rendering across the CLI
   ([docs/reporting.md](docs/reporting.md)).
+- **Sprint 20 (next)** — Backtesting replay & reconciliation: the forecast
+  engine is built *backwards* — first it must replay the trader's own ledger
+  and reproduce the recorded net PnL to the cent (Tier A), then it forecasts
+  with calibrated costs and statistical tolerance bands (Tier B). Freqtrade
+  ledgers are a first-class input.
 - **Sprint 14** — REST API (`/api/v1`) + frontend.
 - **Sprints 15–18** — the Generalization track in
   [docs/SPRINTS.md](docs/SPRINTS.md): onboarding/preflight/configuration-truth;
