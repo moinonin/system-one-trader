@@ -1,0 +1,14 @@
+study_title: Candle-Height Feature Audit & exp_ret Gate Discovery (Binance ledger)
+source_reference: docs/tradesv3binance.sqlite
+version: '1.0'
+status: falsified_lookahead_leakage
+claims:
+- id: SR_01_height_gate
+  kind: empirical_gate_audit
+  file: claim_height_gate_audit.json
+- id: SR_02_clean_drift_gate
+  kind: empirical_gate_audit
+  file: claim_clean_drift_gate.json
+- id: SR_03_candle_split
+  kind: empirical_feature_audit
+  file: claim_candle_split.json

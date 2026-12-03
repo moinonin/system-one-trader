@@ -1,0 +1,2 @@
+[console_scripts]
+s1 = system1.cli.app:main

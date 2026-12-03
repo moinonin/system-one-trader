@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "system1"
+version = "0.1.0"
+description = "System 1 Trading Platform: CLI-first algorithmic trading platform."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "typer>=0.12",
+  "rich>=13",
+  "pydantic>=2",
+  "pydantic-settings>=2",
+  "pyyaml>=6",
+  "structlog>=24",
+  "sqlalchemy>=2",
+  "alembic>=1.13",
+  "ccxt>=4",
+  "pybit>=5",
+  "pandas>=2",
+  "numpy>=1.26",
+  "pyarrow>=15",
+  "scikit-learn>=1.4",
+  "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "pytest-asyncio>=0.23",
+]
+
+[project.scripts]
+s1 = "system1.cli.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra"

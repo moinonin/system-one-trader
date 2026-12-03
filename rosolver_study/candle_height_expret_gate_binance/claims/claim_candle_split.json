@@ -1,0 +1,54 @@
+{
+  "id": "SR_03_candle_split",
+  "kind": "empirical_feature_audit",
+  "status": "Falsified (lookahead leakage)",
+  "source": "docs/tradesv3binance.sqlite",
+  "target": "realized_profit (surrogate; model exp_ret absent)",
+  "held_out_split": false,
+  "entry_time_usable": false,
+  "availability_caveat": "max_rate/min_rate are whole-hold post-entry extremes; winners mechanically have larger ranges. See rosolver_study/candle_height_expret_gate/reports/REBUTTAL.md and reports/RESPONSE.md. Metrics are ex-post ledger descriptions only; do not deploy as an entry-time gate.",
+  "equation": "body=abs(close-open); range=high-low; wick_ratio=(upper_wick+lower_wick)/range",
+  "metrics": {
+    "body": {
+      "pearson_with_win": 0.07432269014416627,
+      "auc": 0.5619321014457792
+    },
+    "range": {
+      "pearson_with_win": 0.09117200495988152,
+      "auc": 0.5808365899551309
+    },
+    "upper_wick": {
+      "pearson_with_win": 0.06816761629873298,
+      "auc": 0.7119658738199772
+    },
+    "lower_wick": {
+      "pearson_with_win": 0.08812871462433687,
+      "auc": 0.6917024493012335
+    },
+    "upper_wick_pct": {
+      "pearson_with_win": 0.12623111866784748,
+      "auc": 0.6522732024251781
+    },
+    "lower_wick_pct": {
+      "pearson_with_win": 0.07017521626172991,
+      "auc": 0.6127354014892008
+    },
+    "wick_ratio": {
+      "pearson_with_win": 0.16364035809454294,
+      "auc": 0.6018317492481626
+    },
+    "body_ratio": {
+      "pearson_with_win": -0.1884441237385024,
+      "auc": 0.3833285087084479
+    },
+    "range_pct_of_open": {
+      "pearson_with_win": 0.4432623098276262,
+      "auc": 0.8304345378813464
+    },
+    "price_level": {
+      "pearson_with_win": 0.05984274338631128,
+      "auc": 0.531034399575433
+    }
+  },
+  "evidence": "AUC and point-biserial correlation against realised win/loss; per-group statistics in results/summary.json."
+}

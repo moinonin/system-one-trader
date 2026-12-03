@@ -1,0 +1,841 @@
+{
+  "study": "candle_height_expret_gate_binance",
+  "generated_at": "2026-12-03T05:27:40.531773+00:00",
+  "source": {
+    "path": "docs/tradesv3binance.sqlite",
+    "rows_in_trades": 747,
+    "usable_rows": 723,
+    "dropped_rows": 24,
+    "pairs": 57,
+    "strategies": [
+      "Strategy305rl",
+      "Strategy309rl",
+      "Strategy312rl"
+    ],
+    "timeframes": [
+      1,
+      15
+    ],
+    "open_date_min": "2026-10-03 21:45:11.094541",
+    "open_date_max": "2026-12-01 02:48:57.896051"
+  },
+  "derivation": {
+    "bar": "entry-to-exit excursion bar, not necessarily one entry candle",
+    "entry_time_usable": false,
+    "availability_caveat": "max_rate/min_rate are known only after the trade; results are ex-post diagnostics, not an executable entry-time gate",
+    "open": "open_rate",
+    "close": "close_rate",
+    "high": "max_rate",
+    "low": "min_rate",
+    "target": "win = realized_profit > 0; realised P&L is a surrogate because model exp_ret is absent",
+    "range_pct_of_open": "(max_rate - min_rate) / abs(open_rate)",
+    "clean_drift_score": "zscore(direction * body_ratio - wick_ratio)"
+  },
+  "method": {
+    "threshold_grid_points": 201,
+    "thresholds_selected_in_sample": true,
+    "held_out_split": false,
+    "reference_transfer_threshold": 0.0736
+  },
+  "baseline": {
+    "n": 723,
+    "win_rate": 0.3900414937759336,
+    "mean_pnl": 5.3602370897787,
+    "median_pnl": -88.28529696,
+    "total_pnl": 3875.45141591,
+    "n_wins": 282,
+    "n_losses": 441
+  },
+  "best_clean_drift_gate": {
+    "column": "clean_drift_score",
+    "comparison": ">=",
+    "grid_points": 201,
+    "min_n": 20,
+    "selection": "maximum win_rate among mean_pnl > 0 and n >= min_n; ties by n then total_pnl",
+    "best": {
+      "n": 723.0,
+      "win_rate": 0.3900414937759336,
+      "mean_pnl": 5.3602370897787,
+      "median_pnl": -88.28529696,
+      "total_pnl": 3875.45141591,
+      "threshold": -0.6974384478613888
+    },
+    "widest_positive_mean_pnl": {
+      "n": 723.0,
+      "win_rate": 0.3900414937759336,
+      "mean_pnl": 5.3602370897787,
+      "median_pnl": -88.28529696,
+      "total_pnl": 3875.45141591,
+      "threshold": -0.6974384478613888
+    },
+    "best_supported_regardless_of_mean_pnl": {
+      "n": 723.0,
+      "win_rate": 0.3900414937759336,
+      "mean_pnl": 5.3602370897787,
+      "median_pnl": -88.28529696,
+      "total_pnl": 3875.45141591,
+      "threshold": -0.6974384478613888
+    },
+    "top_candidates": [
+      {
+        "n": 723.0,
+        "win_rate": 0.3900414937759336,
+        "mean_pnl": 5.3602370897787,
+        "median_pnl": -88.28529696,
+        "total_pnl": 3875.45141591,
+        "threshold": -0.6974384478613888
+      }
+    ],
+    "eligible_gate_count": 1
+  },
+  "best_body_ratio_gate": {
+    "column": "body_ratio",
+    "comparison": ">=",
+    "grid_points": 201,
+    "min_n": 25,
+    "selection": "maximum win_rate among mean_pnl > 0 and n >= min_n; ties by n then total_pnl",
+    "best": {
+      "n": 703.0,
+      "win_rate": 0.3940256045519203,
+      "mean_pnl": 5.671677182788049,
+      "median_pnl": -96.52190292,
+      "total_pnl": 3987.1890594999986,
+      "threshold": 0.03749999999999983
+    },
+    "widest_positive_mean_pnl": {
+      "n": 723.0,
+      "win_rate": 0.3900414937759336,
+      "mean_pnl": 5.3602370897787,
+      "median_pnl": -88.28529696,
+      "total_pnl": 3875.45141591,
+      "threshold": 0.0
+    },
+    "best_supported_regardless_of_mean_pnl": {
+      "n": 703.0,
+      "win_rate": 0.3940256045519203,
+      "mean_pnl": 5.671677182788049,
+      "median_pnl": -96.52190292,
+      "total_pnl": 3987.1890594999986,
+      "threshold": 0.03749999999999983
+    },
+    "top_candidates": [
+      {
+        "n": 703.0,
+        "win_rate": 0.3940256045519203,
+        "mean_pnl": 5.671677182788049,
+        "median_pnl": -96.52190292,
+        "total_pnl": 3987.1890594999986,
+        "threshold": 0.03749999999999983
+      },
+      {
+        "n": 712.0,
+        "win_rate": 0.39325842696629215,
+        "mean_pnl": 5.5050677453089785,
+        "median_pnl": -93.55689441999999,
+        "total_pnl": 3919.6082346599924,
+        "threshold": 0.0224999999999999
+      },
+      {
+        "n": 707.0,
+        "win_rate": 0.3932107496463932,
+        "mean_pnl": 5.5794675497454,
+        "median_pnl": -95.19660964,
+        "total_pnl": 3944.6835576699978,
+        "threshold": 0.029999999999999864
+      },
+      {
+        "n": 714.0,
+        "win_rate": 0.39215686274509803,
+        "mean_pnl": 5.4680520544117615,
+        "median_pnl": -93.43993284,
+        "total_pnl": 3904.1891668499975,
+        "threshold": 0.014999999999999932
+      },
+      {
+        "n": 689.0,
+        "win_rate": 0.3918722786647315,
+        "mean_pnl": 5.900478945210447,
+        "median_pnl": -101.13040584,
+        "total_pnl": 4065.429993249998,
+        "threshold": 0.05249999999999976
+      },
+      {
+        "n": 649.0,
+        "win_rate": 0.3913713405238829,
+        "mean_pnl": 6.952886512526966,
+        "median_pnl": -123.09102305,
+        "total_pnl": 4512.423346630001,
+        "threshold": 0.1349999999999994
+      },
+      {
+        "n": 718.0,
+        "win_rate": 0.39136490250696376,
+        "mean_pnl": 5.418292626573813,
+        "median_pnl": -90.876187995,
+        "total_pnl": 3890.334105879998,
+        "threshold": 0.007499999999999966
+      },
+      {
+        "n": 694.0,
+        "win_rate": 0.3904899135446686,
+        "mean_pnl": 5.709464859596536,
+        "median_pnl": -99.92680231,
+        "total_pnl": 3962.368612559996,
+        "threshold": 0.0449999999999998
+      }
+    ],
+    "eligible_gate_count": 69
+  },
+  "best_range_pct_gate": {
+    "column": "range_pct_of_open",
+    "comparison": ">=",
+    "grid_points": 201,
+    "min_n": 25,
+    "selection": "maximum win_rate among mean_pnl > 0 and n >= min_n; ties by n then total_pnl",
+    "best": {
+      "n": 25.0,
+      "win_rate": 0.8,
+      "mean_pnl": 930.9872299648,
+      "median_pnl": 1230.21161489,
+      "total_pnl": 23274.68074912,
+      "threshold": 0.20240754969164015
+    },
+    "widest_positive_mean_pnl": {
+      "n": 723.0,
+      "win_rate": 0.3900414937759336,
+      "mean_pnl": 5.3602370897787,
+      "median_pnl": -88.28529696,
+      "total_pnl": 3875.45141591,
+      "threshold": 0.02052381681727682
+    },
+    "best_supported_regardless_of_mean_pnl": {
+      "n": 25.0,
+      "win_rate": 0.8,
+      "mean_pnl": 930.9872299648,
+      "median_pnl": 1230.21161489,
+      "total_pnl": 23274.68074912,
+      "threshold": 0.20240754969164015
+    },
+    "top_candidates": [
+      {
+        "n": 25.0,
+        "win_rate": 0.8,
+        "mean_pnl": 930.9872299648,
+        "median_pnl": 1230.21161489,
+        "total_pnl": 23274.68074912,
+        "threshold": 0.20240754969164015
+      },
+      {
+        "n": 26.0,
+        "win_rate": 0.7692307692307693,
+        "mean_pnl": 858.7748393426924,
+        "median_pnl": 1214.2633582449998,
+        "total_pnl": 22328.145822910003,
+        "threshold": 0.19982763858703925
+      },
+      {
+        "n": 29.0,
+        "win_rate": 0.7586206896551724,
+        "mean_pnl": 814.8883518548275,
+        "median_pnl": 1170.65449957,
+        "total_pnl": 23631.76220379,
+        "threshold": 0.19595777193013791
+      },
+      {
+        "n": 27.0,
+        "win_rate": 0.7407407407407407,
+        "mean_pnl": 804.5919151225927,
+        "median_pnl": 1198.3151016,
+        "total_pnl": 21723.981708310002,
+        "threshold": 0.19724772748243835
+      },
+      {
+        "n": 34.0,
+        "win_rate": 0.7352941176470589,
+        "mean_pnl": 742.6889618352941,
+        "median_pnl": 1121.79452946,
+        "total_pnl": 25251.4247024,
+        "threshold": 0.19208790527323655
+      },
+      {
+        "n": 33.0,
+        "win_rate": 0.7272727272727273,
+        "mean_pnl": 733.1347470496969,
+        "median_pnl": 1130.10367892,
+        "total_pnl": 24193.44665264,
+        "threshold": 0.193377860825537
+      },
+      {
+        "n": 36.0,
+        "win_rate": 0.7222222222222222,
+        "mean_pnl": 702.3158819888888,
+        "median_pnl": 1085.73171488,
+        "total_pnl": 25283.371751599996,
+        "threshold": 0.1907979497209361
+      },
+      {
+        "n": 32.0,
+        "win_rate": 0.71875,
+        "mean_pnl": 731.8085080993749,
+        "median_pnl": 1150.3790892450002,
+        "total_pnl": 23417.872259179996,
+        "threshold": 0.19466781637783745
+      }
+    ],
+    "eligible_gate_count": 143
+  },
+  "best_raw_range_gate": {
+    "column": "range",
+    "comparison": ">=",
+    "grid_points": 201,
+    "min_n": 25,
+    "selection": "maximum win_rate among mean_pnl > 0 and n >= min_n; ties by n then total_pnl",
+    "best": {
+      "n": 723.0,
+      "win_rate": 0.3900414937759336,
+      "mean_pnl": 5.3602370897787,
+      "median_pnl": -88.28529696,
+      "total_pnl": 3875.45141591,
+      "threshold": 8.600000000000046e-06
+    },
+    "widest_positive_mean_pnl": {
+      "n": 723.0,
+      "win_rate": 0.3900414937759336,
+      "mean_pnl": 5.3602370897787,
+      "median_pnl": -88.28529696,
+      "total_pnl": 3875.45141591,
+      "threshold": 8.600000000000046e-06
+    },
+    "best_supported_regardless_of_mean_pnl": {
+      "n": 723.0,
+      "win_rate": 0.3900414937759336,
+      "mean_pnl": 5.3602370897787,
+      "median_pnl": -88.28529696,
+      "total_pnl": 3875.45141591,
+      "threshold": 8.600000000000046e-06
+    },
+    "top_candidates": [
+      {
+        "n": 723.0,
+        "win_rate": 0.3900414937759336,
+        "mean_pnl": 5.3602370897787,
+        "median_pnl": -88.28529696,
+        "total_pnl": 3875.45141591,
+        "threshold": 8.600000000000046e-06
+      }
+    ],
+    "eligible_gate_count": 1
+  },
+  "transferred_rotich_range_gate": {
+    "n": 265,
+    "win_rate": 0.6981132075471698,
+    "mean_pnl": 214.87614569233966,
+    "median_pnl": 347.94409876,
+    "total_pnl": 56942.17860847001,
+    "threshold": 0.0736
+  },
+  "feature_group_stats": {
+    "body": {
+      "n_wins": 282,
+      "n_losses": 441,
+      "mean_win": 83.82535617943263,
+      "mean_loss": 8.523925498866218,
+      "median_win": 0.027750000000000052,
+      "median_loss": 0.016799999999999926
+    },
+    "range": {
+      "n_wins": 282,
+      "n_losses": 441,
+      "mean_win": 158.31854939255314,
+      "mean_loss": 14.315621577551013,
+      "median_win": 0.10675000000000001,
+      "median_loss": 0.036599999999999966
+    },
+    "upper_wick": {
+      "n_wins": 282,
+      "n_losses": 441,
+      "mean_win": 23.844430552127623,
+      "mean_loss": 4.150024553514733,
+      "median_win": 0.012450000000000017,
+      "median_loss": 3.199999999999991e-05
+    },
+    "lower_wick": {
+      "n_wins": 282,
+      "n_losses": 441,
+      "mean_win": 50.64876266099292,
+      "mean_loss": 2.5070441317460173,
+      "median_win": 0.004000000000000226,
+      "median_loss": 0.00011999999999999511
+    },
+    "upper_wick_pct": {
+      "n_wins": 282,
+      "n_losses": 441,
+      "mean_win": 0.24865408137732167,
+      "mean_loss": 0.1866475399863628,
+      "median_win": 0.18611777244870753,
+      "median_loss": 0.03501945525291954
+    },
+    "lower_wick_pct": {
+      "n_wins": 282,
+      "n_losses": 441,
+      "mean_win": 0.2464893128407254,
+      "mean_loss": 0.2073581498983784,
+      "median_win": 0.2059211572705506,
+      "median_loss": 0.07991360691144615
+    },
+    "wick_ratio": {
+      "n_wins": 282,
+      "n_losses": 441,
+      "mean_win": 0.495143394218047,
+      "mean_loss": 0.3940056898847412,
+      "median_win": 0.48073758884378315,
+      "median_loss": 0.3437499999999978
+    },
+    "body_ratio": {
+      "n_wins": 282,
+      "n_losses": 441,
+      "mean_win": 0.5048566057819529,
+      "mean_loss": 0.6234633098413895,
+      "median_win": 0.5192624111562167,
+      "median_loss": 0.6710929519918298
+    },
+    "range_pct_of_open": {
+      "n_wins": 282,
+      "n_losses": 441,
+      "mean_win": 0.10323068857655356,
+      "mean_loss": 0.058114453411526976,
+      "median_win": 0.08944275918374762,
+      "median_loss": 0.04292421193829633
+    },
+    "price_level": {
+      "n_wins": 282,
+      "n_losses": 441,
+      "mean_win": -0.14186753213049494,
+      "mean_loss": -0.33741739959280515,
+      "median_win": 0.06438051503654386,
+      "median_loss": -0.07252697900472417
+    }
+  },
+  "feature_correlations": {
+    "body": {
+      "pearson_with_win": 0.07432269014416627,
+      "auc": 0.5619321014457792
+    },
+    "range": {
+      "pearson_with_win": 0.09117200495988152,
+      "auc": 0.5808365899551309
+    },
+    "upper_wick": {
+      "pearson_with_win": 0.06816761629873298,
+      "auc": 0.7119658738199772
+    },
+    "lower_wick": {
+      "pearson_with_win": 0.08812871462433687,
+      "auc": 0.6917024493012335
+    },
+    "upper_wick_pct": {
+      "pearson_with_win": 0.12623111866784748,
+      "auc": 0.6522732024251781
+    },
+    "lower_wick_pct": {
+      "pearson_with_win": 0.07017521626172991,
+      "auc": 0.6127354014892008
+    },
+    "wick_ratio": {
+      "pearson_with_win": 0.16364035809454294,
+      "auc": 0.6018317492481626
+    },
+    "body_ratio": {
+      "pearson_with_win": -0.1884441237385024,
+      "auc": 0.3833285087084479
+    },
+    "range_pct_of_open": {
+      "pearson_with_win": 0.4432623098276262,
+      "auc": 0.8304345378813464
+    },
+    "price_level": {
+      "pearson_with_win": 0.05984274338631128,
+      "auc": 0.531034399575433
+    }
+  },
+  "strategy_timeframe_breakdown": {
+    "Strategy305rl|15m": {
+      "baseline": {
+        "n": 151,
+        "win_rate": 0.36423841059602646,
+        "mean_pnl": -92.92256135854305,
+        "median_pnl": -276.8497487,
+        "total_pnl": -14031.306765140002,
+        "n_wins": 55,
+        "n_losses": 96
+      },
+      "range_pct_auc": 0.5659090909090909,
+      "body_ratio_auc": 0.5576704545454545,
+      "wick_ratio_auc": 0.43039772727272724,
+      "range_gate": {
+        "column": "range_pct_of_open",
+        "comparison": ">=",
+        "grid_points": 201,
+        "min_n": 25,
+        "selection": "maximum win_rate among mean_pnl > 0 and n >= min_n; ties by n then total_pnl",
+        "best": {
+          "n": 27.0,
+          "win_rate": 0.48148148148148145,
+          "mean_pnl": 270.90248867925925,
+          "median_pnl": -234.59422864,
+          "total_pnl": 7314.36719434,
+          "threshold": 0.18170811726722325
+        },
+        "widest_positive_mean_pnl": {
+          "n": 40.0,
+          "win_rate": 0.4,
+          "mean_pnl": 3.971596105249995,
+          "median_pnl": -448.05637495999997,
+          "total_pnl": 158.8638442099998,
+          "threshold": 0.14346345158420362
+        },
+        "best_supported_regardless_of_mean_pnl": {
+          "n": 27.0,
+          "win_rate": 0.48148148148148145,
+          "mean_pnl": 270.90248867925925,
+          "median_pnl": -234.59422864,
+          "total_pnl": 7314.36719434,
+          "threshold": 0.18170811726722325
+        },
+        "top_candidates": [
+          {
+            "n": 27.0,
+            "win_rate": 0.48148148148148145,
+            "mean_pnl": 270.90248867925925,
+            "median_pnl": -234.59422864,
+            "total_pnl": 7314.36719434,
+            "threshold": 0.18170811726722325
+          },
+          {
+            "n": 28.0,
+            "win_rate": 0.4642857142857143,
+            "mean_pnl": 243.64411561499998,
+            "median_pnl": -268.00022432000003,
+            "total_pnl": 6822.0352372199995,
+            "threshold": 0.17573238825425144
+          },
+          {
+            "n": 29.0,
+            "win_rate": 0.4482758620689655,
+            "mean_pnl": 202.87878245586208,
+            "median_pnl": -301.40622,
+            "total_pnl": 5883.48469122,
+            "threshold": 0.17453724245165708
+          },
+          {
+            "n": 32.0,
+            "win_rate": 0.4375,
+            "mean_pnl": 139.896485074375,
+            "median_pnl": -352.5935064,
+            "total_pnl": 4476.68752238,
+            "threshold": 0.16497607603090217
+          },
+          {
+            "n": 30.0,
+            "win_rate": 0.43333333333333335,
+            "mean_pnl": 164.81240594366668,
+            "median_pnl": -352.5935064,
+            "total_pnl": 4944.37217831,
+            "threshold": 0.1697566592412796
+          },
+          {
+            "n": 33.0,
+            "win_rate": 0.42424242424242425,
+            "mean_pnl": 108.8697291448485,
+            "median_pnl": -403.7807928,
+            "total_pnl": 3592.7010617800006,
+            "threshold": 0.1637809302283078
+          },
+          {
+            "n": 31.0,
+            "win_rate": 0.41935483870967744,
+            "mean_pnl": 129.33260077161293,
+            "median_pnl": -403.7807928,
+            "total_pnl": 4009.3106239200006,
+            "threshold": 0.1673663676360909
+          },
+          {
+            "n": 34.0,
+            "win_rate": 0.4117647058823529,
+            "mean_pnl": 78.0613443447059,
+            "median_pnl": -448.05637495999997,
+            "total_pnl": 2654.0857077200008,
+            "threshold": 0.16019549282052473
+          }
+        ],
+        "eligible_gate_count": 30
+      },
+      "transferred_reference_gate": {
+        "n": 108,
+        "win_rate": 0.42592592592592593,
+        "mean_pnl": -67.60140730259258,
+        "median_pnl": -287.87449350500003,
+        "total_pnl": -7300.951988679998,
+        "threshold": 0.0736
+      }
+    },
+    "Strategy309rl|1m": {
+      "baseline": {
+        "n": 74,
+        "win_rate": 0.40540540540540543,
+        "mean_pnl": -29.494787600675686,
+        "median_pnl": -92.38840051,
+        "total_pnl": -2182.6142824500007,
+        "n_wins": 30,
+        "n_losses": 44
+      },
+      "range_pct_auc": 0.7628787878787879,
+      "body_ratio_auc": 0.4659090909090909,
+      "wick_ratio_auc": 0.5181818181818182,
+      "range_gate": {
+        "column": "range_pct_of_open",
+        "comparison": ">=",
+        "grid_points": 201,
+        "min_n": 25,
+        "selection": "maximum win_rate among mean_pnl > 0 and n >= min_n; ties by n then total_pnl",
+        "best": {
+          "n": 25.0,
+          "win_rate": 0.68,
+          "mean_pnl": 131.6368626104,
+          "median_pnl": 217.772901,
+          "total_pnl": 3290.9215652599996,
+          "threshold": 0.07734097044156256
+        },
+        "widest_positive_mean_pnl": {
+          "n": 64.0,
+          "win_rate": 0.46875,
+          "mean_pnl": 0.47717355562498653,
+          "median_pnl": -41.37614397,
+          "total_pnl": 30.539107559999138,
+          "threshold": 0.053807665920875845
+        },
+        "best_supported_regardless_of_mean_pnl": {
+          "n": 25.0,
+          "win_rate": 0.68,
+          "mean_pnl": 131.6368626104,
+          "median_pnl": 217.772901,
+          "total_pnl": 3290.9215652599996,
+          "threshold": 0.07734097044156256
+        },
+        "top_candidates": [
+          {
+            "n": 25.0,
+            "win_rate": 0.68,
+            "mean_pnl": 131.6368626104,
+            "median_pnl": 217.772901,
+            "total_pnl": 3290.9215652599996,
+            "threshold": 0.07734097044156256
+          },
+          {
+            "n": 28.0,
+            "win_rate": 0.6428571428571429,
+            "mean_pnl": 101.4835613,
+            "median_pnl": 133.261221875,
+            "total_pnl": 2841.5397164,
+            "threshold": 0.07529459613541589
+          },
+          {
+            "n": 31.0,
+            "win_rate": 0.6129032258064516,
+            "mean_pnl": 93.16665557032259,
+            "median_pnl": 104.63220996,
+            "total_pnl": 2888.16632268,
+            "threshold": 0.07324822182926921
+          },
+          {
+            "n": 42.0,
+            "win_rate": 0.5952380952380952,
+            "mean_pnl": 84.19522061166667,
+            "median_pnl": 73.57899474,
+            "total_pnl": 3536.19926569,
+            "threshold": 0.06199316314546253
+          },
+          {
+            "n": 32.0,
+            "win_rate": 0.59375,
+            "mean_pnl": 88.063578200625,
+            "median_pnl": 73.57899474,
+            "total_pnl": 2818.03450242,
+            "threshold": 0.07017866037004922
+          },
+          {
+            "n": 38.0,
+            "win_rate": 0.5789473684210527,
+            "mean_pnl": 79.12334060394737,
+            "median_pnl": 73.57899474,
+            "total_pnl": 3006.6869429500002,
+            "threshold": 0.0640395374516092
+          },
+          {
+            "n": 47.0,
+            "win_rate": 0.574468085106383,
+            "mean_pnl": 67.65050850085106,
+            "median_pnl": 42.52577952,
+            "total_pnl": 3179.5738995399997,
+            "threshold": 0.060969975992389194
+          },
+          {
+            "n": 35.0,
+            "win_rate": 0.5714285714285714,
+            "mean_pnl": 71.82439224371429,
+            "median_pnl": 42.52577952,
+            "total_pnl": 2513.85372853,
+            "threshold": 0.0671090989108292
+          }
+        ],
+        "eligible_gate_count": 24
+      },
+      "transferred_reference_gate": {
+        "n": 31,
+        "win_rate": 0.6129032258064516,
+        "mean_pnl": 93.16665557032259,
+        "median_pnl": 104.63220996,
+        "total_pnl": 2888.16632268,
+        "threshold": 0.0736
+      }
+    },
+    "Strategy312rl|1m": {
+      "baseline": {
+        "n": 498,
+        "win_rate": 0.39558232931726905,
+        "mean_pnl": 40.34010534839358,
+        "median_pnl": -64.40507275499999,
+        "total_pnl": 20089.372463500004,
+        "n_wins": 197,
+        "n_losses": 301
+      },
+      "range_pct_auc": 0.9557650471356055,
+      "body_ratio_auc": 0.33467123125959153,
+      "wick_ratio_auc": 0.6502774170700035,
+      "range_gate": {
+        "column": "range_pct_of_open",
+        "comparison": ">=",
+        "grid_points": 201,
+        "min_n": 25,
+        "selection": "maximum win_rate among mean_pnl > 0 and n >= min_n; ties by n then total_pnl",
+        "best": {
+          "n": 66.0,
+          "win_rate": 1.0,
+          "mean_pnl": 723.677622329697,
+          "median_pnl": 650.38702905,
+          "total_pnl": 47762.723073760004,
+          "threshold": 0.10883978990089002
+        },
+        "widest_positive_mean_pnl": {
+          "n": 498.0,
+          "win_rate": 0.39558232931726905,
+          "mean_pnl": 40.34010534839358,
+          "median_pnl": -64.40507275499999,
+          "total_pnl": 20089.372463500004,
+          "threshold": 0.02052381681727682
+        },
+        "best_supported_regardless_of_mean_pnl": {
+          "n": 66.0,
+          "win_rate": 1.0,
+          "mean_pnl": 723.677622329697,
+          "median_pnl": 650.38702905,
+          "total_pnl": 47762.723073760004,
+          "threshold": 0.10883978990089002
+        },
+        "top_candidates": [
+          {
+            "n": 66.0,
+            "win_rate": 1.0,
+            "mean_pnl": 723.677622329697,
+            "median_pnl": 650.38702905,
+            "total_pnl": 47762.723073760004,
+            "threshold": 0.10883978990089002
+          },
+          {
+            "n": 65.0,
+            "win_rate": 1.0,
+            "mean_pnl": 728.7211910249231,
+            "median_pnl": 654.0927974,
+            "total_pnl": 47366.87741662,
+            "threshold": 0.11000184217830598
+          },
+          {
+            "n": 63.0,
+            "win_rate": 1.0,
+            "mean_pnl": 740.5387379158731,
+            "median_pnl": 678.94994264,
+            "total_pnl": 46653.940488700006,
+            "threshold": 0.11116389445572195
+          },
+          {
+            "n": 61.0,
+            "win_rate": 1.0,
+            "mean_pnl": 750.88634856,
+            "median_pnl": 684.247266,
+            "total_pnl": 45804.06726216,
+            "threshold": 0.11348799901055388
+          },
+          {
+            "n": 60.0,
+            "win_rate": 1.0,
+            "mean_pnl": 758.6256515356666,
+            "median_pnl": 689.39802356,
+            "total_pnl": 45517.539092139996,
+            "threshold": 0.11465005128796985
+          },
+          {
+            "n": 58.0,
+            "win_rate": 1.0,
+            "mean_pnl": 769.2522844118964,
+            "median_pnl": 706.090781845,
+            "total_pnl": 44616.63249588999,
+            "threshold": 0.11581210356538581
+          },
+          {
+            "n": 54.0,
+            "win_rate": 1.0,
+            "mean_pnl": 798.3193495511114,
+            "median_pnl": 745.21511549,
+            "total_pnl": 43109.244875760014,
+            "threshold": 0.11813620812021773
+          },
+          {
+            "n": 53.0,
+            "win_rate": 1.0,
+            "mean_pnl": 801.7788866592456,
+            "median_pnl": 752.60261876,
+            "total_pnl": 42494.28099294002,
+            "threshold": 0.12046031267504966
+          }
+        ],
+        "eligible_gate_count": 128
+      },
+      "transferred_reference_gate": {
+        "n": 126,
+        "win_rate": 0.9523809523809523,
+        "mean_pnl": 486.9441609084921,
+        "median_pnl": 410.626834485,
+        "total_pnl": 61354.96427447,
+        "threshold": 0.0736
+      }
+    }
+  },
+  "side_range_pct": {
+    "long": {
+      "n": 305,
+      "win_rate": 0.29508196721311475,
+      "mean_pnl": -96.58008174786885,
+      "range_pct_mean": 0.07391665180249976,
+      "range_pct_median": 0.04766050054406971,
+      "range_pct_std": 0.05817187202564327
+    },
+    "short": {
+      "n": 418,
+      "win_rate": 0.45933014354066987,
+      "mean_pnl": 79.74252715074162,
+      "range_pct_mean": 0.07702140988829921,
+      "range_pct_median": 0.06301000258780812,
+      "range_pct_std": 0.04245228813251445
+    }
+  }
+}

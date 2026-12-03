@@ -1,0 +1,144 @@
+{
+  "round_index": 1,
+  "round_id": "R1",
+  "parent_round_id": null,
+  "manifest_hash": "e04955fb28b1e34ecb192f8ccdb0774f4e4c0c8471034e0f481319a65f888031",
+  "timestamp": "2026-12-01T18:44:32.340597+00:00",
+  "summary_counts": {
+    "Supported": 2,
+    "Falsified": 0,
+    "PartiallySupported": 1,
+    "SchemeDependent": 0,
+    "Inconclusive": 0,
+    "NotAssessed": 0
+  },
+  "verdicts": [
+    {
+      "claim_id": "SR_01_cand_05",
+      "title": "Screened Symbolic Candidate #1: S_mae = 0.0588649*W_stake - 0.0588649*W_stake*exp(-0.709672*sigma_hr*tau_hr)",
+      "kind": "equation_law",
+      "overall_verdict": "PartiallySupported",
+      "status": "Warning",
+      "assessment": {
+        "mechanistic_status": "Warning",
+        "empirical_status": "NotAssessed",
+        "requires_empirical": false,
+        "scheme_dependent": false,
+        "overall_verdict": "PartiallySupported",
+        "mechanistic_notes": [
+          "Equation balances at leading order, but contains term(s) < 1.0e-06 of leading scale."
+        ],
+        "empirical_notes": []
+      },
+      "evidence_run_ids": [
+        "claim_scale_audit_005"
+      ],
+      "metrics": {
+        "dominant_balance_ratio": 16.725480831388936,
+        "log10_gap": 1.2234,
+        "diagnostic_code": "negligible_asymptotic_term"
+      },
+      "trigger_codes": [
+        "negligible_asymptotic_term"
+      ],
+      "warnings": [
+        "Equation balances at leading order, but contains term(s) < 1.0e-06 of leading scale."
+      ],
+      "summary_text": "Equation balances at leading order, but contains term(s) < 1.0e-06 of leading scale.",
+      "post_hoc_recalibration": false
+    },
+    {
+      "claim_id": "SR_02_cand_02",
+      "title": "Screened Symbolic Candidate #2: S_mae = 0.284975*A_atr + 21.6196*F_fee",
+      "kind": "equation_law",
+      "overall_verdict": "Supported",
+      "status": "Passed",
+      "assessment": {
+        "mechanistic_status": "Passed",
+        "empirical_status": "NotAssessed",
+        "requires_empirical": false,
+        "scheme_dependent": false,
+        "overall_verdict": "Supported",
+        "mechanistic_notes": [
+          "Equation 'S_mae = 0.284975*A_atr + 21.6196*F_fee' is dimensionally and scale balanced."
+        ],
+        "empirical_notes": []
+      },
+      "evidence_run_ids": [
+        "claim_scale_audit_006"
+      ],
+      "metrics": {
+        "dominant_balance_ratio": 7.311019069208042,
+        "log10_gap": 0.864,
+        "diagnostic_code": "scale_balanced"
+      },
+      "trigger_codes": [],
+      "warnings": [],
+      "summary_text": "Equation 'S_mae = 0.284975*A_atr + 21.6196*F_fee' is dimensionally and scale balanced.",
+      "post_hoc_recalibration": false
+    },
+    {
+      "claim_id": "SR_03_cand_04",
+      "title": "Screened Symbolic Candidate #3: S_mae = A_atr*(1.27279*(sigma_hr*tau_hr)**0.5 + 1.16382)",
+      "kind": "equation_law",
+      "overall_verdict": "Supported",
+      "status": "Passed",
+      "assessment": {
+        "mechanistic_status": "Passed",
+        "empirical_status": "NotAssessed",
+        "requires_empirical": false,
+        "scheme_dependent": false,
+        "overall_verdict": "Supported",
+        "mechanistic_notes": [
+          "Equation 'S_mae = A_atr*(1.27279*(sigma_hr*tau_hr)**0.5 + 1.16382)' is dimensionally and scale balanced."
+        ],
+        "empirical_notes": []
+      },
+      "evidence_run_ids": [
+        "claim_scale_audit_007"
+      ],
+      "metrics": {
+        "dominant_balance_ratio": 2.1605047628487815,
+        "log10_gap": 0.3346,
+        "diagnostic_code": "scale_balanced"
+      },
+      "trigger_codes": [],
+      "warnings": [],
+      "summary_text": "Equation 'S_mae = A_atr*(1.27279*(sigma_hr*tau_hr)**0.5 + 1.16382)' is dimensionally and scale balanced.",
+      "post_hoc_recalibration": false
+    }
+  ],
+  "open_requests": [
+    {
+      "request_id": "CR-R1-001",
+      "round_index": 1,
+      "claim_id": "SR_01_cand_05",
+      "severity": "minor_clarification",
+      "trigger_code": "negligible_asymptotic_term",
+      "trigger_status": "Warning",
+      "quantitative_findings": {
+        "dominant_balance_ratio": 16.725480831388936,
+        "log10_gap": 1.2234,
+        "diagnostic_code": "negligible_asymptotic_term"
+      },
+      "reviewer_prompt": "[Review Query] Claim 'Screened Symbolic Candidate #1: S_mae = 0.0588649*W_stake - 0.0588649*W_stake*exp(-0.709672*sigma_hr*tau_hr)' (SR_01_cand_05) finished with verdict 'PartiallySupported' (trigger: negligible_asymptotic_term). Please provide supporting data, model equations, or numerical diagnostics addressing this discrepancy.",
+      "required_artifact": {
+        "kind": "experimental_dataset",
+        "required_columns": [],
+        "expected_units": {},
+        "min_rows": 0,
+        "min_replicates": 0,
+        "uncertainty_columns_required": false,
+        "required_fields": [],
+        "description": "Supporting evidence resolving the flagged verification discrepancy."
+      },
+      "resolution_gate": {
+        "tool": "audit_claims",
+        "claim_id": "SR_01_cand_05"
+      },
+      "status": "open"
+    }
+  ],
+  "transitions": [],
+  "rebuttal_hashes": {}
+}

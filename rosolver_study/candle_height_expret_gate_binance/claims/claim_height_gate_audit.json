@@ -1,0 +1,40 @@
+{
+  "id": "SR_01_height_gate",
+  "kind": "empirical_gate_audit",
+  "status": "Falsified (lookahead leakage)",
+  "source": "docs/tradesv3binance.sqlite",
+  "target": "realized_profit (surrogate; model exp_ret absent)",
+  "held_out_split": false,
+  "entry_time_usable": false,
+  "availability_caveat": "max_rate/min_rate are whole-hold post-entry extremes; winners mechanically have larger ranges. See rosolver_study/candle_height_expret_gate/reports/REBUTTAL.md and reports/RESPONSE.md. Metrics are ex-post ledger descriptions only; do not deploy as an entry-time gate.",
+  "equation": "range_pct_of_open = (max_rate - min_rate) / abs(open_rate)",
+  "metrics": {
+    "auc": 0.8304345378813464,
+    "baseline": {
+      "n": 723,
+      "win_rate": 0.3900414937759336,
+      "mean_pnl": 5.3602370897787,
+      "median_pnl": -88.28529696,
+      "total_pnl": 3875.45141591,
+      "n_wins": 282,
+      "n_losses": 441
+    },
+    "best_gate": {
+      "n": 25.0,
+      "win_rate": 0.8,
+      "mean_pnl": 930.9872299648,
+      "median_pnl": 1230.21161489,
+      "total_pnl": 23274.68074912,
+      "threshold": 0.20240754969164015
+    },
+    "transferred_reference_gate": {
+      "n": 265,
+      "win_rate": 0.6981132075471698,
+      "mean_pnl": 214.87614569233966,
+      "median_pnl": 347.94409876,
+      "total_pnl": 56942.17860847001,
+      "threshold": 0.0736
+    }
+  },
+  "evidence": "See results/summary.json and figures/range_gate_sweep.png. Threshold scan is in-sample."
+}

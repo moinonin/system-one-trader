@@ -1,0 +1,33 @@
+{
+  "kind": "claim_empirical",
+  "status": "Superseded (same whole-hold derivation as reports/REBUTTAL.md; not an entry-gate result)",
+  "metadata": {
+    "kind": "claim_empirical",
+    "status": "Superseded (same whole-hold derivation as reports/REBUTTAL.md; not an entry-gate result)",
+    "run_id": "claim_candle_split",
+    "timestamp": "2026-12-03T00:00:00+00:00",
+    "data": "docs/tradesv3rotichUSDT10.sqlite (Strategy311rl, 1m, n=302)",
+    "model_name": null,
+    "model_version": null,
+    "assumptions": [
+      "4-part split from ledger: body=|close-open|, range=high-low, upper_wick, lower_wick.",
+      "AUC measured vs realised_profit > 0."
+    ],
+    "metrics": {
+      "body_ratio_auc": 0.5943224661787536,
+      "wick_ratio_auc": 0.36675537813262366,
+      "upper_wick_auc": 0.6420048791306276,
+      "lower_wick_pct_auc": 0.46023508538478597,
+      "range_pct_of_open_auc": 0.8272787757817698
+    }
+  },
+  "result": {
+    "finding": "In the 4-part split, only the height/rhythm quantities (range, upper_wick, body_ratio) carry signal; the wick-body 'cleanliness' ratio does not.",
+    "evidence": [
+      "range_pct_of_open AUC 0.827 (strong).",
+      "upper_wick AUC 0.642; body_ratio 0.594.",
+      "wick_ratio AUC 0.367 (anti-correlated, corr -0.276) - thick wicks = whipsaw, low conviction."
+    ],
+    "equation": "wick_ratio = (upper_wick + lower_wick) / range"
+  }
+}

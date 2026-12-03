@@ -1,0 +1,109 @@
+application:
+  name: system1
+  environment: development
+  timezone: UTC
+
+exchange:
+  name: bybit
+  market_type: linear
+  # Paper trading reads the public mainnet feed so `s1` and `make trade-start`
+  # show the same prices as the Bybit UI. Set SYSTEM1_EXCHANGE__TESTNET=true
+  # to opt into testnet data.
+  testnet: false
+
+trading:
+  mode: paper
+  live_authorized: false
+  default_leverage: 1
+  # Base stake per trade (ceiling for the model's Kelly-sized recommendation,
+  # see loop.py: stake = min(--stake, recommended_stake)).
+  # = paper.starting_balance * 0.99 / max_open_positions = 100000*0.99/26.
+  # One concurrent slot per configured pair (26) so every symbol can trade.
+  default_stake: 3807.69
+  max_open_positions: 26
+  default_timeframe: 15m
+  # USDC-margined linear-perpetual universe (Bybit).  Edit here or override
+  # inline: make trade-start SYMBOLS="BTC/USDC:USDC,ETH/USDC:USDC"
+  symbols:
+    - BTC/USDC:USDC
+    - ETH/USDC:USDC
+    - SOL/USDC:USDC
+    - XRP/USDC:USDC
+    - AAVE/USDC:USDC
+    - BNB/USDC:USDC
+    - DOGE/USDC:USDC
+    - LINK/USDC:USDC
+    - DOT/USDC:USDC
+    - LTC/USDC:USDC
+    - BCH/USDC:USDC
+    - TRX/USDC:USDC
+    - SUI/USDC:USDC
+    - ARB/USDC:USDC
+    - OP/USDC:USDC
+    - INJ/USDC:USDC
+    - SEI/USDC:USDC
+    - UNI/USDC:USDC
+    - FIL/USDC:USDC
+    - ICP/USDC:USDC
+    - HBAR/USDC:USDC
+    - XLM/USDC:USDC
+    - ETC/USDC:USDC
+    - CRV/USDC:USDC
+    - ONDO/USDC:USDC
+    - TAO/USDC:USDC
+
+system1:
+  model: trader_s1_15m
+  # Model-level confidence gate.  A decision whose confidence is below this
+  # value is treated as an abstention (DO_NOTHING) by the inference engine.
+  # Applied identically by the live trading loop and the backtest engine.
+  # This is NOT the same as risk.min_confidence below: that one is the
+  # risk-engine gate applied to a signal the model already produced.
+  confidence_threshold: 0.40  # production calibrated threshold
+  # Per-inference wall-clock budget.  100 ms was too tight for the
+  # multi-symbol live loop under CPU contention and produced recurring
+  # "inference exceeded configured timeout" errors; 1000 ms matches the
+  # budget used by the backtest path.
+  inference_timeout_ms: 1000
+
+risk:
+  # One slot per configured pair (26); must match trading.max_open_positions.
+  max_open_positions: 26
+  # = paper.starting_balance * 0.99 / 26; must be >= trading.default_stake so
+  # a full-size entry is never risk-rejected (STAKE_EXCEEDS_LIMIT).
+  max_stake_per_trade: 3807.69
+  # 26 slots * 3807.69 = 99000 = 99% of starting_balance. The old 30% default
+  # would have capped concurrency at ~7 positions regardless of max_open.
+  max_total_exposure_pct: 99
+  max_leverage: 3
+  max_daily_loss_pct: 2.0
+  max_drawdown_pct: 10.0
+  max_consecutive_losses: 5
+  max_exposure_per_pair_pct: 10.0
+  # Risk-engine gate: the minimum confidence an existing entry signal must
+  # carry to be approved for execution.  Lower it to allow lower-confidence
+  # signals through (see `s1 risk configure --set-min-confidence`).
+  min_confidence: 0.40  # production calibrated threshold
+  min_expected_return: 0.0
+  min_reward_risk: 1.0
+  min_available_balance: 0.0
+  liquidation_buffer_pct: 5.0
+  # Must stay >= the per-trade stake ceiling (and the increase path can grow a
+  # position), otherwise full-size entries die on ORDER_SIZE_EXCEEDS_LIMIT.
+  max_order_size: 100000
+  enable_kill_switch: true
+  allow_emergency_liquidation: false
+
+paper:
+  # Applied to the loop at `s1 trade start` (TradingConfig.starting_balance);
+  # realized PnL from the DB accrues on top of it.
+  starting_balance: 100000
+  taker_fee: 0.00055
+  slippage_bps: 2.0
+
+database:
+  url: sqlite:///data/system1.db
+
+market_data:
+  storage: parquet
+  directory: data/market

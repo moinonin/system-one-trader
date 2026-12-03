@@ -1,0 +1,10 @@
+application:
+  environment: development
+
+exchange:
+  # Development shares the public mainnet read-only feed by default.
+  testnet: false
+
+trading:
+  mode: paper
+  live_authorized: false

@@ -1,0 +1,65 @@
+{
+  "kind": "claim_scale_audit",
+  "status": "Passed",
+  "metadata": {
+    "kind": "claim_scale_audit",
+    "status": "Passed",
+    "model_name": null,
+    "model_version": null,
+    "run_id": "claim_scale_audit_007",
+    "timestamp": "2026-12-01T18:44:32.335104+00:00",
+    "timing_s": null,
+    "solver_config": {},
+    "units": {},
+    "warnings": [],
+    "assumptions": [
+      "Scale-balance threshold: 100x; negligible-term threshold: 1.0e-06.",
+      "Evaluated deterministically over operating-envelope corner and geometric-midpoint samples."
+    ],
+    "metrics": {}
+  },
+  "result": {
+    "equation": "S_mae = A_atr*(1.27279*(sigma_hr*tau_hr)**0.5 + 1.16382)",
+    "dimensionally_homogeneous": true,
+    "terms": [
+      {
+        "term_expr": "S_mae",
+        "dimension": "CUR",
+        "min_abs": 0.097,
+        "max_abs": 953.1027,
+        "typical_abs": 9.615142323439628,
+        "ratio_to_leading": 0.24286080043880146,
+        "role": "dominant"
+      },
+      {
+        "term_expr": "-1.16382*A_atr",
+        "dimension": "CUR",
+        "min_abs": 2.4785874540000004,
+        "max_abs": 632.400701352,
+        "typical_abs": 39.59116624036059,
+        "ratio_to_leading": 1.0,
+        "role": "dominant"
+      },
+      {
+        "term_expr": "-1.27279*A_atr*(sigma_hr*tau_hr)**0.5",
+        "dimension": "CUR",
+        "min_abs": 0.03821455036955468,
+        "max_abs": 8787.33897513371,
+        "typical_abs": 18.324961333645376,
+        "ratio_to_leading": 0.462854800042851,
+        "role": "dominant"
+      }
+    ],
+    "dominant_balance_ratio": 2.1605047628487815,
+    "log10_gap": 0.33455522805371224,
+    "scale_threshold": 100.0,
+    "diagnostic_code": "scale_balanced",
+    "status": "Passed",
+    "passed": true,
+    "warnings": [],
+    "assumptions": [
+      "Scale-balance threshold: 100x; negligible-term threshold: 1.0e-06.",
+      "Evaluated deterministically over operating-envelope corner and geometric-midpoint samples."
+    ]
+  }
+}

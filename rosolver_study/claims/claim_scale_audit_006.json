@@ -1,0 +1,65 @@
+{
+  "kind": "claim_scale_audit",
+  "status": "Passed",
+  "metadata": {
+    "kind": "claim_scale_audit",
+    "status": "Passed",
+    "model_name": null,
+    "model_version": null,
+    "run_id": "claim_scale_audit_006",
+    "timestamp": "2026-12-01T18:44:32.326413+00:00",
+    "timing_s": null,
+    "solver_config": {},
+    "units": {},
+    "warnings": [],
+    "assumptions": [
+      "Scale-balance threshold: 100x; negligible-term threshold: 1.0e-06.",
+      "Evaluated deterministically over operating-envelope corner and geometric-midpoint samples."
+    ],
+    "metrics": {}
+  },
+  "result": {
+    "equation": "S_mae = 0.284975*A_atr + 21.6196*F_fee",
+    "dimensionally_homogeneous": true,
+    "terms": [
+      {
+        "term_expr": "S_mae",
+        "dimension": "CUR",
+        "min_abs": 0.097,
+        "max_abs": 953.1027,
+        "typical_abs": 9.615142323439628,
+        "ratio_to_leading": 0.13566210741655452,
+        "role": "dominant"
+      },
+      {
+        "term_expr": "-0.284975*A_atr",
+        "dimension": "CUR",
+        "min_abs": 0.6069112575,
+        "max_abs": 154.85074140999998,
+        "typical_abs": 9.694362186031137,
+        "ratio_to_leading": 0.13677983746639633,
+        "role": "dominant"
+      },
+      {
+        "term_expr": "-21.6196*F_fee",
+        "dimension": "CUR",
+        "min_abs": 24.017213639999998,
+        "max_abs": 209.15665823999998,
+        "typical_abs": 70.875666805883,
+        "ratio_to_leading": 1.0,
+        "role": "dominant"
+      }
+    ],
+    "dominant_balance_ratio": 7.311019069208042,
+    "log10_gap": 0.8639779166688548,
+    "scale_threshold": 100.0,
+    "diagnostic_code": "scale_balanced",
+    "status": "Passed",
+    "passed": true,
+    "warnings": [],
+    "assumptions": [
+      "Scale-balance threshold: 100x; negligible-term threshold: 1.0e-06.",
+      "Evaluated deterministically over operating-envelope corner and geometric-midpoint samples."
+    ]
+  }
+}

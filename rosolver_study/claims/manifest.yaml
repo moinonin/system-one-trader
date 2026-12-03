@@ -1,0 +1,144 @@
+study_title: First-Principles Adverse Excursion & Stop-Loss Law Screening
+source_reference: expression_list
+version: '1.0'
+claims:
+- id: SR_01_cand_05
+  title: 'Screened Symbolic Candidate #1: S_mae = 0.0588649*W_stake - 0.0588649*W_stake*exp(-0.709672*sigma_hr*tau_hr)'
+  kind: equation_law
+  source_excerpt: 0.05 * W_stake * (1 - exp(-1.0 * sigma_hr * tau_hr))
+  equations:
+  - S_mae = 0.0588649*W_stake - 0.0588649*W_stake*exp(-0.709672*sigma_hr*tau_hr)
+  variables_units:
+    A_atr: USDT
+    F_fee: USDT
+    S_mae: USDT
+    W_stake: USDT
+    sigma_hr: 1/hr
+    tau_hr: hr
+  operating_envelope:
+    A_atr:
+    - 2.1297
+    - 543.3836
+    F_fee:
+    - 1.1109
+    - 9.6744
+    S_mae:
+    - 0.097
+    - 953.1027
+    W_stake:
+    - 925.7888
+    - 8062.0208
+    sigma_hr:
+    - 0.003975
+    - 0.309524
+    tau_hr:
+    - 0.05
+    - 521.5475
+  characteristic_scales: {}
+  discretization_spec: {}
+  claimed_metrics:
+    r2: 0.21607095220978878
+    rmse: 178.72445111941505
+  elasticities: {}
+  target_symbol: null
+  expected_dataset: null
+  required_observables: []
+  requires_empirical: false
+  audit_raw_units: false
+  model_name: null
+  qoi_field: null
+  metadata: {}
+- id: SR_02_cand_02
+  title: 'Screened Symbolic Candidate #2: S_mae = 0.284975*A_atr + 21.6196*F_fee'
+  kind: equation_law
+  source_excerpt: 1.5 * A_atr + 1.0 * F_fee
+  equations:
+  - S_mae = 0.284975*A_atr + 21.6196*F_fee
+  variables_units:
+    A_atr: USDT
+    F_fee: USDT
+    S_mae: USDT
+    W_stake: USDT
+    sigma_hr: 1/hr
+    tau_hr: hr
+  operating_envelope:
+    A_atr:
+    - 2.1297
+    - 543.3836
+    F_fee:
+    - 1.1109
+    - 9.6744
+    S_mae:
+    - 0.097
+    - 953.1027
+    W_stake:
+    - 925.7888
+    - 8062.0208
+    sigma_hr:
+    - 0.003975
+    - 0.309524
+    tau_hr:
+    - 0.05
+    - 521.5475
+  characteristic_scales: {}
+  discretization_spec: {}
+  claimed_metrics:
+    r2: 0.15706379282448812
+    rmse: 185.32881454719444
+  elasticities: {}
+  target_symbol: null
+  expected_dataset: null
+  required_observables: []
+  requires_empirical: false
+  audit_raw_units: false
+  model_name: null
+  qoi_field: null
+  metadata: {}
+- id: SR_03_cand_04
+  title: 'Screened Symbolic Candidate #3: S_mae = A_atr*(1.27279*(sigma_hr*tau_hr)**0.5
+    + 1.16382)'
+  kind: equation_law
+  source_excerpt: 1.0 * A_atr + 0.5 * A_atr * (sigma_hr * tau_hr)**0.5
+  equations:
+  - S_mae = A_atr*(1.27279*(sigma_hr*tau_hr)**0.5 + 1.16382)
+  variables_units:
+    A_atr: USDT
+    F_fee: USDT
+    S_mae: USDT
+    W_stake: USDT
+    sigma_hr: 1/hr
+    tau_hr: hr
+  operating_envelope:
+    A_atr:
+    - 2.1297
+    - 543.3836
+    F_fee:
+    - 1.1109
+    - 9.6744
+    S_mae:
+    - 0.097
+    - 953.1027
+    W_stake:
+    - 925.7888
+    - 8062.0208
+    sigma_hr:
+    - 0.003975
+    - 0.309524
+    tau_hr:
+    - 0.05
+    - 521.5475
+  characteristic_scales: {}
+  discretization_spec: {}
+  claimed_metrics:
+    r2: 0.024825874397204628
+    rmse: 199.33643099520776
+  elasticities: {}
+  target_symbol: null
+  expected_dataset: null
+  required_observables: []
+  requires_empirical: false
+  audit_raw_units: false
+  model_name: null
+  qoi_field: null
+  metadata: {}
+metadata: {}

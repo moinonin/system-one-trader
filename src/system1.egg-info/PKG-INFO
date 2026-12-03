@@ -1,0 +1,91 @@
+Metadata-Version: 2.4
+Name: system1
+Version: 0.1.0
+Summary: System 1 Trading Platform: CLI-first algorithmic trading platform.
+License: Proprietary
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: typer>=0.12
+Requires-Dist: rich>=13
+Requires-Dist: pydantic>=2
+Requires-Dist: pydantic-settings>=2
+Requires-Dist: pyyaml>=6
+Requires-Dist: structlog>=24
+Requires-Dist: sqlalchemy>=2
+Requires-Dist: alembic>=1.13
+Requires-Dist: ccxt>=4
+Requires-Dist: pybit>=5
+Requires-Dist: pandas>=2
+Requires-Dist: numpy>=1.26
+Requires-Dist: pyarrow>=15
+Requires-Dist: scikit-learn>=1.4
+Requires-Dist: httpx>=0.27
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.23; extra == "dev"
+
+# System 1 Trader (`trader-s1`) — Inference Quickstart
+
+`trader-s1` (`v1.0.0`) is a CPU-native **System 1 Trading Decision Model** (`docs/TRADER_ENG_SPEC.md` §4.1–§4.4) distilled from **TypeSafe `Jev` (`jev-1.14.0`)** and calibrated across `872` Binance & Bybit futures trades.
+
+- **Recommended Artifact**: `models/trader_s1_15m` (`+9.08%` unseen holdout return, `80%` WR, `PF 4.27`, Entry ECE `0.053`, Position ECE `0.066` vs `-69.0%` raw baseline).
+- **First-Principles Excursion & Kelly Laws (`trader_s1/physics.py`, `rosolver_study/`)**: Dimensionally verified (`rosolver` `v0.2.0`), peer-review scale-audited, and Huber-calibrated across `850` Binance + Bybit trades (`S_mae = 0.7921 A_atr sqrt(sigma_hr tau_hr) + 12.9841 F_fee`, `G_mfe = 2.0084 A_atr sqrt(sigma_hr tau_hr) + 14.5592 F_fee`, saturating envelope `0.0757 W_stake (1 - exp(-1.0231 sigma_hr tau_hr))`, and volatility/drawdown-damped fractional Kelly verified via `DOP853` & `Radau` stiff ODEs).
+- **Recommended Polling Pattern**: Poll your exchange/WebSocket loop every **`1m` (or tick)** for fast execution/stop monitoring, but pass **strictly closed `15m` candles** (`filter_closed_bars` or `resample_ohlcv`) into `trader-s1` so indicator windows match multi-hour holding horizons without forming-bar flicker.
+
+## 1. CLI Inference
+
+```bash
+# Default: loads models/trader_s1_15m and evaluates strictly closed 15m bars
+python3 scripts/infer_demo.py --symbol "BTC/USDT:USDT"
+
+# Offline / air-gapped smoke check
+python3 scripts/infer_demo.py --offline
+```
+
+## 2. Python API (`1m` Loop -> Closed `15m` Inference)
+
+```python
+from trader_s1 import SystemOneTraderModel, filter_closed_bars, resample_ohlcv
+
+model = SystemOneTraderModel.load("models/trader_s1_15m")
+
+# Option A: If fetching 15m exchange klines directly, strip any forming candle:
+bars_15m = filter_closed_bars(raw_15m_klines, timeframe_mins=15)
+
+# Option B: If streaming 1m klines on a 1m loop, roll closed 1m bars into closed 15m bars:
+# bars_15m = resample_ohlcv(raw_1m_klines, target_mins=15)
+
+# 1. Entry evaluation (flat)
+entry = model.evaluate_entry(
+    symbol="BTC/USDT:USDT",
+    timeframe="15m",
+    ohlcv=bars_15m,
+    base_stake=100.0,
+    default_leverage=1.0,
+)
+
+# 2. Position management (can run every 1m using live price PnL + latest closed 15m structure!)
+pos = model.evaluate_position(
+    trade_id="trade-001",
+    symbol="BTC/USDT:USDT",
+    ohlcv=bars_15m,
+    position_state={
+        "is_short": 0.0,
+        "unrealized_pnl_pct": live_upnl_pct,   # updated live every 1m / tick
+        "mfe_pct": live_mfe_pct,
+        "mae_pct": live_mae_pct,
+        "mfe_giveback_pct": max(0.0, live_mfe_pct - max(live_upnl_pct, 0.0)),
+        "elapsed_minutes": elapsed_mins,
+        "elapsed_bars": elapsed_mins / 15.0,
+        "dist_to_stop_pct": dist_to_stop_pct,
+        "leverage": 1.0,
+    },
+)
+```
+
+## 3. Re-Calibrate & Test
+
+```bash
+python3 scripts/build_and_calibrate_s1.py --timeframe 15
+pytest -q tests/test_trader_s1.py
+```

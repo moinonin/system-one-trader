@@ -1,0 +1,101 @@
+# System 1 Trader (`trader-s1`) — First-Principles Risk & Sizing Overrides
+# Calibrated via Rosolver v0.2.0 (`rosolver_study/`, project `e1785df5264b`)
+# on n=850 Binance + Bybit futures trades.
+#
+# Edit any value below to override runtime SL/TP/Kelly behavior without retraining.
+# Optionally point `TRADER_S1_PHYSICS_CONFIG` env var to an alternate YAML file.
+
+excursion:
+  # Stop-Loss / Adverse Excursion (S_mae) Huber M-estimator constants
+  c_mae_diff: 0.7920871924406706
+  c_mae_fee: 12.984062935583221
+  c_mae_sat: 0.02262244119109869
+  k_mae_tau: 10.0
+
+  # Take-Profit / Favorable Excursion (G_mfe) Huber M-estimator constants
+  c_mfe_diff: 2.008411535144891
+  c_mfe_fee: 14.559163993386209
+  c_mfe_sat: 0.07574548287374
+  k_mfe_tau: 1.0230631083653805
+
+  # Diffusive vs. saturating blend weights & reward/risk floor
+  sl_diff_weight: 0.65
+  sl_sat_weight: 0.35
+  tp_diff_weight: 0.55
+  tp_sat_weight: 0.45
+  tp_rr_floor_factor: 0.65
+
+  # Microstructure round-trip fee + slippage baseline (15 bps).
+  # Matches the actual paper/live execution cost from config/default.yaml:
+  # 2 * (5.5 bps taker + 2 bps slippage) = 15 bps.
+  round_trip_fee_pct: 0.0015
+
+entry:
+  horizon_hr: 16.0
+  est_risk_multiplier: 1.10
+  exp_ret_tp_multiplier: 1.60
+  min_tp_sl_ratio: 1.40
+  sl_min: 0.004
+  sl_max: 0.12
+  tp_min: 0.006
+  tp_max: 0.25
+  # Model-level gates.  These decide whether the model itself emits
+  # GO_LONG/GO_SHORT or abstains (DO_NOTHING).  They are independent of
+  # config/default.yaml risk.min_confidence, which is the risk-engine gate
+  # applied to a signal the model already produced.
+  # Production GRG-calibrated thresholds (restored after loose execution test).
+  conf_threshold_override: 0.40
+  # Was 0.35, but the OOF-refitted entry profitability isotonic tops out near
+  # 0.33-0.40 on this corpus, so a 0.35 gate rejected every bar.  0.25 is the
+  # validated cut selected by the walk-forward sweep.
+  min_prob_profitable_override: 0.25
+  min_expected_return_override: 0.001
+  # Bayes directional prior adjustment (tau=0.75) for the Oct-Nov 2026 bear-market
+  # training imbalance (64 GO_LONG vs 167 GO_SHORT hard labels; 0.143 vs 0.236 soft):
+  # adds +delta/2 to GO_LONG logit and -delta/2 to GO_SHORT logit while keeping
+  # DO_NOTHING unchanged.
+  directional_logit_bias: 0.563
+  # Direction-symmetric first-principles expected return law (rosolver_calibrate,
+  # Huber M-estimator, n=718, R^2=0.4055, cond=1.251):
+  #   E[R] = exp_ret_c_tp * p_prof * G_tp - exp_ret_c_sl * (1 - p_prof) * S_sl - f_rt
+  # Replaces the bear-biased signed_move regressor (-3.86% mean) that bypassed the
+  # exp_ret gate for shorts while penalizing longs.
+  use_first_principles_exp_ret: true
+  exp_ret_c_tp: 1.671056892943262
+  exp_ret_c_sl: 1.214312922790279
+  # Point-in-time entry-bar gate: (high - low) / open of the last CLOSED
+  # candle at decision time. 0.0 disables the gate.
+  # The whole-hold max/min_rate version of this feature was falsified as
+  # lookahead leakage (rosolver_study/candle_height_expret_gate/reports/
+  # REBUTTAL.md, 2026-12-03). No threshold is walk-forward validated yet,
+  # so this stays 0.0 until a sweep in scripts/experiment_tf_threshold_sweep.py
+  # proves one against the atr_pct_14 null result.
+  min_open_range_pct: 0.0
+
+position:
+  base_horizon_hr: 18.0
+  elapsed_decay_rate: 0.50
+  min_horizon_hr: 2.0
+  profit_trail_threshold: 0.015
+  profit_trail_sl_factor: 0.75
+  profit_trail_sl_min: 0.003
+  profit_trail_sl_max: 0.08
+  cur_stop_decay: 0.90
+  sl_min: 0.004
+  sl_max: 0.12
+  rem_ret_tp_multiplier: 1.60
+  tp_floor: 0.010
+  tp_min: 0.006
+  tp_max: 0.30
+
+kelly:
+  gamma_kelly: 0.35
+  sigma_eq_hr: 0.042
+  sigma_floor_hr: 0.015
+  vol_damper_max: 1.35
+  dd_slope: 2.0
+  dd_damper_min: 0.35
+  discrete_kelly_weight: 2.4
+  edge_ret_weight: 18.0
+  scale_min: 0.20
+  scale_max: 1.50

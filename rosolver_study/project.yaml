@@ -1,0 +1,28 @@
+project_id: e1785df5264b
+name: trader_s1_first_principles
+description: First-principles Buckingham-Pi formulation, BIC law screening, and ODE
+  capital dynamics for System 1 Trader on 872 Binance + Bybit futures trades.
+rosolver_version: 0.2.0
+created_at: '2026-12-01T18:41:36.113517+00:00'
+software:
+  rosolver: 0.2.0
+  python: 3.11.13
+  os: Darwin 23.6.0
+  machine: arm64
+  executable: python3.11
+  dependencies:
+    numpy: 2.4.6
+    scipy: 1.17.1
+    sympy: 1.14.0
+    matplotlib: 3.11.2
+    pyyaml: 6.0.4
+models: []
+datasets:
+- name: binance_bybit_850_trades
+  path: data/experimental/trades_physical.csv
+  category: experimental
+  sha256: a89c21596ac24790ce21dacb8588f32fdbfd5fc98f88c340739e428aeaa171b9
+  added_at: '2026-12-01T18:42:08.908094+00:00'
+  description: 850 closed Binance + Bybit perpetual futures trades with 15m pre-entry
+    ATR, holding duration, stake, MAE, and MFE in SI/CUR units.
+reports: []

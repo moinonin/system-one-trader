@@ -1,0 +1,54 @@
+{
+  "id": "SR_02_clean_drift_gate",
+  "kind": "empirical_gate_audit",
+  "status": "Falsified (lookahead leakage)",
+  "source": "docs/tradesv3binance.sqlite",
+  "target": "realized_profit (surrogate; model exp_ret absent)",
+  "held_out_split": false,
+  "entry_time_usable": false,
+  "availability_caveat": "max_rate/min_rate are whole-hold post-entry extremes; winners mechanically have larger ranges. See rosolver_study/candle_height_expret_gate/reports/REBUTTAL.md and reports/RESPONSE.md. Metrics are ex-post ledger descriptions only; do not deploy as an entry-time gate.",
+  "equation": "clean_drift_score = zscore(direction * body_ratio - wick_ratio)",
+  "metrics": {
+    "column": "clean_drift_score",
+    "comparison": ">=",
+    "grid_points": 201,
+    "min_n": 20,
+    "selection": "maximum win_rate among mean_pnl > 0 and n >= min_n; ties by n then total_pnl",
+    "best": {
+      "n": 723.0,
+      "win_rate": 0.3900414937759336,
+      "mean_pnl": 5.3602370897787,
+      "median_pnl": -88.28529696,
+      "total_pnl": 3875.45141591,
+      "threshold": -0.6974384478613888
+    },
+    "widest_positive_mean_pnl": {
+      "n": 723.0,
+      "win_rate": 0.3900414937759336,
+      "mean_pnl": 5.3602370897787,
+      "median_pnl": -88.28529696,
+      "total_pnl": 3875.45141591,
+      "threshold": -0.6974384478613888
+    },
+    "best_supported_regardless_of_mean_pnl": {
+      "n": 723.0,
+      "win_rate": 0.3900414937759336,
+      "mean_pnl": 5.3602370897787,
+      "median_pnl": -88.28529696,
+      "total_pnl": 3875.45141591,
+      "threshold": -0.6974384478613888
+    },
+    "top_candidates": [
+      {
+        "n": 723.0,
+        "win_rate": 0.3900414937759336,
+        "mean_pnl": 5.3602370897787,
+        "median_pnl": -88.28529696,
+        "total_pnl": 3875.45141591,
+        "threshold": -0.6974384478613888
+      }
+    ],
+    "eligible_gate_count": 1
+  },
+  "evidence": "Best supported window is reported even when its mean P&L is not positive."
+}

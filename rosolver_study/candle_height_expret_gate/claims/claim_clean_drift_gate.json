@@ -1,0 +1,33 @@
+{
+  "kind": "claim_empirical",
+  "status": "Superseded (same whole-hold derivation as reports/REBUTTAL.md; not an entry-gate result)",
+  "metadata": {
+    "kind": "claim_empirical",
+    "status": "Superseded (same whole-hold derivation as reports/REBUTTAL.md; not an entry-gate result)",
+    "run_id": "claim_clean_drift_gate",
+    "timestamp": "2026-12-03T00:00:00+00:00",
+    "data": "docs/tradesv3rotichUSDT10.sqlite (Strategy311rl, 1m, n=302)",
+    "model_name": null,
+    "model_version": null,
+    "assumptions": [
+      "'clean drift' score = (direction * body_ratio - wick_ratio), z-scored.",
+      "Gate sweep over 201 thresholds; best window reported."
+    ],
+    "metrics": {
+      "best_window_win_rate": 0.43820224719101125,
+      "best_window_mean_pnl": -44.59948178157304,
+      "best_window_n": 89,
+      "baseline_win_rate": 0.4470198675496689,
+      "baseline_mean_pnl": 24.17715515870861
+    }
+  },
+  "result": {
+    "finding": "The 'clean drift' wick/body composite does NOT gate winners here.",
+    "evidence": [
+      "Best windows on the composite score score ~0.438 win rate with NEGATIVE mean pnl (-44.6).",
+      "No positive-mean-pnl subset with n>=20 exists at any score threshold.",
+      "score is anti-correlated with profit (wick_ratio corr -0.276, body_ratio corr +0.210 but gated windows lose)."
+    ],
+    "equation": "score = z(direction * body_ratio - wick_ratio)"
+  }
+}

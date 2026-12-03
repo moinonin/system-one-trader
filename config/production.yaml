@@ -1,0 +1,9 @@
+application:
+  environment: production
+
+exchange:
+  testnet: false
+
+trading:
+  mode: paper
+  live_authorized: false

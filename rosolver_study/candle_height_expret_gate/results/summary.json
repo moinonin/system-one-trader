@@ -1,0 +1,402 @@
+{
+  "sample": {
+    "n": 302,
+    "n_pairs": 51,
+    "win_rate": 0.4470198675496689,
+    "total_pnl": 7301.500857930001,
+    "mean_pnl": 24.17715515870861,
+    "date_range": [
+      "2026-10-29",
+      "2026-12-02"
+    ]
+  },
+  "baseline": {
+    "n": 302,
+    "win_rate": 0.4470198675496689,
+    "mean_pnl": 24.17715515870861,
+    "median_pnl": -43.13552558000001,
+    "total_pnl": 7301.500857930001
+  },
+  "best_score_gate": {
+    "n": 302.0,
+    "win_rate": 0.4470198675496689,
+    "mean_pnl": 24.17715515870861,
+    "median_pnl": -43.13552558000001,
+    "total_pnl": 7301.500857930001,
+    "threshold": -0.7806142616681913
+  },
+  "best_body_ratio_gate": {
+    "n": 302.0,
+    "win_rate": 0.4470198675496689,
+    "mean_pnl": 24.17715515870861,
+    "median_pnl": -43.13552558000001,
+    "total_pnl": 7301.500857930001,
+    "threshold": 0.0
+  },
+  "aligned_positive_profit_gate": {
+    "n": 43,
+    "win_rate": 1.0,
+    "mean_pnl": 244.05015920302324,
+    "median_pnl": 227.09333275,
+    "total_pnl": 10494.15684573
+  },
+  "score_candidates": [
+    {
+      "threshold": -0.7806142616681913,
+      "n": 302,
+      "win_rate": 0.4470198675496689,
+      "mean_pnl": 24.17715515870861
+    },
+    {
+      "threshold": 0.7719403449519966,
+      "n": 89,
+      "win_rate": 0.43820224719101125,
+      "mean_pnl": -44.59948178157304
+    },
+    {
+      "threshold": 0.8167255739891175,
+      "n": 87,
+      "win_rate": 0.4367816091954023,
+      "mean_pnl": -46.38371098
+    },
+    {
+      "threshold": 0.8316539836681578,
+      "n": 87,
+      "win_rate": 0.4367816091954023,
+      "mean_pnl": -46.38371098
+    },
+    {
+      "threshold": 0.8764392127052785,
+      "n": 85,
+      "win_rate": 0.43529411764705883,
+      "mean_pnl": -48.032846549999995
+    },
+    {
+      "threshold": 0.8913676223843188,
+      "n": 83,
+      "win_rate": 0.43373493975903615,
+      "mean_pnl": -48.79753908060241
+    },
+    {
+      "threshold": 0.7570119352729565,
+      "n": 90,
+      "win_rate": 0.43333333333333335,
+      "mean_pnl": -45.96918199
+    },
+    {
+      "threshold": 0.7868687546310369,
+      "n": 88,
+      "win_rate": 0.4318181818181818,
+      "mean_pnl": -47.79825655227273
+    },
+    {
+      "threshold": 0.8017971643100772,
+      "n": 88,
+      "win_rate": 0.4318181818181818,
+      "mean_pnl": -47.79825655227273
+    },
+    {
+      "threshold": 0.9361528514214397,
+      "n": 79,
+      "win_rate": 0.43037974683544306,
+      "mean_pnl": -53.03110833658228
+    },
+    {
+      "threshold": 0.8465823933471981,
+      "n": 86,
+      "win_rate": 0.43023255813953487,
+      "mean_pnl": -49.568435218023254
+    },
+    {
+      "threshold": 0.8615108030262384,
+      "n": 86,
+      "win_rate": 0.43023255813953487,
+      "mean_pnl": -49.568435218023254
+    },
+    {
+      "threshold": 0.7420835255939162,
+      "n": 91,
+      "win_rate": 0.42857142857142855,
+      "mean_pnl": -47.4714266076923
+    },
+    {
+      "threshold": 0.9062960320633591,
+      "n": 82,
+      "win_rate": 0.4268292682926829,
+      "mean_pnl": -52.86070380426829
+    },
+    {
+      "threshold": 0.9212244417423994,
+      "n": 80,
+      "win_rate": 0.425,
+      "mean_pnl": -54.6623013035
+    }
+  ],
+  "candle_ratio_summary": {
+    "body": {
+      "n_wins": 135,
+      "n_losses": 167,
+      "mean_win": 143.68965898148141,
+      "mean_loss": 17.45507683293411,
+      "median_win": 0.0820000000000003,
+      "median_loss": 0.009800000000000031
+    },
+    "range": {
+      "n_wins": 135,
+      "n_losses": 167,
+      "mean_win": 178.87783351481463,
+      "mean_loss": 17.472183683233542,
+      "median_win": 0.1200000000000001,
+      "median_loss": 0.015600000000000003
+    },
+    "upper_wick": {
+      "n_wins": 135,
+      "n_losses": 167,
+      "mean_win": 33.192628689629565,
+      "mean_loss": 1.2800537598802408,
+      "median_win": 0.0010400000000000027,
+      "median_loss": 9.000000000000002e-06
+    },
+    "lower_wick": {
+      "n_wins": 135,
+      "n_losses": 167,
+      "mean_win": 1.9955458437036933,
+      "mean_loss": 0.5745633089820626,
+      "median_win": 1.5000000000000256e-05,
+      "median_loss": 4.200000000000037e-05
+    },
+    "upper_wick_pct": {
+      "n_wins": 135,
+      "n_losses": 167,
+      "mean_win": 0.15042974587934343,
+      "mean_loss": 0.21089004396883215,
+      "median_win": 0.11898016997166998,
+      "median_loss": 0.04166666666666821
+    },
+    "lower_wick_pct": {
+      "n_wins": 135,
+      "n_losses": 167,
+      "mean_win": 0.09172526687490296,
+      "mean_loss": 0.18846605082340598,
+      "median_win": 0.015936254980081443,
+      "median_loss": 0.07906976744185974
+    },
+    "wick_ratio": {
+      "n_wins": 135,
+      "n_losses": 167,
+      "mean_win": 0.24215501275424636,
+      "mean_loss": 0.39935609479223816,
+      "median_win": 0.21747211895910593,
+      "median_loss": 0.3892617449664415
+    },
+    "body_ratio": {
+      "n_wins": 135,
+      "n_losses": 167,
+      "mean_win": 0.7578449872457538,
+      "mean_loss": 0.6354942069966085,
+      "median_win": 0.7825278810408941,
+      "median_loss": 0.6478873239436614
+    },
+    "range_pct_of_open": {
+      "n_wins": 135,
+      "n_losses": 167,
+      "mean_win": 0.06033069013606666,
+      "mean_loss": 0.04525095606511195,
+      "median_win": 0.05625817706061927,
+      "median_loss": 0.04334778259419804
+    },
+    "price_level": {
+      "n_wins": 135,
+      "n_losses": 167,
+      "mean_win": 0.06236516879037568,
+      "mean_loss": -0.4964480416283037,
+      "median_win": 0.35964579267454294,
+      "median_loss": -0.48095996135165536
+    }
+  },
+  "feature_correlations": {
+    "body": {
+      "pearson": 0.1377056950821296,
+      "auc": 0.6157241073408738
+    },
+    "range": {
+      "pearson": 0.14518264521773983,
+      "auc": 0.5954978931026835
+    },
+    "upper_wick": {
+      "pearson": 0.14706835621389183,
+      "auc": 0.6420048791306276
+    },
+    "lower_wick": {
+      "pearson": 0.06906974073455309,
+      "auc": 0.5383455311599024
+    },
+    "upper_wick_pct": {
+      "pearson": -0.13317873979024192,
+      "auc": 0.5263473053892216
+    },
+    "lower_wick_pct": {
+      "pearson": -0.19943770906323616,
+      "auc": 0.46023508538478597
+    },
+    "wick_ratio": {
+      "pearson": -0.27647862267127515,
+      "auc": 0.36675537813262366
+    },
+    "body_ratio": {
+      "pearson": 0.21038048545756968,
+      "auc": 0.5943224661787536
+    },
+    "range_pct_of_open": {
+      "pearson": 0.511554798510851,
+      "auc": 0.8272787757817698
+    },
+    "price_level": {
+      "pearson": 0.1450100806917251,
+      "auc": 0.5726325127522732
+    }
+  },
+  "discovery": {
+    "candle_height_signal": "range_pct_of_open (range / |open price|), AUC 0.827. The 4-part wick/body composite gate does NOT separate winners (best windows ~0.43 win rate, negative mean pnl), so volatility-scaled height is the usable gate, not cleanliness.",
+    "baseline_win_rate": 0.447,
+    "baseline_mean_pnl": 24.18,
+    "gate_range_pct_top_win": [
+      {
+        "n": 27,
+        "win_rate": 0.8888888888888888,
+        "mean_pnl": 219.4559544777778,
+        "median_pnl": 275.36148245,
+        "total_pnl": 5925.3107709000005,
+        "threshold": 0.0736
+      },
+      {
+        "n": 27,
+        "win_rate": 0.8888888888888888,
+        "mean_pnl": 219.4559544777778,
+        "median_pnl": 275.36148245,
+        "total_pnl": 5925.3107709000005,
+        "threshold": 0.0731
+      },
+      {
+        "n": 27,
+        "win_rate": 0.8888888888888888,
+        "mean_pnl": 219.4559544777778,
+        "median_pnl": 275.36148245,
+        "total_pnl": 5925.3107709000005,
+        "threshold": 0.0726
+      },
+      {
+        "n": 26,
+        "win_rate": 0.8846153846153846,
+        "mean_pnl": 215.95924165153843,
+        "median_pnl": 275.31889882999997,
+        "total_pnl": 5614.94028294,
+        "threshold": 0.075
+      },
+      {
+        "n": 26,
+        "win_rate": 0.8846153846153846,
+        "mean_pnl": 215.95924165153843,
+        "median_pnl": 275.31889882999997,
+        "total_pnl": 5614.94028294,
+        "threshold": 0.0745
+      },
+      {
+        "n": 26,
+        "win_rate": 0.8846153846153846,
+        "mean_pnl": 215.95924165153843,
+        "median_pnl": 275.31889882999997,
+        "total_pnl": 5614.94028294,
+        "threshold": 0.074
+      },
+      {
+        "n": 29,
+        "win_rate": 0.8620689655172413,
+        "mean_pnl": 210.85410885137932,
+        "median_pnl": 275.27631521,
+        "total_pnl": 6114.76915669,
+        "threshold": 0.0722
+      },
+      {
+        "n": 29,
+        "win_rate": 0.8620689655172413,
+        "mean_pnl": 210.85410885137932,
+        "median_pnl": 275.27631521,
+        "total_pnl": 6114.76915669,
+        "threshold": 0.0717
+      }
+    ],
+    "gate_range_pct_top_n": [
+      {
+        "n": 1,
+        "win_rate": 1.0,
+        "mean_pnl": 275.27631521,
+        "threshold": 0.1148
+      },
+      {
+        "n": 3,
+        "win_rate": 1.0,
+        "mean_pnl": 298.2191274466667,
+        "threshold": 0.1042
+      },
+      {
+        "n": 3,
+        "win_rate": 1.0,
+        "mean_pnl": 298.2191274466667,
+        "threshold": 0.1032
+      },
+      {
+        "n": 3,
+        "win_rate": 1.0,
+        "mean_pnl": 298.2191274466667,
+        "threshold": 0.1028
+      },
+      {
+        "n": 3,
+        "win_rate": 1.0,
+        "mean_pnl": 298.2191274466667,
+        "threshold": 0.1023
+      },
+      {
+        "n": 3,
+        "win_rate": 1.0,
+        "mean_pnl": 298.2191274466667,
+        "threshold": 0.1018
+      },
+      {
+        "n": 3,
+        "win_rate": 1.0,
+        "mean_pnl": 298.2191274466667,
+        "threshold": 0.1014
+      },
+      {
+        "n": 3,
+        "win_rate": 1.0,
+        "mean_pnl": 298.2191274466667,
+        "threshold": 0.1009
+      }
+    ],
+    "gate_range_raw_top_n": [
+      {
+        "n": 302,
+        "win_rate": 0.4470198675496689,
+        "mean_pnl": 24.17715515870861,
+        "threshold": 1.1500000000000008e-05
+      }
+    ],
+    "side_range_pct": [
+      {
+        "mean": 0.0446,
+        "median": 0.0408,
+        "std": 0.0116,
+        "count": 118
+      },
+      {
+        "mean": 0.0567,
+        "median": 0.0523,
+        "std": 0.0145,
+        "count": 184
+      }
+    ]
+  }
+}

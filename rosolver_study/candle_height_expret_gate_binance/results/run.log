@@ -1,0 +1,140 @@
+{
+  "source": {
+    "path": "docs/tradesv3binance.sqlite",
+    "rows_in_trades": 747,
+    "usable_rows": 723,
+    "dropped_rows": 24,
+    "pairs": 57,
+    "strategies": [
+      "Strategy305rl",
+      "Strategy309rl",
+      "Strategy312rl"
+    ],
+    "timeframes": [
+      1,
+      15
+    ],
+    "open_date_min": "2026-10-03 21:45:11.094541",
+    "open_date_max": "2026-12-01 02:48:57.896051"
+  },
+  "baseline": {
+    "n": 723,
+    "win_rate": 0.3900414937759336,
+    "mean_pnl": 5.3602370897787,
+    "median_pnl": -88.28529696,
+    "total_pnl": 3875.45141591,
+    "n_wins": 282,
+    "n_losses": 441
+  },
+  "range_pct_auc": 0.8304345378813464,
+  "body_ratio_auc": 0.3833285087084479,
+  "wick_ratio_auc": 0.6018317492481626,
+  "best_range_pct_gate": {
+    "n": 25.0,
+    "win_rate": 0.8,
+    "mean_pnl": 930.9872299648,
+    "median_pnl": 1230.21161489,
+    "total_pnl": 23274.68074912,
+    "threshold": 0.20240754969164015
+  },
+  "widest_range_pct_gate": {
+    "n": 723.0,
+    "win_rate": 0.3900414937759336,
+    "mean_pnl": 5.3602370897787,
+    "median_pnl": -88.28529696,
+    "total_pnl": 3875.45141591,
+    "threshold": 0.02052381681727682
+  },
+  "transferred_rotich_range_gate": {
+    "n": 265,
+    "win_rate": 0.6981132075471698,
+    "mean_pnl": 214.87614569233966,
+    "median_pnl": 347.94409876,
+    "total_pnl": 56942.17860847001,
+    "threshold": 0.0736
+  },
+  "best_clean_drift_gate": {
+    "n": 723.0,
+    "win_rate": 0.3900414937759336,
+    "mean_pnl": 5.3602370897787,
+    "median_pnl": -88.28529696,
+    "total_pnl": 3875.45141591,
+    "threshold": -0.6974384478613888
+  },
+  "best_supported_clean_drift_window": {
+    "n": 723.0,
+    "win_rate": 0.3900414937759336,
+    "mean_pnl": 5.3602370897787,
+    "median_pnl": -88.28529696,
+    "total_pnl": 3875.45141591,
+    "threshold": -0.6974384478613888
+  },
+  "subgroups": {
+    "Strategy305rl|15m": {
+      "n": 151,
+      "win_rate": 0.36423841059602646,
+      "mean_pnl": -92.92256135854305,
+      "range_pct_auc": 0.5659090909090909,
+      "best_range_gate": {
+        "n": 27.0,
+        "win_rate": 0.48148148148148145,
+        "mean_pnl": 270.90248867925925,
+        "median_pnl": -234.59422864,
+        "total_pnl": 7314.36719434,
+        "threshold": 0.18170811726722325
+      },
+      "transferred_gate": {
+        "n": 108,
+        "win_rate": 0.42592592592592593,
+        "mean_pnl": -67.60140730259258,
+        "median_pnl": -287.87449350500003,
+        "total_pnl": -7300.951988679998,
+        "threshold": 0.0736
+      }
+    },
+    "Strategy309rl|1m": {
+      "n": 74,
+      "win_rate": 0.40540540540540543,
+      "mean_pnl": -29.494787600675686,
+      "range_pct_auc": 0.7628787878787879,
+      "best_range_gate": {
+        "n": 25.0,
+        "win_rate": 0.68,
+        "mean_pnl": 131.6368626104,
+        "median_pnl": 217.772901,
+        "total_pnl": 3290.9215652599996,
+        "threshold": 0.07734097044156256
+      },
+      "transferred_gate": {
+        "n": 31,
+        "win_rate": 0.6129032258064516,
+        "mean_pnl": 93.16665557032259,
+        "median_pnl": 104.63220996,
+        "total_pnl": 2888.16632268,
+        "threshold": 0.0736
+      }
+    },
+    "Strategy312rl|1m": {
+      "n": 498,
+      "win_rate": 0.39558232931726905,
+      "mean_pnl": 40.34010534839358,
+      "range_pct_auc": 0.9557650471356055,
+      "best_range_gate": {
+        "n": 66.0,
+        "win_rate": 1.0,
+        "mean_pnl": 723.677622329697,
+        "median_pnl": 650.38702905,
+        "total_pnl": 47762.723073760004,
+        "threshold": 0.10883978990089002
+      },
+      "transferred_gate": {
+        "n": 126,
+        "win_rate": 0.9523809523809523,
+        "mean_pnl": 486.9441609084921,
+        "median_pnl": 410.626834485,
+        "total_pnl": 61354.96427447,
+        "threshold": 0.0736
+      }
+    }
+  }
+}

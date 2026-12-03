@@ -1,0 +1,3427 @@
+{
+  "entry": {
+    "binance_250": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.49,
+      "probs": {
+        "GO_LONG": 0.08,
+        "GO_SHORT": 0.26,
+        "DO_NOTHING": 0.66
+      },
+      "p_profitable": 0.23
+    },
+    "binance_258": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.77,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.12,
+        "DO_NOTHING": 0.85
+      },
+      "p_profitable": 0.27
+    },
+    "binance_249_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.67,
+      "probs": {
+        "GO_LONG": 0.12,
+        "GO_SHORT": 0.1,
+        "DO_NOTHING": 0.78
+      },
+      "p_profitable": 0.29
+    },
+    "binance_283": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.79,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.1,
+        "DO_NOTHING": 0.86
+      },
+      "p_profitable": 0.23
+    },
+    "binance_274": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.61,
+      "probs": {
+        "GO_LONG": 0.01,
+        "GO_SHORT": 0.25,
+        "DO_NOTHING": 0.74
+      },
+      "p_profitable": 0.22
+    },
+    "rotich_10": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.94,
+      "probs": {
+        "GO_LONG": 0.01,
+        "GO_SHORT": 0.03,
+        "DO_NOTHING": 0.96
+      },
+      "p_profitable": 0.27
+    },
+    "binance_246_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.34,
+      "probs": {
+        "GO_LONG": 0.06,
+        "GO_SHORT": 0.56,
+        "DO_NOTHING": 0.38
+      },
+      "p_profitable": 0.31
+    },
+    "rotich_4": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.31,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.43,
+        "DO_NOTHING": 0.54
+      },
+      "p_profitable": 0.27
+    },
+    "binance_288": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.44,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.32,
+        "DO_NOTHING": 0.63
+      },
+      "p_profitable": 0.25
+    },
+    "binance_268": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.55,
+      "probs": {
+        "GO_LONG": 0.2,
+        "GO_SHORT": 0.1,
+        "DO_NOTHING": 0.7
+      },
+      "p_profitable": 0.32
+    },
+    "binance_279": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.72,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.15,
+        "DO_NOTHING": 0.81
+      },
+      "p_profitable": 0.22
+    },
+    "rotich_1_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.33,
+      "probs": {
+        "GO_LONG": 0.06,
+        "GO_SHORT": 0.55,
+        "DO_NOTHING": 0.39
+      },
+      "p_profitable": 0.26
+    },
+    "binance_299_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.5,
+      "probs": {
+        "GO_LONG": 0.3,
+        "GO_SHORT": 0.03,
+        "DO_NOTHING": 0.67
+      },
+      "p_profitable": 0.34
+    },
+    "binance_312_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.58,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.23,
+        "DO_NOTHING": 0.72
+      },
+      "p_profitable": 0.26
+    },
+    "binance_305": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.55,
+      "probs": {
+        "GO_LONG": 0.08,
+        "GO_SHORT": 0.22,
+        "DO_NOTHING": 0.7
+      },
+      "p_profitable": 0.24
+    },
+    "binance_302": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.53,
+      "probs": {
+        "GO_LONG": 0.01,
+        "GO_SHORT": 0.3,
+        "DO_NOTHING": 0.69
+      },
+      "p_profitable": 0.22
+    },
+    "binance_322": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.61,
+      "probs": {
+        "GO_LONG": 0.14,
+        "GO_SHORT": 0.12,
+        "DO_NOTHING": 0.74
+      },
+      "p_profitable": 0.24
+    },
+    "binance_333_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.67,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.17,
+        "DO_NOTHING": 0.78
+      },
+      "p_profitable": 0.21
+    },
+    "rotich_15_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.79,
+      "probs": {
+        "GO_LONG": 0.1,
+        "GO_SHORT": 0.04,
+        "DO_NOTHING": 0.86
+      },
+      "p_profitable": 0.27
+    },
+    "binance_325_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.66,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.21,
+        "DO_NOTHING": 0.77
+      },
+      "p_profitable": 0.21
+    },
+    "binance_340": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.61,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.24,
+        "DO_NOTHING": 0.74
+      },
+      "p_profitable": 0.21
+    },
+    "binance_344": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.2,
+      "probs": {
+        "GO_LONG": 0.47,
+        "GO_SHORT": 0.22,
+        "DO_NOTHING": 0.31
+      },
+      "p_profitable": 0.42
+    },
+    "binance_330_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.35,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.41,
+        "DO_NOTHING": 0.57
+      },
+      "p_profitable": 0.23
+    },
+    "binance_335": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.46,
+      "probs": {
+        "GO_LONG": 0.12,
+        "GO_SHORT": 0.24,
+        "DO_NOTHING": 0.64
+      },
+      "p_profitable": 0.26
+    },
+    "binance_347": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.79,
+      "probs": {
+        "GO_LONG": 0.01,
+        "GO_SHORT": 0.13,
+        "DO_NOTHING": 0.86
+      },
+      "p_profitable": 0.2
+    },
+    "binance_350": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.73,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.15,
+        "DO_NOTHING": 0.82
+      },
+      "p_profitable": 0.22
+    },
+    "binance_352": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.88,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.05,
+        "DO_NOTHING": 0.92
+      },
+      "p_profitable": 0.25
+    },
+    "binance_374_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.76,
+      "probs": {
+        "GO_LONG": 0.12,
+        "GO_SHORT": 0.04,
+        "DO_NOTHING": 0.84
+      },
+      "p_profitable": 0.26
+    },
+    "binance_374": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.5,
+      "probs": {
+        "GO_LONG": 0.2,
+        "GO_SHORT": 0.13,
+        "DO_NOTHING": 0.67
+      },
+      "p_profitable": 0.27
+    },
+    "binance_361": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.76,
+      "probs": {
+        "GO_LONG": 0.06,
+        "GO_SHORT": 0.1,
+        "DO_NOTHING": 0.84
+      },
+      "p_profitable": 0.24
+    },
+    "binance_382": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.85,
+      "probs": {
+        "GO_LONG": 0.01,
+        "GO_SHORT": 0.09,
+        "DO_NOTHING": 0.9
+      },
+      "p_profitable": 0.19
+    },
+    "binance_389_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.92,
+      "probs": {
+        "GO_LONG": 0.01,
+        "GO_SHORT": 0.04,
+        "DO_NOTHING": 0.95
+      },
+      "p_profitable": 0.19
+    },
+    "binance_357": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.7,
+      "probs": {
+        "GO_LONG": 0.01,
+        "GO_SHORT": 0.19,
+        "DO_NOTHING": 0.8
+      },
+      "p_profitable": 0.19
+    },
+    "binance_391": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.86,
+      "probs": {
+        "GO_LONG": 0.07,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.91
+      },
+      "p_profitable": 0.23
+    },
+    "binance_377": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.74,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.14,
+        "DO_NOTHING": 0.83
+      },
+      "p_profitable": 0.25
+    },
+    "binance_369": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.48,
+      "probs": {
+        "GO_LONG": 0.3,
+        "GO_SHORT": 0.05,
+        "DO_NOTHING": 0.65
+      },
+      "p_profitable": 0.36
+    },
+    "rotich_29": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.66,
+      "probs": {
+        "GO_LONG": 0.01,
+        "GO_SHORT": 0.22,
+        "DO_NOTHING": 0.77
+      },
+      "p_profitable": 0.2
+    },
+    "binance_403": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.6,
+      "probs": {
+        "GO_LONG": 0.07,
+        "GO_SHORT": 0.2,
+        "DO_NOTHING": 0.73
+      },
+      "p_profitable": 0.27
+    },
+    "binance_413": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.74,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.15,
+        "DO_NOTHING": 0.83
+      },
+      "p_profitable": 0.22
+    },
+    "binance_398": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.42,
+      "probs": {
+        "GO_LONG": 0.61,
+        "GO_SHORT": 0.01,
+        "DO_NOTHING": 0.38
+      },
+      "p_profitable": 0.41
+    },
+    "binance_406_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.46,
+      "probs": {
+        "GO_LONG": 0.25,
+        "GO_SHORT": 0.11,
+        "DO_NOTHING": 0.64
+      },
+      "p_profitable": 0.31
+    },
+    "binance_415": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.53,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.29,
+        "DO_NOTHING": 0.69
+      },
+      "p_profitable": 0.23
+    },
+    "binance_411_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.83,
+      "probs": {
+        "GO_LONG": 0.01,
+        "GO_SHORT": 0.1,
+        "DO_NOTHING": 0.89
+      },
+      "p_profitable": 0.22
+    },
+    "rotich_39": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.62,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.23,
+        "DO_NOTHING": 0.75
+      },
+      "p_profitable": 0.2
+    },
+    "binance_420_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.38,
+      "probs": {
+        "GO_LONG": 0.59,
+        "GO_SHORT": 0.12,
+        "DO_NOTHING": 0.29
+      },
+      "p_profitable": 0.42
+    },
+    "binance_431": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.85,
+      "probs": {
+        "GO_LONG": 0.06,
+        "GO_SHORT": 0.04,
+        "DO_NOTHING": 0.9
+      },
+      "p_profitable": 0.25
+    },
+    "rotich_41": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.19,
+      "probs": {
+        "GO_LONG": 0.1,
+        "GO_SHORT": 0.46,
+        "DO_NOTHING": 0.44
+      },
+      "p_profitable": 0.26
+    },
+    "binance_422": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.5,
+      "probs": {
+        "GO_LONG": 0.2,
+        "GO_SHORT": 0.13,
+        "DO_NOTHING": 0.67
+      },
+      "p_profitable": 0.31
+    },
+    "binance_436": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.72,
+      "probs": {
+        "GO_LONG": 0.08,
+        "GO_SHORT": 0.11,
+        "DO_NOTHING": 0.81
+      },
+      "p_profitable": 0.28
+    },
+    "binance_443": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.66,
+      "probs": {
+        "GO_LONG": 0.19,
+        "GO_SHORT": 0.04,
+        "DO_NOTHING": 0.77
+      },
+      "p_profitable": 0.34
+    },
+    "rotich_44": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.42,
+      "probs": {
+        "GO_LONG": 0.25,
+        "GO_SHORT": 0.14,
+        "DO_NOTHING": 0.61
+      },
+      "p_profitable": 0.27
+    },
+    "binance_452_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.62,
+      "probs": {
+        "GO_LONG": 0.07,
+        "GO_SHORT": 0.18,
+        "DO_NOTHING": 0.75
+      },
+      "p_profitable": 0.26
+    },
+    "binance_458": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.67,
+      "probs": {
+        "GO_LONG": 0.18,
+        "GO_SHORT": 0.04,
+        "DO_NOTHING": 0.78
+      },
+      "p_profitable": 0.33
+    },
+    "binance_466": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.52,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.28,
+        "DO_NOTHING": 0.68
+      },
+      "p_profitable": 0.25
+    },
+    "binance_454_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.19,
+      "probs": {
+        "GO_LONG": 0.15,
+        "GO_SHORT": 0.46,
+        "DO_NOTHING": 0.39
+      },
+      "p_profitable": 0.37
+    },
+    "binance_460": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.22,
+      "probs": {
+        "GO_LONG": 0.14,
+        "GO_SHORT": 0.48,
+        "DO_NOTHING": 0.38
+      },
+      "p_profitable": 0.35
+    },
+    "binance_469": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.83,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.09,
+        "DO_NOTHING": 0.89
+      },
+      "p_profitable": 0.3
+    },
+    "binance_448": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.7,
+      "probs": {
+        "GO_LONG": 0.15,
+        "GO_SHORT": 0.05,
+        "DO_NOTHING": 0.8
+      },
+      "p_profitable": 0.36
+    },
+    "binance_471_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.24,
+      "probs": {
+        "GO_LONG": 0.38,
+        "GO_SHORT": 0.13,
+        "DO_NOTHING": 0.49
+      },
+      "p_profitable": 0.38
+    },
+    "binance_474": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.64,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.2,
+        "DO_NOTHING": 0.76
+      },
+      "p_profitable": 0.22
+    },
+    "rotich_53": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.62,
+      "probs": {
+        "GO_LONG": 0.17,
+        "GO_SHORT": 0.08,
+        "DO_NOTHING": 0.75
+      },
+      "p_profitable": 0.28
+    },
+    "binance_478": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.8,
+      "probs": {
+        "GO_LONG": 0.09,
+        "GO_SHORT": 0.04,
+        "DO_NOTHING": 0.87
+      },
+      "p_profitable": 0.29
+    },
+    "binance_490": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.43,
+      "probs": {
+        "GO_LONG": 0.18,
+        "GO_SHORT": 0.2,
+        "DO_NOTHING": 0.62
+      },
+      "p_profitable": 0.32
+    },
+    "rotich_55_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.14,
+      "probs": {
+        "GO_LONG": 0.38,
+        "GO_SHORT": 0.19,
+        "DO_NOTHING": 0.43
+      },
+      "p_profitable": 0.35
+    },
+    "rotich_64": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.72,
+      "probs": {
+        "GO_LONG": 0.12,
+        "GO_SHORT": 0.07,
+        "DO_NOTHING": 0.81
+      },
+      "p_profitable": 0.26
+    },
+    "binance_488": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.6,
+      "probs": {
+        "GO_LONG": 0.1,
+        "GO_SHORT": 0.17,
+        "DO_NOTHING": 0.73
+      },
+      "p_profitable": 0.31
+    },
+    "rotich_58": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.06,
+      "probs": {
+        "GO_LONG": 0.32,
+        "GO_SHORT": 0.31,
+        "DO_NOTHING": 0.37
+      },
+      "p_profitable": 0.35
+    },
+    "binance_483": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.77,
+      "probs": {
+        "GO_LONG": 0.01,
+        "GO_SHORT": 0.14,
+        "DO_NOTHING": 0.85
+      },
+      "p_profitable": 0.22
+    },
+    "binance_494": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.35,
+      "probs": {
+        "GO_LONG": 0.27,
+        "GO_SHORT": 0.16,
+        "DO_NOTHING": 0.57
+      },
+      "p_profitable": 0.33
+    },
+    "binance_499": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.79,
+      "probs": {
+        "GO_LONG": 0.09,
+        "GO_SHORT": 0.05,
+        "DO_NOTHING": 0.86
+      },
+      "p_profitable": 0.28
+    },
+    "binance_502": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.26,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.46,
+        "DO_NOTHING": 0.51
+      },
+      "p_profitable": 0.3
+    },
+    "rotich_69": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.38,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.59,
+        "DO_NOTHING": 0.36
+      },
+      "p_profitable": 0.32
+    },
+    "binance_505": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.35,
+      "probs": {
+        "GO_LONG": 0.24,
+        "GO_SHORT": 0.19,
+        "DO_NOTHING": 0.57
+      },
+      "p_profitable": 0.32
+    },
+    "rotich_73": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.64,
+      "probs": {
+        "GO_LONG": 0.08,
+        "GO_SHORT": 0.16,
+        "DO_NOTHING": 0.76
+      },
+      "p_profitable": 0.26
+    },
+    "binance_507_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.28,
+      "probs": {
+        "GO_LONG": 0.15,
+        "GO_SHORT": 0.33,
+        "DO_NOTHING": 0.52
+      },
+      "p_profitable": 0.35
+    },
+    "binance_509": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.35,
+      "probs": {
+        "GO_LONG": 0.25,
+        "GO_SHORT": 0.18,
+        "DO_NOTHING": 0.57
+      },
+      "p_profitable": 0.37
+    },
+    "rotich_81": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.33,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.43,
+        "DO_NOTHING": 0.55
+      },
+      "p_profitable": 0.24
+    },
+    "binance_517": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.6,
+      "probs": {
+        "GO_LONG": 0.2,
+        "GO_SHORT": 0.07,
+        "DO_NOTHING": 0.73
+      },
+      "p_profitable": 0.28
+    },
+    "rotich_86": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.34,
+      "probs": {
+        "GO_LONG": 0.13,
+        "GO_SHORT": 0.31,
+        "DO_NOTHING": 0.56
+      },
+      "p_profitable": 0.31
+    },
+    "binance_512": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.66,
+      "probs": {
+        "GO_LONG": 0.01,
+        "GO_SHORT": 0.22,
+        "DO_NOTHING": 0.77
+      },
+      "p_profitable": 0.22
+    },
+    "binance_521_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.34,
+      "probs": {
+        "GO_LONG": 0.35,
+        "GO_SHORT": 0.09,
+        "DO_NOTHING": 0.56
+      },
+      "p_profitable": 0.4
+    },
+    "binance_526": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.52,
+      "probs": {
+        "GO_LONG": 0.12,
+        "GO_SHORT": 0.2,
+        "DO_NOTHING": 0.68
+      },
+      "p_profitable": 0.29
+    },
+    "binance_536": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.46,
+      "probs": {
+        "GO_LONG": 0.27,
+        "GO_SHORT": 0.09,
+        "DO_NOTHING": 0.64
+      },
+      "p_profitable": 0.39
+    },
+    "rotich_95": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.38,
+      "probs": {
+        "GO_LONG": 0.27,
+        "GO_SHORT": 0.14,
+        "DO_NOTHING": 0.59
+      },
+      "p_profitable": 0.35
+    },
+    "rotich_97": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.4,
+      "probs": {
+        "GO_LONG": 0.22,
+        "GO_SHORT": 0.18,
+        "DO_NOTHING": 0.6
+      },
+      "p_profitable": 0.35
+    },
+    "binance_540_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.61,
+      "probs": {
+        "GO_LONG": 0.09,
+        "GO_SHORT": 0.17,
+        "DO_NOTHING": 0.74
+      },
+      "p_profitable": 0.34
+    },
+    "binance_552": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.72,
+      "probs": {
+        "GO_LONG": 0.09,
+        "GO_SHORT": 0.1,
+        "DO_NOTHING": 0.81
+      },
+      "p_profitable": 0.24
+    },
+    "binance_559": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.3,
+      "probs": {
+        "GO_LONG": 0.19,
+        "GO_SHORT": 0.28,
+        "DO_NOTHING": 0.53
+      },
+      "p_profitable": 0.34
+    },
+    "binance_542": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.19,
+      "probs": {
+        "GO_LONG": 0.46,
+        "GO_SHORT": 0.13,
+        "DO_NOTHING": 0.41
+      },
+      "p_profitable": 0.37
+    },
+    "rotich_101": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.44,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.34,
+        "DO_NOTHING": 0.63
+      },
+      "p_profitable": 0.27
+    },
+    "binance_558_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.53,
+      "probs": {
+        "GO_LONG": 0.22,
+        "GO_SHORT": 0.09,
+        "DO_NOTHING": 0.69
+      },
+      "p_profitable": 0.35
+    },
+    "binance_562": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.56,
+      "probs": {
+        "GO_LONG": 0.01,
+        "GO_SHORT": 0.28,
+        "DO_NOTHING": 0.71
+      },
+      "p_profitable": 0.22
+    },
+    "binance_565": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.77,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.13,
+        "DO_NOTHING": 0.85
+      },
+      "p_profitable": 0.21
+    },
+    "rotich_110": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.43,
+      "probs": {
+        "GO_LONG": 0.07,
+        "GO_SHORT": 0.31,
+        "DO_NOTHING": 0.62
+      },
+      "p_profitable": 0.33
+    },
+    "rotich_108": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.61,
+      "probs": {
+        "GO_LONG": 0.16,
+        "GO_SHORT": 0.1,
+        "DO_NOTHING": 0.74
+      },
+      "p_profitable": 0.26
+    },
+    "binance_573_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.31,
+      "probs": {
+        "GO_LONG": 0.54,
+        "GO_SHORT": 0.08,
+        "DO_NOTHING": 0.38
+      },
+      "p_profitable": 0.46
+    },
+    "rotich_115": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.77,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.11,
+        "DO_NOTHING": 0.85
+      },
+      "p_profitable": 0.25
+    },
+    "binance_579": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.76,
+      "probs": {
+        "GO_LONG": 0.13,
+        "GO_SHORT": 0.03,
+        "DO_NOTHING": 0.84
+      },
+      "p_profitable": 0.31
+    },
+    "binance_586_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.46,
+      "probs": {
+        "GO_LONG": 0.35,
+        "GO_SHORT": 0.01,
+        "DO_NOTHING": 0.64
+      },
+      "p_profitable": 0.38
+    },
+    "rotich_124": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.24,
+      "probs": {
+        "GO_LONG": 0.09,
+        "GO_SHORT": 0.49,
+        "DO_NOTHING": 0.42
+      },
+      "p_profitable": 0.34
+    },
+    "binance_590": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.7,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.18,
+        "DO_NOTHING": 0.8
+      },
+      "p_profitable": 0.23
+    },
+    "binance_595": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.3,
+      "probs": {
+        "GO_LONG": 0.27,
+        "GO_SHORT": 0.2,
+        "DO_NOTHING": 0.53
+      },
+      "p_profitable": 0.33
+    },
+    "binance_582": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.76,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.13,
+        "DO_NOTHING": 0.84
+      },
+      "p_profitable": 0.27
+    },
+    "binance_592_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.34,
+      "probs": {
+        "GO_LONG": 0.08,
+        "GO_SHORT": 0.56,
+        "DO_NOTHING": 0.36
+      },
+      "p_profitable": 0.32
+    },
+    "binance_599": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.56,
+      "probs": {
+        "GO_LONG": 0.1,
+        "GO_SHORT": 0.19,
+        "DO_NOTHING": 0.71
+      },
+      "p_profitable": 0.27
+    },
+    "binance_605_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.48,
+      "probs": {
+        "GO_LONG": 0.14,
+        "GO_SHORT": 0.21,
+        "DO_NOTHING": 0.65
+      },
+      "p_profitable": 0.34
+    },
+    "rotich_128": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.46,
+      "probs": {
+        "GO_LONG": 0.15,
+        "GO_SHORT": 0.21,
+        "DO_NOTHING": 0.64
+      },
+      "p_profitable": 0.27
+    },
+    "rotich_133_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.58,
+      "probs": {
+        "GO_LONG": 0.15,
+        "GO_SHORT": 0.13,
+        "DO_NOTHING": 0.72
+      },
+      "p_profitable": 0.35
+    },
+    "binance_607": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.5,
+      "probs": {
+        "GO_LONG": 0.15,
+        "GO_SHORT": 0.18,
+        "DO_NOTHING": 0.67
+      },
+      "p_profitable": 0.32
+    },
+    "rotich_137": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.42,
+      "probs": {
+        "GO_LONG": 0.25,
+        "GO_SHORT": 0.14,
+        "DO_NOTHING": 0.61
+      },
+      "p_profitable": 0.31
+    },
+    "rotich_139": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.31,
+      "probs": {
+        "GO_LONG": 0.08,
+        "GO_SHORT": 0.38,
+        "DO_NOTHING": 0.54
+      },
+      "p_profitable": 0.29
+    },
+    "binance_617": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.48,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.31,
+        "DO_NOTHING": 0.65
+      },
+      "p_profitable": 0.26
+    },
+    "binance_621": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.55,
+      "probs": {
+        "GO_LONG": 0.22,
+        "GO_SHORT": 0.08,
+        "DO_NOTHING": 0.7
+      },
+      "p_profitable": 0.33
+    },
+    "binance_612": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.49,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.32,
+        "DO_NOTHING": 0.66
+      },
+      "p_profitable": 0.22
+    },
+    "binance_620_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.73,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.14,
+        "DO_NOTHING": 0.82
+      },
+      "p_profitable": 0.24
+    },
+    "rotich_147": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.58,
+      "probs": {
+        "GO_LONG": 0.19,
+        "GO_SHORT": 0.09,
+        "DO_NOTHING": 0.72
+      },
+      "p_profitable": 0.34
+    },
+    "rotich_149": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.44,
+      "probs": {
+        "GO_LONG": 0.21,
+        "GO_SHORT": 0.16,
+        "DO_NOTHING": 0.63
+      },
+      "p_profitable": 0.35
+    },
+    "rotich_158": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.16,
+      "probs": {
+        "GO_LONG": 0.16,
+        "GO_SHORT": 0.4,
+        "DO_NOTHING": 0.44
+      },
+      "p_profitable": 0.32
+    },
+    "rotich_156_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.28,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.52,
+        "DO_NOTHING": 0.45
+      },
+      "p_profitable": 0.28
+    },
+    "rotich_152_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.73,
+      "probs": {
+        "GO_LONG": 0.01,
+        "GO_SHORT": 0.17,
+        "DO_NOTHING": 0.82
+      },
+      "p_profitable": 0.19
+    },
+    "binance_626": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.35,
+      "probs": {
+        "GO_LONG": 0.1,
+        "GO_SHORT": 0.33,
+        "DO_NOTHING": 0.57
+      },
+      "p_profitable": 0.32
+    },
+    "rotich_167": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.19,
+      "probs": {
+        "GO_LONG": 0.46,
+        "GO_SHORT": 0.1,
+        "DO_NOTHING": 0.44
+      },
+      "p_profitable": 0.44
+    },
+    "binance_633_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.49,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.29,
+        "DO_NOTHING": 0.66
+      },
+      "p_profitable": 0.28
+    },
+    "rotich_172": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.3,
+      "probs": {
+        "GO_LONG": 0.16,
+        "GO_SHORT": 0.31,
+        "DO_NOTHING": 0.53
+      },
+      "p_profitable": 0.3
+    },
+    "binance_630": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.55,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.25,
+        "DO_NOTHING": 0.7
+      },
+      "p_profitable": 0.28
+    },
+    "rotich_190": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.53,
+      "probs": {
+        "GO_LONG": 0.13,
+        "GO_SHORT": 0.18,
+        "DO_NOTHING": 0.69
+      },
+      "p_profitable": 0.24
+    },
+    "rotich_196_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.64,
+      "probs": {
+        "GO_LONG": 0.15,
+        "GO_SHORT": 0.09,
+        "DO_NOTHING": 0.76
+      },
+      "p_profitable": 0.32
+    },
+    "binance_645": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.25,
+      "probs": {
+        "GO_LONG": 0.47,
+        "GO_SHORT": 0.03,
+        "DO_NOTHING": 0.5
+      },
+      "p_profitable": 0.4
+    },
+    "rotich_182": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.34,
+      "probs": {
+        "GO_LONG": 0.36,
+        "GO_SHORT": 0.08,
+        "DO_NOTHING": 0.56
+      },
+      "p_profitable": 0.37
+    },
+    "rotich_193": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.66,
+      "probs": {
+        "GO_LONG": 0.01,
+        "GO_SHORT": 0.22,
+        "DO_NOTHING": 0.77
+      },
+      "p_profitable": 0.21
+    },
+    "binance_639": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.5,
+      "probs": {
+        "GO_LONG": 0.23,
+        "GO_SHORT": 0.1,
+        "DO_NOTHING": 0.67
+      },
+      "p_profitable": 0.34
+    },
+    "binance_635": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.55,
+      "probs": {
+        "GO_LONG": 0.07,
+        "GO_SHORT": 0.23,
+        "DO_NOTHING": 0.7
+      },
+      "p_profitable": 0.31
+    },
+    "rotich_197": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.31,
+      "probs": {
+        "GO_LONG": 0.14,
+        "GO_SHORT": 0.32,
+        "DO_NOTHING": 0.54
+      },
+      "p_profitable": 0.29
+    },
+    "binance_656": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.13,
+      "probs": {
+        "GO_LONG": 0.42,
+        "GO_SHORT": 0.26,
+        "DO_NOTHING": 0.32
+      },
+      "p_profitable": 0.41
+    },
+    "binance_667": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.68,
+      "probs": {
+        "GO_LONG": 0.14,
+        "GO_SHORT": 0.07,
+        "DO_NOTHING": 0.79
+      },
+      "p_profitable": 0.28
+    },
+    "rotich_207": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.61,
+      "probs": {
+        "GO_LONG": 0.1,
+        "GO_SHORT": 0.16,
+        "DO_NOTHING": 0.74
+      },
+      "p_profitable": 0.33
+    },
+    "rotich_202": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.25,
+      "probs": {
+        "GO_LONG": 0.1,
+        "GO_SHORT": 0.4,
+        "DO_NOTHING": 0.5
+      },
+      "p_profitable": 0.26
+    },
+    "binance_662": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.62,
+      "probs": {
+        "GO_LONG": 0.15,
+        "GO_SHORT": 0.1,
+        "DO_NOTHING": 0.75
+      },
+      "p_profitable": 0.32
+    },
+    "binance_683_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.61,
+      "probs": {
+        "GO_LONG": 0.14,
+        "GO_SHORT": 0.12,
+        "DO_NOTHING": 0.74
+      },
+      "p_profitable": 0.3
+    },
+    "binance_678": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.4,
+      "probs": {
+        "GO_LONG": 0.13,
+        "GO_SHORT": 0.27,
+        "DO_NOTHING": 0.6
+      },
+      "p_profitable": 0.35
+    },
+    "binance_676_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.56,
+      "probs": {
+        "GO_LONG": 0.18,
+        "GO_SHORT": 0.11,
+        "DO_NOTHING": 0.71
+      },
+      "p_profitable": 0.25
+    },
+    "binance_680": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.67,
+      "probs": {
+        "GO_LONG": 0.08,
+        "GO_SHORT": 0.14,
+        "DO_NOTHING": 0.78
+      },
+      "p_profitable": 0.3
+    },
+    "binance_684": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.94,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.96
+      },
+      "p_profitable": 0.2
+    },
+    "binance_686": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.22,
+      "probs": {
+        "GO_LONG": 0.48,
+        "GO_SHORT": 0.1,
+        "DO_NOTHING": 0.42
+      },
+      "p_profitable": 0.41
+    },
+    "binance_689_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.62,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.23,
+        "DO_NOTHING": 0.75
+      },
+      "p_profitable": 0.29
+    },
+    "rotich_220": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.46,
+      "probs": {
+        "GO_LONG": 0.08,
+        "GO_SHORT": 0.28,
+        "DO_NOTHING": 0.64
+      },
+      "p_profitable": 0.23
+    },
+    "binance_693": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.88,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.05,
+        "DO_NOTHING": 0.92
+      },
+      "p_profitable": 0.2
+    },
+    "rotich_238": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.33,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.41,
+        "DO_NOTHING": 0.55
+      },
+      "p_profitable": 0.32
+    },
+    "rotich_243": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.52,
+      "probs": {
+        "GO_LONG": 0.1,
+        "GO_SHORT": 0.22,
+        "DO_NOTHING": 0.68
+      },
+      "p_profitable": 0.31
+    },
+    "rotich_229": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.74,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.15,
+        "DO_NOTHING": 0.83
+      },
+      "p_profitable": 0.2
+    },
+    "binance_697": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.76,
+      "probs": {
+        "GO_LONG": 0.07,
+        "GO_SHORT": 0.09,
+        "DO_NOTHING": 0.84
+      },
+      "p_profitable": 0.25
+    },
+    "binance_716": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.7,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.15,
+        "DO_NOTHING": 0.8
+      },
+      "p_profitable": 0.21
+    },
+    "rotich_233": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.46,
+      "probs": {
+        "GO_LONG": 0.19,
+        "GO_SHORT": 0.17,
+        "DO_NOTHING": 0.64
+      },
+      "p_profitable": 0.34
+    },
+    "binance_709": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.56,
+      "probs": {
+        "GO_LONG": 0.25,
+        "GO_SHORT": 0.04,
+        "DO_NOTHING": 0.71
+      },
+      "p_profitable": 0.41
+    },
+    "binance_704_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.55,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.27,
+        "DO_NOTHING": 0.7
+      },
+      "p_profitable": 0.28
+    },
+    "binance_720": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.64,
+      "probs": {
+        "GO_LONG": 0.1,
+        "GO_SHORT": 0.14,
+        "DO_NOTHING": 0.76
+      },
+      "p_profitable": 0.31
+    },
+    "rotich_248_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.26,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.51,
+        "DO_NOTHING": 0.45
+      },
+      "p_profitable": 0.3
+    },
+    "rotich_249": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.49,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.3,
+        "DO_NOTHING": 0.66
+      },
+      "p_profitable": 0.29
+    },
+    "rotich_254": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.18,
+      "probs": {
+        "GO_LONG": 0.2,
+        "GO_SHORT": 0.35,
+        "DO_NOTHING": 0.45
+      },
+      "p_profitable": 0.34
+    },
+    "rotich_256": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.25,
+      "probs": {
+        "GO_LONG": 0.35,
+        "GO_SHORT": 0.15,
+        "DO_NOTHING": 0.5
+      },
+      "p_profitable": 0.35
+    },
+    "binance_738_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.16,
+      "probs": {
+        "GO_LONG": 0.17,
+        "GO_SHORT": 0.39,
+        "DO_NOTHING": 0.44
+      },
+      "p_profitable": 0.32
+    },
+    "binance_730_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.3,
+      "probs": {
+        "GO_LONG": 0.36,
+        "GO_SHORT": 0.11,
+        "DO_NOTHING": 0.53
+      },
+      "p_profitable": 0.36
+    },
+    "binance_733": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.4,
+      "probs": {
+        "GO_LONG": 0.6,
+        "GO_SHORT": 0.11,
+        "DO_NOTHING": 0.29
+      },
+      "p_profitable": 0.42
+    },
+    "rotich_262": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.3,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.44,
+        "DO_NOTHING": 0.53
+      },
+      "p_profitable": 0.23
+    },
+    "rotich_269": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.61,
+      "probs": {
+        "GO_LONG": 0.25,
+        "GO_SHORT": 0.01,
+        "DO_NOTHING": 0.74
+      },
+      "p_profitable": 0.37
+    },
+    "rotich_266": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.18,
+      "probs": {
+        "GO_LONG": 0.37,
+        "GO_SHORT": 0.18,
+        "DO_NOTHING": 0.45
+      },
+      "p_profitable": 0.37
+    },
+    "binance_741": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.55,
+      "probs": {
+        "GO_LONG": 0.7000000000000001,
+        "GO_SHORT": 0.09000000000000001,
+        "DO_NOTHING": 0.21000000000000002
+      },
+      "p_profitable": 0.47
+    },
+    "rotich_279": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.2,
+      "probs": {
+        "GO_LONG": 0.19,
+        "GO_SHORT": 0.34,
+        "DO_NOTHING": 0.47
+      },
+      "p_profitable": 0.29
+    },
+    "rotich_273": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.67,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.2,
+        "DO_NOTHING": 0.78
+      },
+      "p_profitable": 0.26
+    },
+    "binance_744": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.46,
+      "probs": {
+        "GO_LONG": 0.24,
+        "GO_SHORT": 0.12,
+        "DO_NOTHING": 0.64
+      },
+      "p_profitable": 0.29
+    },
+    "rotich_286_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.72,
+      "probs": {
+        "GO_LONG": 0.1,
+        "GO_SHORT": 0.09,
+        "DO_NOTHING": 0.81
+      },
+      "p_profitable": 0.26
+    },
+    "rotich_288": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.34,
+      "probs": {
+        "GO_LONG": 0.35,
+        "GO_SHORT": 0.09,
+        "DO_NOTHING": 0.56
+      },
+      "p_profitable": 0.32
+    },
+    "binance_749": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.64,
+      "probs": {
+        "GO_LONG": 0.16,
+        "GO_SHORT": 0.08,
+        "DO_NOTHING": 0.76
+      },
+      "p_profitable": 0.29
+    },
+    "binance_752": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.28,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.43,
+        "DO_NOTHING": 0.52
+      },
+      "p_profitable": 0.3
+    },
+    "binance_760_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.6,
+      "probs": {
+        "GO_LONG": 0.73,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.25
+      },
+      "p_profitable": 0.48
+    },
+    "binance_748_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.48,
+      "probs": {
+        "GO_LONG": 0.65,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.33
+      },
+      "p_profitable": 0.43
+    },
+    "rotich_299": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.56,
+      "probs": {
+        "GO_LONG": 0.07,
+        "GO_SHORT": 0.22,
+        "DO_NOTHING": 0.71
+      },
+      "p_profitable": 0.3
+    },
+    "binance_761": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.25,
+      "probs": {
+        "GO_LONG": 0.21,
+        "GO_SHORT": 0.5,
+        "DO_NOTHING": 0.29
+      },
+      "p_profitable": 0.34
+    },
+    "rotich_307": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.53,
+      "probs": {
+        "GO_LONG": 0.16,
+        "GO_SHORT": 0.15,
+        "DO_NOTHING": 0.69
+      },
+      "p_profitable": 0.27
+    },
+    "rotich_304": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.14,
+      "probs": {
+        "GO_LONG": 0.35,
+        "GO_SHORT": 0.22,
+        "DO_NOTHING": 0.43
+      },
+      "p_profitable": 0.37
+    }
+  },
+  "pos": {
+    "binance_249_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.83,
+      "probs": {
+        "HOLD": 0.87,
+        "EXIT": 0.05,
+        "REDUCE_POSITION": 0.02,
+        "INCREASE_POSITION": 0.06
+      },
+      "p_keep_holding": 0.53
+    },
+    "binance_268_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.47,
+      "probs": {
+        "HOLD": 0.39,
+        "EXIT": 0.6,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.29
+    },
+    "rotich_1_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.64,
+      "probs": {
+        "HOLD": 0.73,
+        "EXIT": 0.19,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.03
+      },
+      "p_keep_holding": 0.49
+    },
+    "binance_303_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.41,
+      "probs": {
+        "HOLD": 0.42,
+        "EXIT": 0.56,
+        "REDUCE_POSITION": 0.02,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.33
+    },
+    "binance_252_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.33,
+      "probs": {
+        "HOLD": 0.49,
+        "EXIT": 0.5,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.26
+    },
+    "binance_313_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.44,
+      "probs": {
+        "HOLD": 0.58,
+        "EXIT": 0.37,
+        "REDUCE_POSITION": 0.04,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.39
+    },
+    "binance_325_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.39,
+      "probs": {
+        "HOLD": 0.43,
+        "EXIT": 0.54,
+        "REDUCE_POSITION": 0.02,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.32
+    },
+    "rotich_13_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.4,
+      "probs": {
+        "HOLD": 0.43,
+        "EXIT": 0.55,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.27
+    },
+    "binance_306_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.33,
+      "probs": {
+        "HOLD": 0.48,
+        "EXIT": 0.5,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.27
+    },
+    "binance_276_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.36,
+      "probs": {
+        "HOLD": 0.47,
+        "EXIT": 0.52,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.26
+    },
+    "rotich_8_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.45,
+      "probs": {
+        "HOLD": 0.38,
+        "EXIT": 0.59,
+        "REDUCE_POSITION": 0.03,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.34
+    },
+    "binance_326_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.37,
+      "probs": {
+        "HOLD": 0.46,
+        "EXIT": 0.53,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.25
+    },
+    "binance_337_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.65,
+      "probs": {
+        "HOLD": 0.74,
+        "EXIT": 0.21,
+        "REDUCE_POSITION": 0.03,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.39
+    },
+    "binance_344_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.48,
+      "probs": {
+        "HOLD": 0.38,
+        "EXIT": 0.61,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.29
+    },
+    "binance_354_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.51,
+      "probs": {
+        "HOLD": 0.36,
+        "EXIT": 0.63,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.26
+    },
+    "rotich_28_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.67,
+      "probs": {
+        "HOLD": 0.24,
+        "EXIT": 0.75,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.29
+    },
+    "binance_372_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.37,
+      "probs": {
+        "HOLD": 0.46,
+        "EXIT": 0.53,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.31
+    },
+    "binance_349_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.32,
+      "probs": {
+        "HOLD": 0.49,
+        "EXIT": 0.45,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.37
+    },
+    "binance_364_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.33,
+      "probs": {
+        "HOLD": 0.5,
+        "EXIT": 0.46,
+        "REDUCE_POSITION": 0.03,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.4
+    },
+    "rotich_33_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.37,
+      "probs": {
+        "HOLD": 0.44,
+        "EXIT": 0.53,
+        "REDUCE_POSITION": 0.02,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.31
+    },
+    "rotich_31_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.69,
+      "probs": {
+        "HOLD": 0.77,
+        "EXIT": 0.17,
+        "REDUCE_POSITION": 0.04,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.41
+    },
+    "binance_412_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.31,
+      "probs": {
+        "HOLD": 0.48,
+        "EXIT": 0.48,
+        "REDUCE_POSITION": 0.03,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.41
+    },
+    "rotich_25_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.33,
+      "probs": {
+        "HOLD": 0.48,
+        "EXIT": 0.5,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.34
+    },
+    "binance_377_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.33,
+      "probs": {
+        "HOLD": 0.5,
+        "EXIT": 0.47,
+        "REDUCE_POSITION": 0.02,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.31
+    },
+    "rotich_41_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.57,
+      "probs": {
+        "HOLD": 0.31,
+        "EXIT": 0.68,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.27
+    },
+    "binance_423_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.41,
+      "probs": {
+        "HOLD": 0.56,
+        "EXIT": 0.4,
+        "REDUCE_POSITION": 0.03,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.43
+    },
+    "binance_415_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.64,
+      "probs": {
+        "HOLD": 0.73,
+        "EXIT": 0.2,
+        "REDUCE_POSITION": 0.04,
+        "INCREASE_POSITION": 0.03
+      },
+      "p_keep_holding": 0.38
+    },
+    "binance_438_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.81,
+      "probs": {
+        "HOLD": 0.12,
+        "EXIT": 0.86,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.23
+    },
+    "rotich_43_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.63,
+      "probs": {
+        "HOLD": 0.72,
+        "EXIT": 0.19,
+        "REDUCE_POSITION": 0.06,
+        "INCREASE_POSITION": 0.03
+      },
+      "p_keep_holding": 0.47
+    },
+    "binance_432_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.67,
+      "probs": {
+        "HOLD": 0.24,
+        "EXIT": 0.75,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.25
+    },
+    "binance_455_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.56,
+      "probs": {
+        "HOLD": 0.32,
+        "EXIT": 0.67,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.25
+    },
+    "rotich_52_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.39,
+      "probs": {
+        "HOLD": 0.41,
+        "EXIT": 0.54,
+        "REDUCE_POSITION": 0.04,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.34
+    },
+    "binance_470_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.6,
+      "probs": {
+        "HOLD": 0.29,
+        "EXIT": 0.7,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.27
+    },
+    "binance_464_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.37,
+      "probs": {
+        "HOLD": 0.53,
+        "EXIT": 0.46,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.32
+    },
+    "binance_458_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.31,
+      "probs": {
+        "HOLD": 0.47,
+        "EXIT": 0.48,
+        "REDUCE_POSITION": 0.04,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.34
+    },
+    "rotich_54_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.69,
+      "probs": {
+        "HOLD": 0.77,
+        "EXIT": 0.15,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.03
+      },
+      "p_keep_holding": 0.42
+    },
+    "binance_481_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.36,
+      "probs": {
+        "HOLD": 0.52,
+        "EXIT": 0.45,
+        "REDUCE_POSITION": 0.02,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.32
+    },
+    "binance_494_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.51,
+      "probs": {
+        "HOLD": 0.36,
+        "EXIT": 0.63,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.28
+    },
+    "rotich_75_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.69,
+      "probs": {
+        "HOLD": 0.77,
+        "EXIT": 0.16,
+        "REDUCE_POSITION": 0.04,
+        "INCREASE_POSITION": 0.03
+      },
+      "p_keep_holding": 0.4
+    },
+    "binance_500_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.87,
+      "probs": {
+        "HOLD": 0.09,
+        "EXIT": 0.9,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.27
+    },
+    "rotich_68_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.43,
+      "probs": {
+        "HOLD": 0.41,
+        "EXIT": 0.57,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.28
+    },
+    "binance_490_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.69,
+      "probs": {
+        "HOLD": 0.22,
+        "EXIT": 0.77,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.26
+    },
+    "rotich_71_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.61,
+      "probs": {
+        "HOLD": 0.28,
+        "EXIT": 0.71,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.27
+    },
+    "rotich_87_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.55,
+      "probs": {
+        "HOLD": 0.33,
+        "EXIT": 0.66,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.27
+    },
+    "rotich_82_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.59,
+      "probs": {
+        "HOLD": 0.28,
+        "EXIT": 0.69,
+        "REDUCE_POSITION": 0.03,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.38
+    },
+    "binance_520_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.36,
+      "probs": {
+        "HOLD": 0.47,
+        "EXIT": 0.52,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.26
+    },
+    "binance_517_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.39,
+      "probs": {
+        "HOLD": 0.44,
+        "EXIT": 0.54,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.28
+    },
+    "rotich_92_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.4,
+      "probs": {
+        "HOLD": 0.44,
+        "EXIT": 0.55,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.27
+    },
+    "binance_536_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.47,
+      "probs": {
+        "HOLD": 0.38,
+        "EXIT": 0.6,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.3
+    },
+    "rotich_101_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.35,
+      "probs": {
+        "HOLD": 0.48,
+        "EXIT": 0.51,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.26
+    },
+    "rotich_105_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.39,
+      "probs": {
+        "HOLD": 0.54,
+        "EXIT": 0.44,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.27
+    },
+    "binance_574_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.8,
+      "probs": {
+        "HOLD": 0.14,
+        "EXIT": 0.85,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.25
+    },
+    "binance_554_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.65,
+      "probs": {
+        "HOLD": 0.74,
+        "EXIT": 0.2,
+        "REDUCE_POSITION": 0.04,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.37
+    },
+    "binance_563_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.39,
+      "probs": {
+        "HOLD": 0.42,
+        "EXIT": 0.54,
+        "REDUCE_POSITION": 0.03,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.39
+    },
+    "rotich_109_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.35,
+      "probs": {
+        "HOLD": 0.51,
+        "EXIT": 0.48,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.32
+    },
+    "binance_540_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.6,
+      "probs": {
+        "HOLD": 0.29,
+        "EXIT": 0.7,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.25
+    },
+    "binance_587_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.56,
+      "probs": {
+        "HOLD": 0.32,
+        "EXIT": 0.67,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.26
+    },
+    "rotich_117_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.43,
+      "probs": {
+        "HOLD": 0.41,
+        "EXIT": 0.57,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.27
+    },
+    "binance_573_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.43,
+      "probs": {
+        "HOLD": 0.42,
+        "EXIT": 0.57,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.29
+    },
+    "binance_595_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.43,
+      "probs": {
+        "HOLD": 0.41,
+        "EXIT": 0.57,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.34
+    },
+    "binance_598_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.37,
+      "probs": {
+        "HOLD": 0.53,
+        "EXIT": 0.44,
+        "REDUCE_POSITION": 0.02,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.35
+    },
+    "binance_605_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.44,
+      "probs": {
+        "HOLD": 0.41,
+        "EXIT": 0.58,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.26
+    },
+    "rotich_138_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.51,
+      "probs": {
+        "HOLD": 0.63,
+        "EXIT": 0.33,
+        "REDUCE_POSITION": 0.03,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.36
+    },
+    "rotich_131_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.83,
+      "probs": {
+        "HOLD": 0.12,
+        "EXIT": 0.87,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.23
+    },
+    "rotich_147_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.61,
+      "probs": {
+        "HOLD": 0.71,
+        "EXIT": 0.25,
+        "REDUCE_POSITION": 0.03,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.37
+    },
+    "rotich_140_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.45,
+      "probs": {
+        "HOLD": 0.4,
+        "EXIT": 0.59,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.27
+    },
+    "binance_609_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.84,
+      "probs": {
+        "HOLD": 0.11,
+        "EXIT": 0.88,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.23
+    },
+    "rotich_162_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.65,
+      "probs": {
+        "HOLD": 0.25,
+        "EXIT": 0.74,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.32
+    },
+    "rotich_149_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.63,
+      "probs": {
+        "HOLD": 0.27,
+        "EXIT": 0.72,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.27
+    },
+    "rotich_169_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.8,
+      "probs": {
+        "HOLD": 0.14,
+        "EXIT": 0.85,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.23
+    },
+    "rotich_157_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.83,
+      "probs": {
+        "HOLD": 0.87,
+        "EXIT": 0.07,
+        "REDUCE_POSITION": 0.03,
+        "INCREASE_POSITION": 0.03
+      },
+      "p_keep_holding": 0.51
+    },
+    "binance_631_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.56,
+      "probs": {
+        "HOLD": 0.67,
+        "EXIT": 0.26,
+        "REDUCE_POSITION": 0.06,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.4
+    },
+    "rotich_174_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.69,
+      "probs": {
+        "HOLD": 0.22,
+        "EXIT": 0.77,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.31
+    },
+    "binance_634_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.48,
+      "probs": {
+        "HOLD": 0.38,
+        "EXIT": 0.61,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.28
+    },
+    "rotich_197_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.67,
+      "probs": {
+        "HOLD": 0.24,
+        "EXIT": 0.75,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.32
+    },
+    "rotich_190_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.39,
+      "probs": {
+        "HOLD": 0.54,
+        "EXIT": 0.45,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.26
+    },
+    "binance_663_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.56,
+      "probs": {
+        "HOLD": 0.32,
+        "EXIT": 0.67,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.25
+    },
+    "binance_645_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.29,
+      "probs": {
+        "HOLD": 0.47,
+        "EXIT": 0.47,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.37
+    },
+    "rotich_202_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.35,
+      "probs": {
+        "HOLD": 0.47,
+        "EXIT": 0.51,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.29
+    },
+    "rotich_192_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.79,
+      "probs": {
+        "HOLD": 0.84,
+        "EXIT": 0.07,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.04
+      },
+      "p_keep_holding": 0.5
+    },
+    "rotich_212_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.4,
+      "probs": {
+        "HOLD": 0.55,
+        "EXIT": 0.43,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.28
+    },
+    "rotich_208_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.39,
+      "probs": {
+        "HOLD": 0.44,
+        "EXIT": 0.54,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.26
+    },
+    "binance_688_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.37,
+      "probs": {
+        "HOLD": 0.53,
+        "EXIT": 0.45,
+        "REDUCE_POSITION": 0.02,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.34
+    },
+    "binance_683_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.43,
+      "probs": {
+        "HOLD": 0.42,
+        "EXIT": 0.57,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.33
+    },
+    "binance_691_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.35,
+      "probs": {
+        "HOLD": 0.51,
+        "EXIT": 0.48,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.31
+    },
+    "binance_699_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.8,
+      "probs": {
+        "HOLD": 0.14,
+        "EXIT": 0.85,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.26
+    },
+    "binance_728_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.76,
+      "probs": {
+        "HOLD": 0.82,
+        "EXIT": 0.06,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.07
+      },
+      "p_keep_holding": 0.53
+    },
+    "binance_709_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.52,
+      "probs": {
+        "HOLD": 0.64,
+        "EXIT": 0.32,
+        "REDUCE_POSITION": 0.03,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.35
+    },
+    "binance_703_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.49,
+      "probs": {
+        "HOLD": 0.37,
+        "EXIT": 0.62,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.36
+    },
+    "binance_697_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.45,
+      "probs": {
+        "HOLD": 0.4,
+        "EXIT": 0.59,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.29
+    },
+    "rotich_242_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.55,
+      "probs": {
+        "HOLD": 0.33,
+        "EXIT": 0.66,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.31
+    },
+    "rotich_248_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.79,
+      "probs": {
+        "HOLD": 0.84,
+        "EXIT": 0.06,
+        "REDUCE_POSITION": 0.04,
+        "INCREASE_POSITION": 0.06
+      },
+      "p_keep_holding": 0.52
+    },
+    "rotich_238_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.51,
+      "probs": {
+        "HOLD": 0.63,
+        "EXIT": 0.25,
+        "REDUCE_POSITION": 0.1,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.41
+    },
+    "rotich_265_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.33,
+      "probs": {
+        "HOLD": 0.5,
+        "EXIT": 0.48,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.27
+    },
+    "binance_729_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.39,
+      "probs": {
+        "HOLD": 0.45,
+        "EXIT": 0.54,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.34
+    },
+    "rotich_247_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.32,
+      "probs": {
+        "HOLD": 0.49,
+        "EXIT": 0.49,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.26
+    },
+    "rotich_268_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.51,
+      "probs": {
+        "HOLD": 0.36,
+        "EXIT": 0.63,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.28
+    },
+    "rotich_274_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.56,
+      "probs": {
+        "HOLD": 0.67,
+        "EXIT": 0.29,
+        "REDUCE_POSITION": 0.03,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.39
+    },
+    "rotich_281_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.52,
+      "probs": {
+        "HOLD": 0.35,
+        "EXIT": 0.64,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.31
+    },
+    "rotich_287_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.79,
+      "probs": {
+        "HOLD": 0.14,
+        "EXIT": 0.84,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.23
+    },
+    "binance_742_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.48,
+      "probs": {
+        "HOLD": 0.61,
+        "EXIT": 0.35,
+        "REDUCE_POSITION": 0.03,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.35
+    },
+    "binance_759_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.77,
+      "probs": {
+        "HOLD": 0.83,
+        "EXIT": 0.12,
+        "REDUCE_POSITION": 0.04,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.48
+    },
+    "rotich_309_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.71,
+      "probs": {
+        "HOLD": 0.78,
+        "EXIT": 0.17,
+        "REDUCE_POSITION": 0.03,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.47
+    },
+    "binance_766_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.41,
+      "probs": {
+        "HOLD": 0.43,
+        "EXIT": 0.56,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.36
+    },
+    "rotich_301_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.36,
+      "probs": {
+        "HOLD": 0.46,
+        "EXIT": 0.52,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.3
+    },
+    "rotich_304_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.4,
+      "probs": {
+        "HOLD": 0.43,
+        "EXIT": 0.55,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.28
+    },
+    "binance_774_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.81,
+      "probs": {
+        "HOLD": 0.13,
+        "EXIT": 0.86,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.24
+    },
+    "rotich_321_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.49,
+      "probs": {
+        "HOLD": 0.37,
+        "EXIT": 0.62,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.29
+    },
+    "rotich_294_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.48,
+      "probs": {
+        "HOLD": 0.38,
+        "EXIT": 0.61,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.28
+    },
+    "binance_787_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.64,
+      "probs": {
+        "HOLD": 0.26,
+        "EXIT": 0.73,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.28
+    },
+    "binance_781_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.52,
+      "probs": {
+        "HOLD": 0.64,
+        "EXIT": 0.33,
+        "REDUCE_POSITION": 0.02,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.43
+    },
+    "binance_803_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.37,
+      "probs": {
+        "HOLD": 0.53,
+        "EXIT": 0.41,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.43
+    },
+    "rotich_326_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.45,
+      "probs": {
+        "HOLD": 0.4,
+        "EXIT": 0.59,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.33
+    },
+    "binance_791_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.63,
+      "probs": {
+        "HOLD": 0.26,
+        "EXIT": 0.72,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.26
+    },
+    "binance_811_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.35,
+      "probs": {
+        "HOLD": 0.51,
+        "EXIT": 0.47,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.38
+    },
+    "binance_842_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.45,
+      "probs": {
+        "HOLD": 0.4,
+        "EXIT": 0.59,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.27
+    },
+    "binance_820_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.37,
+      "probs": {
+        "HOLD": 0.53,
+        "EXIT": 0.43,
+        "REDUCE_POSITION": 0.03,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.35
+    },
+    "rotich_330_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.55,
+      "probs": {
+        "HOLD": 0.33,
+        "EXIT": 0.66,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.29
+    },
+    "rotich_333_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.71,
+      "probs": {
+        "HOLD": 0.78,
+        "EXIT": 0.13,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.04
+      },
+      "p_keep_holding": 0.52
+    },
+    "binance_847_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.41,
+      "probs": {
+        "HOLD": 0.56,
+        "EXIT": 0.42,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.33
+    }
+  },
+  "teacher_model": "jev-1.14.0"
+}

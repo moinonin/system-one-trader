@@ -1,0 +1,43 @@
+study_title: Candle-Height Feature Audit & exp_ret Gate Discovery (Strategy311rl)
+source_reference: docs/tradesv3rotichUSDT10.sqlite
+version: '1.0'
+status: falsified_lookahead_leakage
+rebuttal: reports/REBUTTAL.md
+response: reports/RESPONSE.md
+claims:
+- id: SR_01_height_gate
+  title: 'WITHDRAWN: range_pct_of_open gate was whole-hold excursion (lookahead leakage), not an entry-candle feature'
+  kind: empirical_gate_audit
+  source_excerpt: 'range_pct_of_open = (high - low) / |open_rate|; gate >= 0.0736 -> n=27, win_rate=0.889, mean_pnl=+219.5'
+  equations:
+  - range_pct_of_open = (high - low) / abs(open_rate)
+  - gate_score = range_pct_of_open >= 0.0736
+  variables_units:
+    high: 1
+    low: 1
+    open_rate: 1
+    gate_score: bool
+  operating_envelope:
+    gate_threshold: 0.0736
+    n_eligible: 27
+    win_rate: 0.8888888888888888
+    mean_pnl: 219.4559544777778
+    median_pnl: 275.36148245
+    total_pnl: 5925.3107709000005
+  characteristic_scales: {}
+  discretization_spec: {}
+  claimed_metrics:
+    auc_win_vs_loss: 0.8272787757817698
+    n_matches_gate: 27
+    n_total: 302
+    baseline_win_rate: 0.4470198675496689
+  elasticities: {}
+  target_symbol: null
+  expected_dataset: null
+  required_observables: [high, low, open_rate]
+  requires_empirical: true
+  audit_raw_units: false
+  model_name: null
+  qoi_field: realized_profit
+  metadata: {}
+metadata: {}

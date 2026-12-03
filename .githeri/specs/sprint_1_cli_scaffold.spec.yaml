@@ -1,0 +1,228 @@
+task_id: sprint-1-cli-scaffold
+summary: 'Sprint 1: installable s1 CLI, typed YAML+env configuration with secret redaction,
+  and core platform primitives.'
+context:
+  language: Python
+  framework: Typer
+  orm: None
+  test_framework: pytest
+  archetype: cli_tool
+business_rules:
+- name: Configuration precedence
+  formula: environment > profile YAML > default.yaml > code defaults
+- name: Default trading mode
+  formula: trading.mode defaults to paper and live_authorized defaults to false
+- name: Secret redaction
+  formula: exchange api key and secret render as REDACTED in config show and never
+    appear in logs
+- name: CLI/core boundary
+  formula: system1.core must not import typer, rich, or system1.cli
+global_verification:
+- PYTHONPATH=src python3 -m system1 --version
+- PYTHONPATH=src python3 -m system1 config validate
+- python3 -m pytest tests/unit tests/cli -q
+local_goals:
+- id: L1
+  description: 'INSPECT: Confirm the existing trader_s1 package is present and src/system1
+    is absent before scaffolding.'
+  type: inspect
+  verification:
+    type: cli
+    command: test -d trader_s1 && test ! -d src/system1
+    expect:
+      exit_code: 0
+- id: L2
+  description: 'CREATE: Installable package metadata exposing the s1 console script.'
+  type: create
+  blueprint: '[project]
+
+    name = "system1"
+
+    version = "0.1.0"
+
+    requires-python = ">=3.11"
+
+    dependencies = ["typer>=0.12", "rich>=13", "pydantic>=2", "pydantic-settings>=2",
+    "pyyaml>=6", "structlog>=24"]
+
+
+    [project.scripts]
+
+    s1 = "system1.cli.app:main"
+
+    '
+  verification:
+    type: file_exists
+    path: pyproject.toml
+    expect:
+      exists: true
+      content_contains: s1 = "system1.cli.app:main"
+- id: L3
+  description: 'CREATE: Default YAML configuration with paper trading as the default
+    mode.'
+  type: create
+  blueprint: "application:\n  name: system1\n  environment: development\n  timezone:\
+    \ UTC\nexchange:\n  name: bybit\n  market_type: linear\n  testnet: true\ntrading:\n\
+    \  mode: paper\n  default_leverage: 1\n  default_stake: 100\n  max_open_positions:\
+    \ 3\n  default_timeframe: 15m\n"
+  verification:
+    type: file_exists
+    path: config/default.yaml
+    expect:
+      exists: true
+      content_contains: 'mode: paper'
+- id: L4
+  description: 'CREATE: Production YAML profile for explicit environment selection.'
+  type: create
+  blueprint: "application:\n  name: system1\n  environment: production\n  timezone:\
+    \ UTC\nexchange:\n  name: bybit\n  market_type: linear\n  testnet: false\ntrading:\n\
+    \  mode: paper\n  default_leverage: 1\n  default_stake: 100\n  max_open_positions:\
+    \ 3\n  default_timeframe: 15m\n"
+  verification:
+    type: file_exists
+    path: config/production.yaml
+    expect:
+      exists: true
+      content_contains: 'environment: production'
+- id: L5
+  description: 'CREATE: Typed settings with environment overrides, validation, and
+    secret redaction.'
+  type: create
+  blueprint: "from __future__ import annotations\nfrom typing import Literal\nfrom\
+    \ pydantic import BaseModel, Field, SecretStr, field_validator\nfrom pydantic_settings\
+    \ import BaseSettings, SettingsConfigDict\n\nclass ExchangeSettings(BaseModel):\n\
+    \    name: str = \"bybit\"\n    api_key: SecretStr | None = None\n    api_secret:\
+    \ SecretStr | None = None\n\nclass TradingSettings(BaseModel):\n    mode: Literal[\"\
+    paper\", \"live\"] = \"paper\"\n    live_authorized: bool = False\n    default_leverage:\
+    \ float = 1.0\n\nclass Settings(BaseSettings):\n    model_config = SettingsConfigDict(env_prefix=\"\
+    SYSTEM1_\", env_nested_delimiter=\"__\")\n    trading: TradingSettings = Field(default_factory=TradingSettings)\n\
+    \    exchange: ExchangeSettings = Field(default_factory=ExchangeSettings)\n\n\
+    def resolved_settings(profile: str | None = None) -> Settings:\n    return Settings()\n"
+  verification:
+    type: file_exists
+    path: src/system1/core/settings.py
+    expect:
+      exists: true
+      content_contains: class Settings
+- id: L6
+  description: 'CREATE: Async event bus with per-subscriber queues and graceful drain.'
+  type: create
+  blueprint: "from __future__ import annotations\nimport asyncio\nfrom dataclasses\
+    \ import dataclass, field\nfrom datetime import datetime, timezone\nfrom typing\
+    \ import Any\n\n@dataclass(frozen=True)\nclass Event:\n    name: str\n    payload:\
+    \ dict[str, Any] = field(default_factory=dict)\n    occurred_at: str = field(default_factory=lambda:\
+    \ datetime.now(timezone.utc).isoformat())\n\nclass EventBus:\n    def __init__(self)\
+    \ -> None:\n        self._subscribers: dict[str, list[asyncio.Queue[Event]]] =\
+    \ {}\n\n    def subscribe(self, name: str) -> asyncio.Queue[Event]:\n        queue:\
+    \ asyncio.Queue[Event] = asyncio.Queue()\n        self._subscribers.setdefault(name,\
+    \ []).append(queue)\n        return queue\n\n    async def publish(self, event:\
+    \ Event) -> None:\n        for queue in self._subscribers.get(event.name, []):\n\
+    \            await queue.put(event)\n"
+  verification:
+    type: file_exists
+    path: src/system1/core/events.py
+    expect:
+      exists: true
+      content_contains: class EventBus
+- id: L7
+  description: 'CREATE: Structlog configuration with JSON and pretty output modes.'
+  type: create
+  blueprint: "from __future__ import annotations\nimport logging\nimport structlog\n\
+    \ndef configure_logging(level: str = \"INFO\", json_output: bool = False) -> None:\n\
+    \    logging.basicConfig(level=level.upper(), format=\"%(message)s\")\n    processors\
+    \ = [structlog.contextvars.merge_contextvars, structlog.processors.add_log_level,\
+    \ structlog.processors.TimeStamper(fmt=\"iso\")]\n    processors.append(structlog.processors.JSONRenderer()\
+    \ if json_output else structlog.dev.ConsoleRenderer())\n    structlog.configure(processors=processors,\
+    \ wrapper_class=structlog.make_filtering_bound_logger(getattr(logging, level.upper(),\
+    \ logging.INFO)))\n"
+  verification:
+    type: file_exists
+    path: src/system1/core/logging.py
+    expect:
+      exists: true
+      content_contains: def configure_logging
+- id: L8
+  description: 'CREATE: Typer root application with global options and planned command
+    groups.'
+  type: create
+  blueprint: "from __future__ import annotations\nimport typer\nfrom system1.cli import\
+    \ config as config_cli\n\napp = typer.Typer(name=\"s1\", help=\"System 1 Trading\
+    \ Platform CLI.\", no_args_is_help=True)\napp.add_typer(config_cli.app, name=\"\
+    config\")\n\ndef main() -> None:\n    app()\n"
+  verification:
+    type: file_exists
+    path: src/system1/cli/app.py
+    expect:
+      exists: true
+      content_contains: app = typer.Typer
+- id: L9
+  description: 'CREATE: config show and config validate commands with secret redaction.'
+  type: create
+  blueprint: "from __future__ import annotations\nimport json\nimport typer\nfrom\
+    \ system1.core.settings import load_settings, redacted_config\n\napp = typer.Typer(help=\"\
+    Inspect and validate configuration.\")\n\n@app.command(\"show\")\ndef config_show()\
+    \ -> None:\n    typer.echo(json.dumps(redacted_config(load_settings()), indent=2))\n\
+    \n@app.command(\"validate\")\ndef config_validate() -> None:\n    load_settings()\n\
+    \    typer.echo(\"configuration valid\")\n"
+  verification:
+    type: file_exists
+    path: src/system1/cli/config.py
+    expect:
+      exists: true
+      content_contains: def config_show
+- id: L10
+  description: 'CREATE: Dependency-injection container for shared application services.'
+  type: create
+  blueprint: "from __future__ import annotations\nfrom dataclasses import dataclass\n\
+    from system1.core.settings import Settings, load_settings\n\n@dataclass\nclass\
+    \ ServiceContainer:\n    settings: Settings\n\n    @classmethod\n    def build(cls)\
+    \ -> \"ServiceContainer\":\n        return cls(settings=load_settings())\n"
+  verification:
+    type: file_exists
+    path: src/system1/services/container.py
+    expect:
+      exists: true
+      content_contains: class ServiceContainer
+- id: L11
+  description: 'VERIFY: The installed CLI reports its package version.'
+  type: verify
+  verification:
+    type: cli
+    command: PYTHONPATH=src python3 -m system1 --version
+    expect:
+      exit_code: 0
+      stdout_contains: system1
+- id: L12
+  description: 'VERIFY: config show emits redacted secrets and the resolved paper
+    mode.'
+  type: verify
+  verification:
+    type: cli
+    command: SYSTEM1_EXCHANGE__API_KEY=super-secret PYTHONPATH=src python3 -m system1
+      config show
+    expect:
+      exit_code: 0
+      stdout_contains: REDACTED
+- id: L13
+  description: 'VERIFY: invalid configuration fails validation with a non-zero exit
+    code.'
+  type: verify
+  verification:
+    type: cli
+    command: SYSTEM1_TRADING__MODE=invalid PYTHONPATH=src python3 -m system1 config
+      validate
+    expect:
+      exit_code: 2
+- id: L14
+  description: 'VERIFY: Unit and CLI tests pass.'
+  type: verify
+  verification:
+    type: cli
+    command: python3 -m pytest tests/unit tests/cli -q
+    expect:
+      exit_code: 0
+status: active
+approval:
+  approved_by: opencode
+  approved_at: '2026-12-01T20:23:39.028135Z'
+  approved_commit: null

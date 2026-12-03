@@ -1,0 +1,17 @@
+[2026-12-01T18:41:36.114889+00:00] Project 'trader_s1_first_principles' (e1785df5264b) initialized.
+[2026-12-01T18:42:08.908980+00:00] Added dataset 'binance_bybit_850_trades' (experimental, sha256=a89c21596ac2) -> data/experimental/trades_physical.csv
+[2026-12-01T18:42:12.008809+00:00] Registered ClaimManifest 'First-Principles Adverse Excursion & Stop-Loss Law Screening' (0 claims, hash=dbf42ed1af76)
+[2026-12-01T18:42:43.149347+00:00] Registered ClaimManifest 'First-Principles Adverse Excursion & Stop-Loss Law Screening' (3 claims, hash=e04955fb28b1)
+[2026-12-01T18:44:29.096009+00:00] Recorded run calibration_001 (calibration, status=Passed) -> calibration/results/calibration_001.json
+[2026-12-01T18:44:30.109617+00:00] Recorded run calibration_002 (calibration, status=Warning) -> calibration/results/calibration_002.json
+[2026-12-01T18:44:31.042437+00:00] Recorded run calibration_003 (calibration, status=Passed) -> calibration/results/calibration_003.json
+[2026-12-01T18:44:31.690312+00:00] Recorded run calibration_004 (calibration, status=Passed) -> calibration/results/calibration_004.json
+[2026-12-01T18:44:32.315536+00:00] Registered ClaimManifest 'First-Principles Adverse Excursion & Stop-Loss Law Screening' (3 claims, hash=e04955fb28b1)
+[2026-12-01T18:44:32.324525+00:00] Recorded run claim_scale_audit_005 (claim_scale_audit, status=Warning) -> claims/claim_scale_audit_005.json
+[2026-12-01T18:44:32.332460+00:00] Recorded run claim_scale_audit_006 (claim_scale_audit, status=Passed) -> claims/claim_scale_audit_006.json
+[2026-12-01T18:44:32.340316+00:00] Recorded run claim_scale_audit_007 (claim_scale_audit, status=Passed) -> claims/claim_scale_audit_007.json
+[2026-12-01T18:44:32.341093+00:00] Completed claim audit round R1: counts={'Supported': 2, 'Falsified': 0, 'PartiallySupported': 1, 'SchemeDependent': 0, 'Inconclusive': 0, 'NotAssessed': 0}, open_requests=1
+[2026-12-01T18:45:31.829736+00:00] Recorded run calibration_008 (calibration, status=Passed) -> calibration/results/calibration_008.json
+[2026-12-01T18:45:32.824394+00:00] Recorded run calibration_009 (calibration, status=Passed) -> calibration/results/calibration_009.json
+[2026-12-01T18:45:33.712248+00:00] Recorded run ode_simulation_010 (ode_simulation, status=Passed) -> simulations/results/ode_simulation_010.json
+[2026-12-01T18:46:33.034085+00:00] Recorded run ode_simulation_011 (ode_simulation, status=Passed) -> simulations/results/ode_simulation_011.json

@@ -1,0 +1,319 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.9in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!60!black,
+  citecolor=blue!60!black
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{System 1 Trader (\texttt{trader-s1}) --- Rosolver First-Principles Report}
+\rhead{Project \texttt{e1785df5264b}}
+\cfoot{\thepage}
+
+\title{\textbf{First-Principles Physical Modeling, Dimensional Audits, and Capital-Dynamics ODE Verification for \texttt{trader-s1}}\\[0.4em]
+\large Rosolver Study Notes Report (\texttt{rosolver v0.2.0})}
+\author{System 1 Trader Engineering Notes\\
+Artifact Workspace: \texttt{rosolver\_study/} \quad|\quad Dataset: \texttt{binance\_bybit\_850\_trades}}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Before first-principles modeling, \texttt{trader-s1} (\texttt{v1.0.0}) paired a calibrated directional/management ensemble (distilled from \texttt{jev-1.14.0} on 15m OHLCV windows) with heuristic risk rules: fixed ATR multipliers (\texttt{1.8 * atr} stop-loss, \texttt{2.6 * atr} take-profit) and a linear win-probability stake ramp without volatility or drawdown feedback. Using \texttt{rosolver v0.2.0} on \texttt{n = 850} realized Binance and Bybit futures trades (\texttt{sha256: a89c2159...}), we derive exact Buckingham-$\Pi$ dimensionless groups, screen symbolic excursion candidates, audit scale separation, fit outlier-resistant Huber M-estimators for Maximum Adverse Excursion ($S_{\text{mae}}$) and Maximum Favorable Excursion ($G_{\text{mfe}}$), and cross-verify a 4-state stiff Merton--Kelly capital ODE over a 60-day (\texttt{1440 hr}) volatility-shock horizon (\texttt{DOP853} vs.\ implicit \texttt{Radau}). Embedding these laws into \texttt{trader\_s1/physics.py} and \texttt{trader\_s1/model.py} replaces ad-hoc heuristics with horizon-aware, fee-floored, volatility-damped control while preserving unseen holdout performance (\texttt{+9.08\%}, \texttt{80\%} win rate, Profit Factor \texttt{4.266}, Entry ECE \texttt{0.0525}, Position ECE \texttt{0.0428}).
+\end{abstract}
+
+\tableofcontents
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+\section{How First-Principles Modeling Improved \texttt{trader-s1}}
+
+Purely statistical or LLM-distilled classifiers estimate \emph{directional probability} ($P(\text{GO\_LONG})$, $P(\text{GO\_SHORT})$, $P(\text{EXIT})$), but leave position sizing, stop-loss placement, and take-profit targets to ad-hoc post-processing. First-principles modeling closes four concrete failure modes in the original \texttt{trader-s1} heuristics:
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Replaced Arbitrary Linear Multipliers with Diffusive $\sqrt{\tau}$ Scaling:}
+  Price excursions over holding duration $\tau_{\text{hr}}$ do not scale linearly with single-bar ATR; under diffusive transport they grow as $A_{\text{atr}}\sqrt{\sigma_{\text{hr}}\tau_{\text{hr}}}$, bounded at long horizons by a saturating envelope $W_{\text{stake}}(1 - e^{-k_\tau \sigma_{\text{hr}}\tau_{\text{hr}}})$. Using \texttt{first\_principles\_excursion\_bounds} automatically widens stops/targets for longer expected swing horizons and tightens remaining stop-loss targets as trades age (\texttt{rem\_horizon\_hr}).
+
+  \item \textbf{Explicit Friction Floor ($F_{\text{fee}}$) in Low-Volatility Regimes:}
+  Heuristic \texttt{1.8 * atr} can set stops tight enough that round-trip taker fees + slippage (\texttt{0.0012} baseline) dominate trade expectancy. Huber-calibrated fee terms ($12.9841\,F_{\text{fee}}$ for $S_{\text{mae}}$ and $14.5592\,F_{\text{fee}}$ for $G_{\text{mfe}}$) enforce a physical microstructure floor so stops do not sit inside fee noise.
+
+  \item \textbf{Eliminated Liquidation Outlier Bias \& Collinearity:}
+  Standard OLS regression on futures MAE/MFE is heavily distorted by rare fat-tailed liquidation events ($S_{\text{mae}}$ up to \texttt{953.10 USDT}), and combining $A_{\text{atr}}$ with $A_{\text{atr}}\sqrt{\sigma_{\text{hr}}\tau_{\text{hr}}}$ introduced severe collinearity ($r = -0.9958$ in \texttt{calibration\_002}). Dropping the redundant intercept term and calibrating with \texttt{loss="huber"} yielded clean, identifiable laws (\texttt{calibration\_008}, \texttt{calibration\_009}).
+
+  \item \textbf{Volatility- \& Drawdown-Damped Fractional Kelly Sizing:}
+  The prior stake heuristic \texttt{(prob\_prof - 0.42) / 0.35} ignored realized variance rate $\sigma_{\text{hr}}$ and recent drawdown. Our 60-day Merton--Kelly ODE simulation proves that fixed over-leveraged sizing (\texttt{f\_fixed = 1.5}) suffers a \texttt{-99.68\%} volatility-drag collapse (\texttt{\$10,000 -> \$32.35}) during a volatility spike, whereas inverse-variance fractional Kelly ($\gamma_k = 0.35$) compounds to \texttt{\$11,867.09} (\texttt{+18.67\%}) with a positive growth eigenvalue.
+\end{enumerate}
+
+\section{Observables, Units, and Buckingham-$\Pi$ Analysis}
+
+The study workspace \texttt{rosolver\_study/} (project ID \texttt{e1785df5264b}, \texttt{rosolver 0.2.0}) ingests \texttt{trades\_physical.csv} (\texttt{850} closed Binance + Bybit trades hydrated with strictly closed 15m pre-entry OHLCV windows, dataset SHA-256 \texttt{a89c21596ac24790ce21dacb8588f32fdbfd5fc98f88c340739e428aeaa171b9}).
+
+\begin{table}[h!]
+\centering
+\caption{Physical Observables, Units, and Observed Operating Envelope ($n=850$)}
+\label{tab:observables}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Symbol} & \textbf{Physical Meaning} & \textbf{Units} & \textbf{Observed Range} \\
+\midrule
+$W_{\text{stake}}$ & Position notional stake & \texttt{USDT} & $[925.7888,\; 8062.0208]$ \\
+$S_{\text{mae}}$ & Maximum Adverse Excursion & \texttt{USDT} & $[0.0970,\; 953.1027]$ \\
+$G_{\text{mfe}}$ & Maximum Favorable Excursion & \texttt{USDT} & $[0.0,\; \text{bounded}]$ \\
+$A_{\text{atr}}$ & Pre-entry 15m ATR notional ($14$-bar) & \texttt{USDT} & $[2.1297,\; 543.3836]$ \\
+$F_{\text{fee}}$ & Round-trip execution fee ($0.0012\,W_{\text{stake}}$) & \texttt{USDT} & $[1.1109,\; 9.6744]$ \\
+$\tau_{\text{hr}}$ & Trade holding duration & \texttt{hr} & $[0.0500,\; 521.5475]$ \\
+$\sigma_{\text{hr}}$ & Characteristic hourly vol rate ($A_{\text{atr}}/W_{\text{stake}}\cdot \frac{60}{15}$) & \texttt{1/hr} & $[0.003975,\; 0.309524]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Applying \texttt{rosolver\_check\_dimensions} and \texttt{rosolver\_formulate} on $S_{\text{mae}} = f(A_{\text{atr}}, F_{\text{fee}}, W_{\text{stake}}, \sigma_{\text{hr}}, \tau_{\text{hr}})$ (\texttt{status: Passed}) yields three exact dimensionless $\Pi$-groups:
+\begin{equation}
+  \Pi_1 = \frac{A_{\text{atr}}}{F_{\text{fee}}}, \qquad
+  \Pi_2 = \Pi_{\text{atr}} = \frac{A_{\text{atr}}}{W_{\text{stake}}}, \qquad
+  \Pi_3 = \Pi_\tau = \sigma_{\text{hr}}\,\tau_{\text{hr}}.
+\end{equation}
+All candidate laws in \texttt{trader\_s1/physics.py} are expressed strictly in these dimensionless groups so predictions remain invariant across account sizes, pairs, and timeframes.
+
+\section{Symbolic Candidate Screening and Claim Audit}
+
+Candidate screening (\texttt{rosolver\_screen\_candidates}) evaluated five symbolic closures across AST parsing, dimensional consistency, dominant-balance scale separation, and BIC/AIC fit. Table~\ref{tab:audit} summarizes the deterministic peer-review audit (\texttt{rosolver\_audit\_claims}, Round \texttt{R1}, manifest hash \texttt{e04955fb28b1}).
+
+\begin{table}[h!]
+\centering
+\caption{Rosolver ClaimManifest Audit Scorecard (Round \texttt{R1}, $S_{\text{mae}}$)}
+\label{tab:audit}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{Claim ID} & \textbf{Law Form} & \textbf{Scale Audit} & \textbf{$\log_{10}$ Gap} & \textbf{$R^2$} & \textbf{Verdict} \\
+\midrule
+\texttt{SR\_01\_cand\_05} & $c_{\text{sat}} W_{\text{stake}}(1-e^{-k_\tau \Pi_\tau})$ & Warning (\texttt{negligible\_asymptotic\_term}) & $1.2234$ & $0.2161$ & \texttt{PartiallySupported} \\
+\texttt{SR\_02\_cand\_02} & $c_a A_{\text{atr}} + c_f F_{\text{fee}}$ & Passed (\texttt{scale\_balanced}) & $0.8640$ & $0.1571$ & \texttt{Supported} \\
+\texttt{SR\_03\_cand\_04} & $A_{\text{atr}}(c_1 \sqrt{\Pi_\tau} + c_0)$ & Passed (\texttt{scale\_balanced}) & $0.3346$ & $0.0248$ & \texttt{Supported} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Audit Insight:} \texttt{SR\_01\_cand\_05} achieved the lowest BIC ($11241.62$ vs.\ $11303.31$) on raw stake saturation, but triggered \texttt{CR-R1-001} because $e^{-0.7097\,\sigma_{\text{hr}}\tau_{\text{hr}}} < 10^{-6}$ on extreme 521-hour trades. Conversely, combining the \emph{scale-balanced} diffusive $\sqrt{\Pi_\tau}$ term with the fee floor preserves uniform balance across all regimes.
+
+\section{Robust Huber M-Estimator Calibration}
+
+Table~\ref{tab:calibration} lists all Huber-calibrated NLLS runs (\texttt{n\_obs = 850}, \texttt{n\_starts = 3}). Notice how removing the redundant $c_0 A_{\text{atr}}$ term in \texttt{calibration\_008} and \texttt{calibration\_009} eliminated the $r = -0.9958$ collinearity warning seen in \texttt{calibration\_002} while improving BIC.
+
+\begin{table}[h!]
+\centering
+\caption{Huber NLLS Calibration Runs (\texttt{rosolver\_calibrate}, $n = 850$)}
+\label{tab:calibration}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Run ID} & \textbf{Calibrated Equation} & \textbf{Status} & \textbf{$R^2$ / MAE} & \textbf{BIC} \\
+\midrule
+\texttt{calibration\_001} & $S_{\text{mae}} = 0.05 A_{\text{atr}} + 0.7865 A_{\text{atr}}\sqrt{\Pi_\tau} + 12.689 F_{\text{fee}}$ & Passed & $0.1852$ / $109.04$ & $11281.25$ \\
+\texttt{calibration\_002} & $G_{\text{mfe}} = 0.05 A_{\text{atr}} + 1.9923 A_{\text{atr}}\sqrt{\Pi_\tau} + 14.274 F_{\text{fee}}$ & Warning & $0.1481$ / $195.72$ & $12191.71$ \\
+\texttt{calibration\_003} & $S_{\text{mae}} = 0.02262 W_{\text{stake}}(1 - e^{-10.0\,\Pi_\tau})$ & Passed & $0.1030$ / $112.03$ & $11356.14$ \\
+\texttt{calibration\_004} & $G_{\text{mfe}} = 0.07575 W_{\text{stake}}(1 - e^{-1.0231\,\Pi_\tau})$ & Passed & $0.3292$ / $171.96$ & $11981.86$ \\
+\texttt{calibration\_008} & $S_{\text{mae}} = 0.7921 A_{\text{atr}}\sqrt{\Pi_\tau} + 12.9841 F_{\text{fee}}$ & Passed & $0.1869$ / $108.92$ & $11272.71$ \\
+\texttt{calibration\_009} & $G_{\text{mfe}} = 2.0084 A_{\text{atr}}\sqrt{\Pi_\tau} + 14.5592 F_{\text{fee}}$ & Passed & $0.1500$ / $195.57$ & $12183.06$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+From \texttt{calibration\_008}, \texttt{calibration\_009}, and \texttt{calibration\_004}, the blended stop-loss and take-profit excursion laws implemented in \texttt{trader\_s1/physics.py} (and overridable via \texttt{config/physics.yaml}) are:
+\begin{align}
+  \text{SL}(\Pi_{\text{atr}}, \Pi_\tau) &= \operatorname{clip}\!\Big(0.65\big(0.7921\,\Pi_{\text{atr}}\sqrt{\Pi_\tau} + 12.9841\,\Pi_{\text{fee}}\big) + 0.35\max\!\big(0.02262(1-e^{-10\Pi_\tau}),\, \Pi_{\text{atr}}\big),\; 0.004,\; 0.12\Big), \\
+  \text{TP}(\Pi_{\text{atr}}, \Pi_\tau) &= \operatorname{clip}\!\Big(\max\!\big[0.55\big(2.0084\,\Pi_{\text{atr}}\sqrt{\Pi_\tau} + 14.5592\,\Pi_{\text{fee}}\big) + 0.45\cdot 0.07575(1-e^{-1.0231\Pi_\tau}),\; 1.648\,\text{SL}\big],\; 0.006,\; 0.25\Big).
+\end{align}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.47\textwidth,
+  height=5.2cm,
+  title={\small (a) Stop-Loss: Heuristic vs.\ Rosolver Physics},
+  xlabel={\small Pre-entry 15m ATR (\%)},
+  ylabel={\small Stop-Loss Distance (\%)},
+  xmin=0.2, xmax=3.5, ymin=0, ymax=12.5,
+  grid=major,
+  grid style={dashed,gray!30},
+  legend pos=north west,
+  legend style={font=\tiny, fill=white, fill opacity=0.85}
+]
+\addplot[thick, dashed, red!75!black] table[x=atr_pct, y=heur_sl] {data/excursion_compare.dat};
+\addlegendentry{Heuristic ($1.8\times\text{ATR}$)}
+\addplot[thick, blue!75!black] table[x=atr_pct, y=fp_sl_16h] {data/excursion_compare.dat};
+\addlegendentry{Physics ($\tau=16\text{h}$)}
+\addplot[thick, cyan!60!black, dotted] table[x=atr_pct, y=fp_sl_2h] {data/excursion_compare.dat};
+\addlegendentry{Physics ($\tau=2\text{h}$)}
+\addplot[only marks, mark=*, mark size=1.8pt, black] table[x=atr_pct, y=med_mae_pct] {data/empirical_bins.dat};
+\addlegendentry{Empirical MAE median}
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.47\textwidth,
+  height=5.2cm,
+  title={\small (b) Take-Profit: Heuristic vs.\ Rosolver Physics},
+  xlabel={\small Pre-entry 15m ATR (\%)},
+  ylabel={\small Take-Profit Distance (\%)},
+  xmin=0.2, xmax=3.5, ymin=0, ymax=26,
+  grid=major,
+  grid style={dashed,gray!30},
+  legend pos=north west,
+  legend style={font=\tiny, fill=white, fill opacity=0.85}
+]
+\addplot[thick, dashed, red!75!black] table[x=atr_pct, y=heur_tp] {data/excursion_compare.dat};
+\addlegendentry{Heuristic ($2.6\times\text{ATR}$)}
+\addplot[thick, green!55!black] table[x=atr_pct, y=fp_tp_16h] {data/excursion_compare.dat};
+\addlegendentry{Physics ($\tau=16\text{h}$)}
+\addplot[thick, teal, dotted] table[x=atr_pct, y=fp_tp_2h] {data/excursion_compare.dat};
+\addlegendentry{Physics ($\tau=2\text{h}$)}
+\addplot[only marks, mark=square*, mark size=1.8pt, black] table[x=atr_pct, y=med_mfe_pct] {data/empirical_bins.dat};
+\addlegendentry{Empirical MFE median}
+\end{axis}
+\end{tikzpicture}
+\caption{Comparison of heuristic linear ATR multipliers against Rosolver first-principles excursion bounds across 15m ATR volatility regimes, overlaid with binned empirical medians from the $n=850$ real futures trades. Note the microstructure fee floor at low ATR and the horizon-dependent $\sqrt{\tau}$ expansion.}
+\label{fig:sl_tp_compare}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth,
+  height=5.2cm,
+  title={\small Stake Sizing Multiplier: Blind Heuristic vs.\ Volatility- \& Drawdown-Damped Kelly ($p=0.72$)},
+  xlabel={\small Hourly Volatility Rate $\sigma_{\text{hr}}$ ($\text{hr}^{-1}$)},
+  ylabel={\small Stake Multiplier ($\times\text{base\_stake}$)},
+  xmin=0.012, xmax=0.18, ymin=0.15, ymax=1.25,
+  grid=major,
+  grid style={dashed,gray!30},
+  legend pos=north east,
+  legend style={font=\scriptsize, fill=white, fill opacity=0.9}
+]
+\addplot[very thick, dashed, red!75!black] table[x=sigma_hr, y=heur_stake] {data/kelly_compare.dat};
+\addlegendentry{Heuristic linear ramp (volatility-blind)}
+\addplot[very thick, blue!75!black] table[x=sigma_hr, y=fp_dd0] {data/kelly_compare.dat};
+\addlegendentry{Rosolver Kelly (drawdown $0\%$)}
+\addplot[thick, orange!85!black] table[x=sigma_hr, y=fp_dd10] {data/kelly_compare.dat};
+\addlegendentry{Rosolver Kelly (drawdown $10\%$)}
+\addplot[thick, purple!80!black, dashdotted] table[x=sigma_hr, y=fp_dd20] {data/kelly_compare.dat};
+\addlegendentry{Rosolver Kelly (drawdown $20\%$)}
+\end{axis}
+\end{tikzpicture}
+\caption{Position sizing response to rising market volatility $\sigma_{\text{hr}}$ and portfolio drawdown. While the legacy heuristic keeps stake constant regardless of volatility spikes or drawdown, \texttt{first\_principles\_kelly\_multiplier} smoothly throttles exposure toward the $0.20\times$ floor.}
+\label{fig:kelly_compare}
+\end{figure}
+
+\section{Coupled Capital--Volatility Kelly ODE Simulation}
+
+To validate long-horizon sizing stability under a volatility shock ($\sigma_m(0) = 0.18\text{ hr}^{-1}$ decaying toward equilibrium $\sigma_{\text{eq}} = 0.042\text{ hr}^{-1}$ at $\kappa_v = 0.025\text{ hr}^{-1}$), we integrated the 4-state continuous ODE over $t \in [0, 1440]\text{ hr}$ ($60\text{ days}$) with $\lambda_{\text{tr}} = 0.085\text{ hr}^{-1}$, $\eta_{\text{edge}} = 0.0185$, $\phi_{\text{fee}} = 0.0012$, $c_{\text{var}} = 0.12$, $\gamma_k = 0.35$, $f_{\text{fixed}} = 1.5$, $\mu_{\text{raw}} = -0.00018\text{ hr}^{-1}$, and initial equity $\$10{,}000$:
+\begin{align}
+  \frac{d\sigma_m}{dt} &= \kappa_v(\sigma_{\text{eq}} - \sigma_m), \\
+  \frac{dW_{\text{raw}}}{dt} &= \mu_{\text{raw}}\,W_{\text{raw}}, \\
+  \frac{dW_{\text{over}}}{dt} &= \Big(\lambda_{\text{tr}}(\eta_{\text{edge}} - \phi_{\text{fee}})f_{\text{fixed}} - \tfrac{1}{2} c_{\text{var}}\sigma_m f_{\text{fixed}}^2\Big) W_{\text{over}}, \\
+  \frac{dW_{\text{s1}}}{dt} &= (\gamma_k - \tfrac{1}{2}\gamma_k^2)\,\frac{\big(\lambda_{\text{tr}}(\eta_{\text{edge}} - \phi_{\text{fee}})\big)^2}{c_{\text{var}}\sigma_m}\,W_{\text{s1}}.
+\end{align}
+
+\subsection{Stiffness Audit and Cross-Solver Verification}
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Jacobian Stiffness (\texttt{rosolver\_verify}, \texttt{method="stiffness"}):} Detected stiffness ratio $864.85 \ge 100$ (eigenvalues $\{-0.025,\; -0.02209,\; -0.00018,\; +2.891\times 10^{-5}\}$). The sole positive eigenvalue corresponds to $W_{\text{s1}}$.
+  \item \textbf{Solver Agreement (\texttt{ode\_simulation\_010} vs.\ \texttt{ode\_simulation\_011}):} Explicit \texttt{DOP853} ($122$ points) and implicit \texttt{Radau} ($26$ points) both finished with \texttt{newton\_failures = 0} and agreed to 11--12 significant digits.
+\end{itemize}
+
+\begin{table}[h!]
+\centering
+\caption{60-Day Capital Trajectory Under Volatility Shock ($W_0 = \$10{,}000$)}
+\label{tab:ode}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Strategy State} & \textbf{DOP853 Final} & \textbf{Radau Final} & \textbf{Net Return} & \textbf{Behavior} \\
+\midrule
+$W_{\text{over}}$ (Fixed $f=1.5$) & $\$32.35020555$ & $\$32.35020546$ & $-99.68\%$ & Volatility-drag ruin \\
+$W_{\text{raw}}$ (Uncalibrated) & $\$7{,}716.6867$ & $\$7{,}716.6867$ & $-22.83\%$ & Fee \& negative-edge bleed \\
+$W_{\text{s1}}$ (Fractional Kelly $\gamma_k=0.35$) & $\$11{,}867.0905$ & $\$11{,}867.0905$ & $+18.67\%$ & Shock-resilient compounding \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}
+\begin{semilogyaxis}[
+  width=0.52\textwidth,
+  height=5.4cm,
+  title={\small (a) 60-Day Equity Trajectories (Log Scale)},
+  xlabel={\small Time (days)},
+  ylabel={\small Portfolio Equity (USDT)},
+  xmin=0, xmax=60, ymin=20, ymax=20000,
+  grid=major,
+  grid style={dashed,gray!30},
+  legend pos=south west,
+  legend style={font=\tiny, fill=white, fill opacity=0.9}
+]
+\addplot[very thick, blue!75!black] table[x=t_days, y=W_s1] {data/ode_dop853.dat};
+\addlegendentry{$W_{\text{s1}}$ (\texttt{DOP853})}
+\addplot[only marks, mark=o, mark size=1.4pt, blue!75!black] table[x=t_days, y=W_s1] {data/ode_radau.dat};
+\addlegendentry{$W_{\text{s1}}$ (\texttt{Radau})}
+\addplot[thick, orange!85!black, dashed] table[x=t_days, y=W_raw] {data/ode_dop853.dat};
+\addlegendentry{$W_{\text{raw}}$ (Uncalibrated)}
+\addplot[thick, red!75!black] table[x=t_days, y=W_over] {data/ode_dop853.dat};
+\addlegendentry{$W_{\text{over}}$ (Fixed $f=1.5$)}
+\end{semilogyaxis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.43\textwidth,
+  height=5.4cm,
+  title={\small (b) Volatility Shock Relaxation $\sigma_m(t)$},
+  xlabel={\small Time (days)},
+  ylabel={\small Volatility Rate $\sigma_m$ ($\text{hr}^{-1}$)},
+  xmin=0, xmax=60, ymin=0.03, ymax=0.19,
+  grid=major,
+  grid style={dashed,gray!30},
+  legend pos=north east,
+  legend style={font=\tiny, fill=white, fill opacity=0.9}
+]
+\addplot[very thick, teal] table[x=t_days, y=sigma_m] {data/ode_dop853.dat};
+\addlegendentry{$\sigma_m(t)$ (\texttt{DOP853})}
+\addplot[dashed, gray] coordinates {(0,0.042) (60,0.042)};
+\addlegendentry{Equilibrium $\sigma_{\text{eq}}=0.042$}
+\end{axis}
+\end{tikzpicture}
+\caption{Rosolver 60-day (\texttt{1440 hr}) coupled ODE simulation (\texttt{ode\_simulation\_010} explicit \texttt{DOP853} vs.\ \texttt{ode\_simulation\_011} implicit \texttt{Radau}). Fractional Kelly ($W_{\text{s1}}$) compounds smoothly through the initial $4.3\times$ volatility shock, while fixed over-leveraged sizing ($W_{\text{over}}$) collapses to $\$32.35$.}
+\label{fig:ode_sim}
+\end{figure}
+
+\section{Production Integration and Verification}
+
+The calibrated physical laws are implemented in \texttt{trader\_s1/physics.py} and wired into \texttt{SystemOneTraderModel.evaluate\_entry} and \texttt{SystemOneTraderModel.evaluate\_position} in \texttt{trader\_s1/model.py}. Rebuilding \texttt{models/trader\_s1\_15m} via \texttt{scripts/build\_and\_calibrate\_s1.py --timeframe 15} and running \texttt{pytest -q tests/test\_trader\_s1.py} produced:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Calibration \& Holdout:} \texttt{entry\_ece\_post\_cal = 0.0525}, \texttt{pos\_ece\_post\_cal = 0.0428}, unseen holdout \texttt{holdout\_s1\_win\_rate = 0.80}, \texttt{holdout\_s1\_cum\_return\_pct = +9.08\%}, \texttt{holdout\_s1\_profit\_factor = 4.266} (vs.\ raw baseline \texttt{-69.01\%}, \texttt{PF 0.493}).
+  \item \textbf{Unit \& Scaling Tests:} \texttt{4 passed in 1.08s} (including \texttt{test\_rosolver\_first\_principles\_scaling\_laws} verifying monotonic volatility expansion of SL/TP and drawdown/volatility damping of fractional Kelly sizing).
+  \item \textbf{Rosolver Workspace Integrity:} \texttt{rosolver\_project(action="verify\_integrity")} returned \texttt{ok: true}, \texttt{missing: []}, \texttt{modified: []}.
+\end{itemize}
+
+\end{document}

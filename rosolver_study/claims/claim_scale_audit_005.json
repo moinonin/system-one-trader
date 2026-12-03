@@ -1,0 +1,69 @@
+{
+  "kind": "claim_scale_audit",
+  "status": "Warning",
+  "metadata": {
+    "kind": "claim_scale_audit",
+    "status": "Warning",
+    "model_name": null,
+    "model_version": null,
+    "run_id": "claim_scale_audit_005",
+    "timestamp": "2026-12-01T18:44:32.318570+00:00",
+    "timing_s": null,
+    "solver_config": {},
+    "units": {},
+    "warnings": [
+      "Equation balances at leading order, but contains term(s) < 1.0e-06 of leading scale."
+    ],
+    "assumptions": [
+      "Scale-balance threshold: 100x; negligible-term threshold: 1.0e-06.",
+      "Evaluated deterministically over operating-envelope corner and geometric-midpoint samples."
+    ],
+    "metrics": {}
+  },
+  "result": {
+    "equation": "S_mae = 0.0588649*W_stake - 0.0588649*W_stake*exp(-0.709672*sigma_hr*tau_hr)",
+    "dimensionally_homogeneous": true,
+    "terms": [
+      {
+        "term_expr": "S_mae",
+        "dimension": "CUR",
+        "min_abs": 0.097,
+        "max_abs": 953.1027,
+        "typical_abs": 9.615142323439628,
+        "ratio_to_leading": 0.05978901354652157,
+        "role": "dominant"
+      },
+      {
+        "term_expr": "-0.0588649*W_stake",
+        "dimension": "CUR",
+        "min_abs": 54.49646513312,
+        "max_abs": 474.57004818992,
+        "typical_abs": 160.81787862176597,
+        "ratio_to_leading": 1.0,
+        "role": "dominant"
+      },
+      {
+        "term_expr": "0.0588649*W_stake*exp(-0.709672*sigma_hr*tau_hr)",
+        "dimension": "CUR",
+        "min_abs": 9.596633511268745e-49,
+        "max_abs": 474.5031160816241,
+        "typical_abs": 2.1339242031970952e-23,
+        "ratio_to_leading": 1.32691975636363e-25,
+        "role": "negligible"
+      }
+    ],
+    "dominant_balance_ratio": 16.725480831388936,
+    "log10_gap": 1.2233786119057652,
+    "scale_threshold": 100.0,
+    "diagnostic_code": "negligible_asymptotic_term",
+    "status": "Warning",
+    "passed": false,
+    "warnings": [
+      "Equation balances at leading order, but contains term(s) < 1.0e-06 of leading scale."
+    ],
+    "assumptions": [
+      "Scale-balance threshold: 100x; negligible-term threshold: 1.0e-06.",
+      "Evaluated deterministically over operating-envelope corner and geometric-midpoint samples."
+    ]
+  }
+}

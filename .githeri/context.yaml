@@ -1,0 +1,76 @@
+version: 1
+framework: unknown
+entrypoint: null
+app_var: null
+routers: []
+mounted_routers: []
+dependencies:
+  db_session: src.system1.persistence.database:session
+  auth_guard: null
+models:
+  ApplicationSettings: src.system1.core.settings:ApplicationSettings
+  ExchangeSettings: src.system1.core.settings:ExchangeSettings
+  TradingSettings: src.system1.core.settings:TradingSettings
+  System1Settings: src.system1.core.settings:System1Settings
+  RiskSettings: src.system1.core.settings:RiskSettings
+  PaperSettings: src.system1.core.settings:PaperSettings
+  DatabaseSettings: src.system1.core.settings:DatabaseSettings
+  MarketDataSettings: src.system1.core.settings:MarketDataSettings
+  _DecisionBase: src.system1.models.contracts:_DecisionBase
+  Base: src.system1.persistence.models:Base
+  Exchange: src.system1.persistence.models:Exchange
+  Market: src.system1.persistence.models:Market
+  Candle: src.system1.persistence.models:Candle
+  Trade: src.system1.persistence.models:Trade
+  Order: src.system1.persistence.models:Order
+  TradeEvent: src.system1.persistence.models:TradeEvent
+  OrderEvent: src.system1.persistence.models:OrderEvent
+  System1Decision: src.system1.persistence.models:System1Decision
+  ModelRecord: src.system1.persistence.models:ModelRecord
+  PairLock: src.system1.persistence.models:PairLock
+  TradeCustomData: src.system1.persistence.models:TradeCustomData
+  SystemConfig: src.system1.persistence.models:SystemConfig
+  BacktestRun: src.system1.persistence.models:BacktestRun
+  EquitySnapshot: src.system1.persistence.models:EquitySnapshot
+  RiskLimits: src.system1.risk.engine:RiskLimits
+  RiskAssessment: src.system1.risk.engine:RiskAssessment
+test_framework: pytest
+test_command: pytest tests/
+source_dirs:
+- src
+- trader_s1
+code_dir: /Users/nickrotich/Desktop/portfolio/projects/python/system-one-trader
+candidate_tests:
+- tests/cli/test_config.py
+- tests/cli/test_orders.py
+- tests/conftest.py
+- tests/test_trader_s1.py
+- tests/unit/test_audit_fixes.py
+- tests/unit/test_events.py
+- tests/unit/test_import_boundary.py
+- tests/unit/test_paper_broker.py
+- tests/unit/test_paper_loop_telemetry.py
+- tests/unit/test_settings.py
+candidate_files:
+- scripts/build_and_calibrate_s1.py
+- scripts/check_open_profit.py
+- scripts/dualObjectiveHyperOptLoss.py
+- scripts/experiment_tf_threshold_sweep.py
+- scripts/export_report_plot_data.py
+- scripts/infer_demo.py
+- src/system1/__init__.py
+- src/system1/__main__.py
+- src/system1/backtesting/__init__.py
+- src/system1/backtesting/engine.py
+- src/system1/backtesting/metrics.py
+- src/system1/backtesting/simulator.py
+- src/system1/backtesting/validation.py
+- src/system1/cli/__init__.py
+- src/system1/cli/app.py
+- src/system1/cli/backtest.py
+- src/system1/cli/config.py
+- src/system1/cli/data.py
+- src/system1/cli/db.py
+- src/system1/cli/exchange.py
+_fingerprint: e3ec02835d85aee0
+_scanned_at: 1796239064.700833
