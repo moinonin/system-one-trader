@@ -1,12 +1,12 @@
 """Portfolio CLI commands (Sprint 11)."""
 from __future__ import annotations
 
-import json
 from decimal import Decimal
 
 import typer
 
 from system1.core.settings import load_settings
+from system1.cli.output import emit, output_format_option, render
 from system1.persistence.database import build_database
 from system1.persistence.repositories.trade_repository import TradeRepository
 from system1.services import RiskService
@@ -24,14 +24,18 @@ def _closed_trades() -> list:
 
 
 @app.command("status")
-def portfolio_status() -> None:
+def portfolio_status(
+    output_format: str = output_format_option(),
+) -> None:
     """Show portfolio status."""
     service = RiskService()
-    typer.echo(json.dumps(service.status(), indent=2))
+    render(service.status(), output_format, title="Portfolio Status")
 
 
 @app.command("equity")
-def portfolio_equity() -> None:
+def portfolio_equity(
+    output_format: str = output_format_option(),
+) -> None:
     """Show the realised equity curve (one point per closed trade)."""
     settings = load_settings()
     balance = Decimal(str(settings.paper.starting_balance))
@@ -56,11 +60,19 @@ def portfolio_equity() -> None:
                 "balance": str(balance),
             }
         )
-    typer.echo(json.dumps({"starting_balance": str(settings.paper.starting_balance), "equity": curve}, indent=2))
+    emit(
+        {"starting_balance": str(settings.paper.starting_balance), "equity": curve},
+        "equity",
+        output_format,
+        columns=["timestamp", "symbol", "realized_profit", "balance"],
+        summary=f"{len(curve) - 1} closed trades",
+    )
 
 
 @app.command("exposure")
-def portfolio_exposure() -> None:
+def portfolio_exposure(
+    output_format: str = output_format_option(),
+) -> None:
     """Show current exposure by symbol."""
     risk = RiskService()
     snapshot = risk.snapshot()
@@ -86,20 +98,23 @@ def portfolio_exposure() -> None:
                 "leverage": str(trade.leverage),
             }
         )
-    typer.echo(
-        json.dumps(
-            {
-                "exposure": str(total),
-                "positions": positions,
-                "count": len(positions),
-            },
-            indent=2,
-        )
+    emit(
+        {
+            "exposure": str(total),
+            "positions": positions,
+            "count": len(positions),
+        },
+        "positions",
+        output_format,
+        columns=["symbol", "side", "quantity", "entry_price", "mark_price", "notional", "leverage"],
+        summary=f"Total notional: {total} | {len(positions)} positions",
     )
 
 
 @app.command("performance")
-def portfolio_performance() -> None:
+def portfolio_performance(
+    output_format: str = output_format_option(),
+) -> None:
     """Show realised performance metrics."""
     settings = load_settings()
     trades = _closed_trades()
@@ -126,24 +141,20 @@ def portfolio_performance() -> None:
 
         sharpe = statistics.mean(pnls) / (statistics.stdev(pnls) + 1e-9)
 
-    typer.echo(
-        json.dumps(
-            {
-                "total_trades": len(trades),
-                "wins": len(wins),
-                "losses": len(losses),
-                "win_rate": len(wins) / len(trades) if trades else 0.0,
-                "gross_profit": gross_win,
-                "gross_loss": gross_loss,
-                "profit_factor": gross_win / gross_loss if gross_loss > 0 else 0.0,
-                "net_profit": net,
-                "return_pct": (net / starting * 100.0) if starting else 0.0,
-                "avg_trade": net / len(trades) if trades else 0.0,
-                "avg_win": gross_win / len(wins) if wins else 0.0,
-                "avg_loss": -gross_loss / len(losses) if losses else 0.0,
-                "max_drawdown_pct": max_dd * 100.0,
-                "sharpe": sharpe,
-            },
-            indent=2,
-        )
-    )
+    metrics = {
+        "total_trades": len(trades),
+        "wins": len(wins),
+        "losses": len(losses),
+        "win_rate": len(wins) / len(trades) if trades else 0.0,
+        "gross_profit": gross_win,
+        "gross_loss": gross_loss,
+        "profit_factor": gross_win / gross_loss if gross_loss > 0 else 0.0,
+        "net_profit": net,
+        "return_pct": (net / starting * 100.0) if starting else 0.0,
+        "avg_trade": net / len(trades) if trades else 0.0,
+        "avg_win": gross_win / len(wins) if wins else 0.0,
+        "avg_loss": -gross_loss / len(losses) if losses else 0.0,
+        "max_drawdown_pct": max_dd * 100.0,
+        "sharpe": sharpe,
+    }
+    render(metrics, output_format, title="Performance")

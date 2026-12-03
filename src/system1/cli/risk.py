@@ -5,17 +5,20 @@ import json
 
 import typer
 
+from system1.cli.output import emit, output_format_option, render
 from system1.services import RiskService
 
 app = typer.Typer(help="Risk management.")
 
 
 @app.command("status")
-def risk_status() -> None:
+def risk_status(
+    output_format: str = output_format_option(),
+) -> None:
     """Show risk status and limits."""
     service = RiskService()
     status = service.status()
-    typer.echo(json.dumps(status, indent=2))
+    render(status, output_format, title="Risk Status")
 
 
 @app.command("configure")
@@ -122,7 +125,16 @@ def risk_unlock(
 
 
 @app.command("locks")
-def risk_locks() -> None:
+def risk_locks(
+    output_format: str = output_format_option(),
+) -> None:
     """List active pair locks."""
     service = RiskService()
-    typer.echo(json.dumps(service.pair_locks(), indent=2))
+    locks = service.pair_locks()
+    rows = locks if isinstance(locks, list) else [locks]
+    emit(
+        {"locks": rows},
+        "locks",
+        output_format,
+        summary=f"{len(rows)} pair locks",
+    )

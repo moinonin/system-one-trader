@@ -6,6 +6,7 @@ import json
 
 import typer
 
+from system1.cli.output import emit, output_format_option, render
 from system1.services import ExecutionService
 
 app = typer.Typer(help="Order operations.")
@@ -56,18 +57,23 @@ def order_cancel(
 @app.command("status")
 def order_status(
     order_id: str = typer.Option(..., "--order-id"),
+    output_format: str = output_format_option(),
 ) -> None:
     """Show order status."""
     service = ExecutionService()
     status = service.status(order_id=order_id)
-    typer.echo(json.dumps(status, indent=2))
+    render(status, output_format, title="Order Status")
 
 
 @app.command("list")
 def order_list(
     status: str | None = typer.Option(None, "--status"),
     symbol: str | None = typer.Option(None, "--symbol"),
+    output_format: str = output_format_option(),
 ) -> None:
     """List orders."""
     service = ExecutionService()
-    typer.echo(json.dumps(service.list(symbol=symbol, status=status), indent=2))
+    result = service.list(symbol=symbol, status=status)
+    rows = result.get("orders", []) if isinstance(result, dict) else result
+    payload = result if isinstance(result, dict) else {"orders": result}
+    emit(payload, "orders", output_format, summary=f"{len(rows)} orders")

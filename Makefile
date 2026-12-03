@@ -15,6 +15,7 @@ LEVERAGE ?= 1
 POLL_INTERVAL ?= 5
 REPORT_INTERVAL ?= 30
 LIMIT ?= 20
+FORMAT ?=
 DB_PATH ?= data/system1.db
 ARCHIVE_DIR ?= data/archives
 MODEL_NAME ?= trader-s1
@@ -30,7 +31,7 @@ help:
 	@echo "System 1 Trader targets (S1=$(S1)):"
 	@echo "  make trade-start      Start paper/live trading loop (SYMBOLS/TIMEFRAMES default to config/default.yaml; STAKE, LEVERAGE, POLL_INTERVAL, REPORT_INTERVAL override)"
 	@echo "  make trade-status     Show trading loop heartbeat & counters"
-	@echo "  make trade-list       List all recorded trades"
+	@echo "  make trade-list       List all recorded trades (FORMAT=table|json|csv)"
 	@echo "  make trade-open       List open trades only"
 	@echo "  make trade-decisions  Show recent System 1 decisions (SYMBOL, LIMIT)"
 	@echo "  make trade-stop       Stop trading loop"
@@ -66,19 +67,19 @@ trade-start:
 		--report-interval "$(REPORT_INTERVAL)"
 
 trade-status:
-	$(S1) trade status
+	$(S1) trade status $(if $(FORMAT),--format "$(FORMAT)",)
 
 trade-stop:
 	$(S1) trade stop
 
 trade-list:
-	$(S1) trade list
+	$(S1) trade list $(if $(FORMAT),--format "$(FORMAT)",)
 
 trade-open:
-	$(S1) trade list --open
+	$(S1) trade list --open $(if $(FORMAT),--format "$(FORMAT)",)
 
 trade-decisions:
-	$(S1) trade decisions --symbol "$(SYMBOL)" --limit "$(LIMIT)"
+	$(S1) trade decisions --symbol "$(SYMBOL)" --limit "$(LIMIT)" $(if $(FORMAT),--format "$(FORMAT)",)
 
 pnl:
 	$(PYTHON) -u scripts/check_open_profit.py

@@ -10,6 +10,7 @@ import typer
 
 from system1.services import ExchangeService, ModelService, TradingService
 from system1.core.settings import load_settings
+from system1.cli.output import emit, output_format_option, render
 from system1.models import ModelUnavailable
 from system1.persistence.database import build_database
 from system1.persistence.repositories.decision_repository import DecisionRepository
@@ -17,6 +18,41 @@ from system1.persistence.repositories.order_repository import OrderRepository
 from system1.persistence.repositories.trade_repository import TradeRepository
 
 app = typer.Typer(help="Trading operations.")
+
+# docs/reporting.md §4: concise, ranked columns; internal ids stay out of the
+# default table view (still present in `--format json` payloads).
+TRADE_LIST_COLUMNS = [
+    "symbol", "side", "is_open", "entry_price", "exit_price", "quantity",
+    "stake_amount", "realized_profit", "fees", "timeframe", "exit_reason",
+]
+DECISION_COLUMNS = [
+    "timestamp", "symbol", "timeframe", "action", "decision_type",
+    "confidence", "expected_return",
+]
+
+
+def _trade_summary(rows: list[dict]) -> str:
+    """Summary header for the trade table (docs/reporting.md §4): total profit
+    plus long/short counts with open/closed splits, over the listed rows."""
+    def _num(row: dict, key: str) -> float:
+        try:
+            return float(row.get(key) or 0)
+        except (TypeError, ValueError):
+            return 0.0
+
+    total = sum(_num(t, "realized_profit") for t in rows)
+    longs = [t for t in rows if str(t.get("side", "")).lower() == "long"]
+    shorts = [t for t in rows if str(t.get("side", "")).lower() == "short"]
+    open_long = sum(1 for t in longs if t.get("is_open"))
+    open_short = sum(1 for t in shorts if t.get("is_open"))
+    return " | ".join(
+        [
+            f"Trades {len(rows)}",
+            f"Total Profit {total:+,.4f}",
+            f"Long {len(longs)} (open {open_long}, closed {len(longs) - open_long})",
+            f"Short {len(shorts)} (open {open_short}, closed {len(shorts) - open_short})",
+        ]
+    )
 
 
 def _run_async(coro):
@@ -50,6 +86,7 @@ def trade_decisions(
     symbol: str = typer.Option(..., "--symbol"),
     limit: int = typer.Option(20, "--limit"),
     json_output: bool = typer.Option(False, "--json"),
+    output_format: str = output_format_option(),
 ) -> None:
     """Show recent System 1 decisions."""
     database = build_database()
@@ -70,7 +107,15 @@ def trade_decisions(
         }
         for row in records
     ]
-    typer.echo(json.dumps({"decisions": decisions}, indent=2))
+    if json_output:
+        output_format = "json"
+    emit(
+        {"decisions": decisions},
+        "decisions",
+        output_format,
+        columns=DECISION_COLUMNS,
+        summary=f"{len(decisions)} decisions",
+    )
 
 
 @app.command("open")
@@ -256,16 +301,19 @@ def trade_close(
 
 
 @app.command("status")
-def trade_status() -> None:
+def trade_status(
+    output_format: str = output_format_option(),
+) -> None:
     """Show trading status."""
     service = TradingService()
     status = service.status()
-    typer.echo(json.dumps(status, indent=2))
+    render(status, output_format, title="Trading Status")
 
 
 @app.command("list")
 def trade_list(
     open_only: bool = typer.Option(False, "--open"),
+    output_format: str = output_format_option(),
 ) -> None:
     """List trades."""
     database = build_database()
@@ -296,7 +344,13 @@ def trade_list(
         }
         for row in records
     ]
-    typer.echo(json.dumps({"trades": trades, "count": len(trades)}, indent=2))
+    emit(
+        {"trades": trades, "count": len(trades)},
+        "trades",
+        output_format,
+        columns=TRADE_LIST_COLUMNS,
+        summary=_trade_summary(trades),
+    )
 
 
 @app.command("start")
