@@ -2,8 +2,8 @@
 
 **Source of truth:** [`docs/TRADER_ENG_SPEC.md`](TRADER_ENG_SPEC.md)
 **Status:** Active development guide. This file is the contract between the spec and the code.
-**Last updated:** 2026-12-01
-**Progress:** Sprints 1–13 complete — see [`docs/reports/sprint-01.md`](reports/sprint-01.md), [`docs/reports/sprint-02-to-06.md`](reports/sprint-02-to-06.md), and [`docs/reports/sprint-13.md`](reports/sprint-13.md). Next: Sprint 14 (REST API + frontend).
+**Last updated:** 2026-12-03
+**Progress:** Sprints 1–13 complete — see [`docs/reports/sprint-01.md`](reports/sprint-01.md), [`docs/reports/sprint-02-to-06.md`](reports/sprint-02-to-06.md), and [`docs/reports/sprint-13.md`](reports/sprint-13.md). Next: Sprint 14 (REST API + frontend). The **Generalization track (Sprints 15–18)** below turns the platform into a clone-and-configure product: onboarding/preflight for newcomers, and a pluggable feature-schema + teacher-distillation pipeline for advanced users who bring their own calibration data and a TypeSafe Jev API key.
 
 ---
 
@@ -142,6 +142,13 @@ The spec's eight phases (§21) are expanded into **14 sprints**. The frontend is
 | 12 | Paper trading loop | §21 Phase 6 | 4, 10, 11 |
 | 13 | Live trading enablement + operational hardening | §21 Phase 7 | 12 |
 | 14 | REST API + frontend | §21 Phase 8 | 13 |
+| 15 | Onboarding, preflight, and configuration truth (generalization) | new | 12 |
+| 16 | Model provenance, cold start, and self-calibration (generalization) | new | 15 |
+| 17 | Pluggable feature schemas + teacher distillation (generalization, advanced) | new | 16 |
+| 18 | Distributed-user operational hardening (generalization) | new | 12 |
+| 19 | Reporting & observability: unified CLI output rendering | [docs/reporting.md](reporting.md) | 12 |
+
+Sprints 15, 16, and 18 are independent of Sprint 14 (no API dependency) and may run before it. Sprint 17 depends on 16. Sprint 19 (reporting) is also independent and shipped alongside 15–18.
 
 **Critical path:** 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 12 → 13 → 14.
 
@@ -615,6 +622,148 @@ s1 status
 
 ---
 
+## Sprint 15 — Onboarding, preflight, and configuration truth (generalization)
+
+**Goal:** a user who clones the repo reaches paper trading in three commands, and every misconfiguration is caught *before* the loop starts instead of surfacing as runtime rejections or `n/a` telemetry.
+
+**Motivation (observed failures this generalizes):** `max_order_size: 1000` below the per-trade stake passed schema validation and would have rejected every trade at runtime; `s1 config show` shows YAML values while the loop actually runs with DB-pinned risk overrides (`risk.limits.overrides`); a symbol that does not resolve on the exchange fails lazily as a repeating kline `ExchangeError` instead of at startup.
+
+### Deliverables
+
+- `src/system1/services/onboarding_service.py` + `s1 bootstrap` — one command that: creates/migrates the DB, imports and activates the configured model artifact, runs semantic config validation, probes the exchange connection, resolves **every** configured symbol against the exchange's markets (fail-fast list naming unresolved symbols), runs the offline inference smoke check, measures real inference latency against the configured timeout, and prints a go/no-go report (table + `--json`).
+- `s1 config effective` — resolved values **with provenance per key**: `default.yaml` / profile / env var / DB override / CLI flag. Surfaces the `risk.limits.overrides` pins that silently shadow YAML edits.
+- `s1 doctor` — health checks: DB writable + WAL mode, credential *presence* (never values), artifact manifest vs platform feature schema, per-symbol last-candle age, clock skew vs exchange timestamp, `config/physics.yaml` parseability.
+- `s1 trade preflight` — runs `RiskEngine.evaluate` against synthetic worst-case snapshots (max stake × max slots, depleted balance, max drawdown, max consecutive losses) and reports every knob that would reject; must catch the order-cap/stake-cap class before any money moves.
+
+### CLI surface
+
+```
+s1 bootstrap                     [--json]
+s1 config effective              [--json]
+s1 doctor                        [--json]
+s1 trade preflight               [--json]
+```
+
+### Acceptance criteria
+
+- Fresh clone: `s1 bootstrap && s1 trade start` reaches paper trading with no other step.
+- A config where the order-size cap is below the stake cap fails `s1 trade preflight` with the exact reason code the loop would emit (`ORDER_SIZE_EXCEEDS_LIMIT`).
+- `s1 config effective` shows `db-override` as the source for pinned risk fields, matching `s1 risk status`.
+- An unresolved symbol fails `s1 bootstrap` with the symbol named, before the loop ever starts.
+- Unit tests: provenance resolution (all four sources), preflight rejection matrix, doctor checks with injected failures.
+
+---
+
+## Sprint 16 — Model provenance, cold start, and self-calibration (generalization)
+
+**Goal:** a cloner can trade without the operator's trade history, and can grow into **their own** calibrated model from their own paper record.
+
+**Motivation:** `trader_s1` is calibrated on the operator's 850-trade ledger; its `directional_logit_bias` is fitted to the operator's label imbalance and must not be inherited blindly. `scripts/build_and_calibrate_s1.py` hardcodes operator corpus strategy filters, fee constants, and sibling-project `.env` paths — none of which generalizes.
+
+### Deliverables
+
+- Artifact provenance block in `manifest.json`: corpus reference, teacher model + labeled counts, operator identity, gate/bias settings at fit time. The loader prints a provenance banner when an artifact was calibrated on a different operator/corpus.
+- Shipped artifacts reset `entry_directional_logit_bias` to `0.0` (operator-fitted priors are not transferable); documented in the manifest.
+- Cold-start mode: `s1 model bootstrap --cold-start` registers a gates-only configuration (raw pooled probabilities, isotonic calibration disabled, neutral gates) with an explicit calibration-caveat banner — paper trading works with no ledger at all.
+- Feature-vector persistence: entry and position feature vectors stored per decision (`decision_features` table, JSON column on `system1_decisions`), so a user's live paper history becomes usable calibration data.
+- `s1 model calibrate --from-ledger <freqtrade.sqlite> [--strategy ...] [--timeframe ...]` — wraps `scripts/build_and_calibrate_s1.py` through `training_service.py` with: minimum-sample gates (≥ 200 closed trades, ≥ 40 per class, both directions represented) and an explicit refusal showing current counts; no hardcoded strategy filters; fee read from config, not a constant; `.env` loaded via platform settings only (delete the sibling-project path hack).
+- Artifact activation stays explicit (`s1 model activate`); calibration never replaces a live model silently (spec §4.4).
+
+### CLI surface
+
+```
+s1 model bootstrap    --cold-start
+s1 model calibrate    --from-ledger docs/tradesv3binance.sqlite [--strategy Strategy312rl] [--timeframe 1]
+s1 model provenance   --model trader_s1_15m [--json]
+```
+
+### Acceptance criteria
+
+- Fresh clone with no ledger: cold-start paper trading runs with a visible uncalibrated-model banner.
+- A 314-row ledger fails `s1 model calibrate` with the exact sample counts and the threshold.
+- A qualifying ledger produces an artifact with provenance; activation requires the explicit command.
+- Every persisted decision carries its feature vector (round-trip test).
+- The operator-path `.env` hack is gone; teacher credentials come from the platform settings only.
+
+---
+
+## Sprint 17 — Pluggable feature schemas + teacher distillation (generalization, advanced)
+
+**Goal:** an advanced user can change the **shape of the inputs** to match the kind of model they run, and calibrate it from their own data plus a TypeSafe Jev teacher configured type-safely in `.env` — with cost awareness, resumability, and no silent degradation.
+
+### Deliverables
+
+- **Feature schema YAML** (`config/feature_schemas/<name>.yaml`): per-feature `name`, `kind` (price / returns / indicator / volatility / volume / context / execution), computation spec referencing closed-bar primitives in `trader_s1.features` (field, window, transform, params), `dtype`, and `bounds`. `FEATURE_VERSION` is derived from the schema content hash. Custom schemas register beside the built-in one; `System1Model` implementations declare the schema they require in their manifest, and inference enforces the match (extends `SCHEMA.assert_version` to user schemas). No-leakage rules apply to schema-defined features: a feature whose window crosses the decision timestamp fails validation by construction.
+- `s1 features validate --schema <name>` — materializes the schema over a candle sample: NaN/inf/bounds report, plus a point-in-time check (mutate candles after the decision timestamp → features must be unchanged).
+- **Type-safe teacher settings** (`TeacherSettings` in `core/settings.py`): `SYSTEM1_TEACHER__API_KEY` (compat: legacy `TYPESAFE_API_KEY`), `SYSTEM1_TEACHER__BASE_URL`, `SYSTEM1_TEACHER__MODEL`, `SYSTEM1_TEACHER__TIMEOUT_SECONDS`, `SYSTEM1_TEACHER__BLEND_WEIGHT`. Documented in `.env.example`; the sibling-project `.env` path hack in `build_and_calibrate_s1.py` is deleted.
+- `s1 teacher check` — availability ping (`JevTeacherClient.is_available()` + one no-cost state query), printing the resolved model id and base URL; refuses with the exact missing env key otherwise.
+- `s1 model calibrate --teacher jev [--teacher-cache <path>] [--blend-weight 0.45] [--confirm-cost]` — distillation through `training_service.py` with: resumable per-state cache (the existing `data/distill/jev_cache_*.json` format), **cost estimate printed before any paid call** (unlabeled states × per-call estimate, requiring `--confirm-cost`), and blend weights as config (default preserved: 45 % teacher / 55 % realized outcome). The artifact manifest records teacher model, labeled counts, and blend weights.
+- Loud degradation: if a teacher is requested but unavailable, calibration **refuses** naming the missing env key — the current silent empirical-only fallback becomes an explicit `--no-teacher` opt-in.
+
+### CLI surface
+
+```
+s1 features validate   --schema custom_15m [--symbol BTC/USDC:USDC] [--json]
+s1 teacher check       [--json]
+s1 model calibrate     --from-ledger ... --teacher jev [--blend-weight 0.45] [--confirm-cost] [--no-teacher]
+```
+
+### Acceptance criteria
+
+- A user-authored schema with three custom features passes `s1 features validate` (including the future-candle mutation check), calibrates with ledger + teacher key, activates, and the loop serves the resulting artifact.
+- Artifact/feature-schema mismatch is a hard error naming both versions.
+- Teacher unavailable → refusal naming `SYSTEM1_TEACHER__API_KEY`; `--no-teacher` is the only silent path.
+- An interrupted distillation resumes from cache without re-paying for labeled states.
+- A paid run without `--confirm-cost` is refused with the estimate.
+
+---
+
+## Sprint 18 — Distributed-user operational hardening (generalization)
+
+**Goal:** a user running the loop unattended gets resilient behavior and proactive alerts instead of silently degraded telemetry.
+
+**Motivation (observed):** a transient Bybit kline error incremented the global error counter while other symbols kept trading; `INCREASE_POSITION` bypassed the risk engine until it was routed through it; the PnL script needed bespoke `XPERP` symbol hacks; funding fees have a schema column but are never accrued.
+
+### Deliverables
+
+- **Per-symbol circuit breaker**: N consecutive symbol-level fetch/processing failures → automatic pair lock (`PairLockRepository`) + notification, while other symbols keep trading; the lock clears on recovery or manually via `s1 risk unlock`.
+- **Funding accrual** in the paper broker at the exchange funding interval (the `funding_fees` column already exists and is currently never written).
+- **Resolved-symbol persistence**: store the exchange-side symbol id, precision, and min-notional on the trade row at entry; all reporting (PnL script, periodic report) reads the loop's marks or the adapter instead of re-deriving exchange ids (retires the `XPERP` hack as a special case).
+- **Notifications**: `s1 notify test`; webhook/Telegram dispatch on kill switch, daily-loss halt, consecutive-loss lockout, and repeated errors. Secrets from `.env` only; failures to notify are logged, never fatal.
+- Troubleshooting documentation covering the observed failure modes (see README §Troubleshooting).
+
+### CLI surface
+
+```
+s1 notify test         [--channel webhook|telegram] [--json]
+```
+
+### Acceptance criteria
+
+- A symbol returning errors is auto-pair-locked after N failures; other symbols continue trading; the lock appears in `s1 risk locks`.
+- A paper position held across a funding timestamp shows accrued funding in its PnL.
+- Trade rows carry the resolved exchange symbol id; the PnL script needs no per-exchange id derivation for any configured symbol.
+- A kill-switch activation dispatches a webhook in test mode; notification failure does not block the halt.
+
+---
+
+## Sprint 19 — Reporting & observability (shipped 2026-12-03)
+
+**Spec:** [docs/reporting.md](reporting.md). Centralized output rendering so monitoring commands print readable terminal tables by default while JSON stays available for automation.
+
+**Deliverables (all shipped):**
+
+- `src/system1/cli/output.py` — dispatcher: `render(data, output_format)` for `table | json | csv` (unknown formats degrade to JSON) and `emit(payload, rows_key, ...)` for `{"trades": [...], "count": N}`-shaped payloads (table/csv render the rows; JSON preserves the full legacy payload verbatim).
+- `src/system1/cli/table.py` — Rich tables: colorized side/PnL/status cells, `OPEN`/`CLOSED` states, right-aligned numerics, timestamp shortening, nested status dicts flattened to dotted keys (`limits.max_open_positions`), empty states, summary lines, full width when piped (Rich's 80-col non-TTY truncation bypassed).
+- `src/system1/cli/formatters.py` — presentation-only helpers (Decimal precision is preserved end-to-end; conversion happens at the display edge).
+- Wired commands (`--format table|json|csv`, table default on the read/report surface): `trade list/decisions/status`, `risk status/locks`, `portfolio status/equity/exposure/performance`, `order list/status`. Mutating commands (`trade open/close/start/stop`, `risk configure/halt/...`, `order submit/cancel`) keep their JSON contract for automation.
+- Trade tables carry a summary header **above** the table: `Trades N | Total Profit ±X | Long N (open X, closed Y) | Short N (open X, closed Y)`, computed over the listed (filtered) rows.
+- `make trade-list|trade-open|trade-decisions|trade-status` accept `FORMAT=table|json|csv` (e.g. `make trade-list FORMAT=csv`).
+
+**Definition of done (met):** `make trade-list` prints the §4 column table without UUIDs; `--format json` returns the exact pre-Sprint-19 payload (`json.loads` clean, no Rich styling); `--format csv` uses stable headers with empty cells for missing values; existing tests unchanged and green; 27 new tests in `tests/unit/test_cli_output.py` + `tests/cli/test_reporting.py`.
+
+---
+
 ## 4. Command reference
 
 The canonical CLI surface. `s1 <group> --help` must match this table at all times.
@@ -623,18 +772,21 @@ The canonical CLI surface. `s1 <group> --help` must match this table at all time
 | --- | --- |
 | `exchange` | `connect`, `status`, `balance`, `markets`, `positions`, `ticker`, `reconcile` |
 | `data` | `download`, `update`, `status`, `inspect`, `validate` |
-| `model` | `train`, `evaluate`, `list`, `inspect`, `activate`, `deactivate`, `rollback` |
-| `trade` | `start`, `stop`, `status`, `decisions`, `open`, `close`, `list` |
+| `model` | `train`, `evaluate`, `list`, `inspect`, `activate`, `deactivate`, `rollback`, `bootstrap`, `calibrate`, `provenance` |
+| `trade` | `start`, `stop`, `status`, `decisions`, `open`, `close`, `list`, `preflight` |
 | `order` | `submit`, `cancel`, `status`, `list` |
 | `backtest` | `run`, `matrix`, `compare`, `report` |
 | `portfolio` | `status`, `equity`, `exposure`, `performance` |
-| `risk` | `status`, `configure`, `halt`, `resume` |
-| `config` | `show`, `validate` |
+| `risk` | `status`, `configure`, `halt`, `resume`, `reset-overrides`, `lock`, `unlock`, `locks` |
+| `config` | `show`, `validate`, `effective` |
 | `db` | `init`, `upgrade`, `status` |
 | `stream` | `run`, `status` |
+| `features` | `validate` |
+| `teacher` | `check` |
+| `notify` | `test` |
 | `api` | `serve` |
 
-Plus one root-level command: `s1 status` — the operational dashboard (spec §19 layout), introduced in Sprint 13.
+Root-level commands: `s1 status` — the operational dashboard (spec §19 layout, Sprint 13); `s1 bootstrap` and `s1 doctor` — onboarding and health checks (Sprint 15).
 
 **Command ownership.** Each command is added to the app in the sprint that owns it — never earlier as a stub, and never later as an orphan:
 
@@ -654,6 +806,12 @@ Plus one root-level command: `s1 status` — the operational dashboard (spec §1
 | 12 | `trade start`, `trade stop` |
 | 13 | `status` *(root dashboard command)* |
 | 14 | `api serve` |
+| 15 | `bootstrap` *(root)*, `config effective`, `doctor` *(root)*, `trade preflight` |
+| 16 | `model bootstrap`, `model calibrate`, `model provenance` |
+| 17 | `features validate`, `teacher check`, `notify test` *(moved from 18: teacher/settings group)* |
+| 18 | funding accrual + circuit breaker + resolved-symbol persistence *(behavioural; no new commands)* |
+
+*Note:* `risk reset-overrides`, `risk lock/unlock/locks`, and `model train` already shipped with Sprints 8/10/7 respectively; the table above lists only new commands.
 
 The root `s1 --help` lists only the groups that exist at that point in the programme.
 
@@ -777,4 +935,9 @@ Then proceed to Sprint 2 (persistence) and Sprint 3 (Bybit REST adapter).
 | 4 | Model versioning scheme | Semver for model, `major.minor` for feature schema; mismatch = hard error | Proposed |
 | 5 | Live-mode confirmation phrase | Require an exact phrase (e.g. `ENABLE LIVE TRADING`) rather than a boolean flag | Proposed |
 | 6 | Frontend stack | Not yet selected — decided at Sprint 14, informed by API payload shapes | Deferred |
-| 7 | Order book depth / funding features | Optional per spec §4.2; enable after the core path is proven | Deferred |
+| 7 | Order book depth / funding features | Optional per spec §4.2; funding accrual scheduled for Sprint 18 | Deferred → Sprint 18 |
+| 8 | Feature-schema definition format | YAML in `config/feature_schemas/`, `FEATURE_VERSION` derived from content hash (Sprint 17) | Proposed |
+| 9 | Teacher credentials | `SYSTEM1_TEACHER__API_KEY` via platform settings; legacy `TYPESAFE_API_KEY` kept as compatible fallback (Sprint 17) | Proposed |
+| 10 | Shipped-artifact bias policy | `directional_logit_bias = 0.0` in any artifact shipped to other users; operator artifacts keep their fitted value with a provenance banner (Sprint 16) | Proposed |
+| 11 | Cold-start gate behaviour | Gates-only inference (isotonic disabled) until the user's own ledger qualifies for calibration (Sprint 16) | Proposed |
+| 12 | Repo slimming | ~100 MB of runtime data was untracked (commit `cc5c10d`); history rewrite (`git filter-repo` + force-push) only if clone size matters — breaks existing clones | Deferred |
