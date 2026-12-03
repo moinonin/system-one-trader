@@ -42,7 +42,9 @@ def _pair_to_underscore(pair: str) -> str:
     return pair.split(":")[0].replace("/", "_")
 
 
-def _fetch_exchange_prices(exchange: str, timeout: float = 5.0) -> tuple[str, dict[str, float]]:
+def _fetch_exchange_prices(
+    exchange: str, timeout: float = 5.0, symbols: list[str] | None = None
+) -> tuple[str, dict[str, float]]:
     ex = (exchange or "bybit").lower()
     headers = {"User-Agent": "system1-pnl-check/1.0"}
     prices: dict[str, float] = {}
@@ -112,6 +114,33 @@ def _fetch_exchange_prices(exchange: str, timeout: float = 5.0) -> tuple[str, di
                     prices[sym] = val
             except ValueError:
                 pass
+
+    # The bulk ``category=linear`` response covers only USDT-margined
+    # contracts.  USDC-margined perpetuals (``X/USDC:USDC`` -> legacy
+    # ``XPERP`` ids) are absent from it but resolvable by explicit symbol
+    # query; without this pass every USDC-pair position reports n/a.
+    for pair in symbols or []:
+        compact = _pair_to_compact(pair)
+        if compact in prices or not compact.endswith("USDC"):
+            continue
+        base = _base_coin(pair)
+        perp_id = f"{base}PERP"
+        try:
+            req = urllib.request.Request(
+                f"{BYBIT_TICKERS_URL}&symbol={perp_id}", headers=headers
+            )
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+            for item in payload.get("result", {}).get("list", []):
+                last = item.get("lastPrice") or item.get("markPrice")
+                if item.get("symbol") and last:
+                    val = float(last)
+                    if val > 0:
+                        prices[item["symbol"]] = val
+        except Exception:
+            # Leave the symbol unresolved; compute_snapshot falls back to the
+            # loop's stored unrealized PnL for it.
+            continue
     return "bybit", prices
 
 
@@ -121,7 +150,14 @@ def _lookup_price(exchange: str, pair: str, prices: dict[str, float]) -> float |
         return prices.get(_base_coin(pair))
     if ex in ("gate", "gateio"):
         return prices.get(_pair_to_underscore(pair))
-    return prices.get(_pair_to_compact(pair))
+    compact = prices.get(_pair_to_compact(pair))
+    if compact is not None:
+        return compact
+    # USDC-margined Bybit perps use legacy ``XPERP`` ids (see
+    # _fetch_exchange_prices); the unified symbol resolves through them.
+    if pair.endswith("USDC:USDC"):
+        return prices.get(f"{_base_coin(pair)}PERP")
+    return None
 
 
 def _load_trades(db_path: Path) -> tuple[list[dict], float, int]:
@@ -210,7 +246,9 @@ def compute_snapshot(
 
     if not offline and open_trades:
         try:
-            price_source, exchange_prices = _fetch_exchange_prices(exchange)
+            price_source, exchange_prices = _fetch_exchange_prices(
+                exchange, symbols=[str(t["symbol"]) for t in open_trades]
+            )
         except Exception:
             price_source = "unavailable"
     elif offline:
@@ -245,8 +283,11 @@ def compute_snapshot(
             pnl_abs = gross - entry_fee - exit_fee_est + funding
             pnl_pct = (pnl_abs / stake * 100.0) if stake > 0 else 0.0
         else:
-            pnl_abs = 0.0
-            pnl_pct = 0.0
+            # No live price (unresolved symbol, offline mode, or transient API
+            # failure): fall back to the trading loop's persisted mark rather
+            # than reporting 0.0 on an open position.
+            pnl_abs = float(t.get("unrealized_profit") or 0.0)
+            pnl_pct = (pnl_abs / stake * 100.0) if stake > 0 else 0.0
 
         total_stake += stake
         total_pnl_abs += pnl_abs

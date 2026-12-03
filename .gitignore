@@ -1,4 +1,20 @@
+# Python
 venv
 .venv
 .env
+__pycache__/
 *.pyc
+
+# Runtime state (live paper-trading database; rebuild with `make init-db`)
+data/system1.db
+data/system1.db-shm
+data/system1.db-wal
+data/archives/
+
+# Regenerable market-data / distillation caches (make calibrate, s1 data download)
+data/ohlcv_cache*.json
+
+# OS / tooling junk
+.DS_Store
+.ruff_cache/
+.pytest_cache/
