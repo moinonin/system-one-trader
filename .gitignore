@@ -13,6 +13,11 @@ data/archives/
 
 # Regenerable market-data / distillation caches (make calibrate, s1 data download)
 data/ohlcv_cache*.json
+data/market/
+
+# SQLite WAL sidecars for tracked corpus ledgers (recreated on read)
+docs/tradesv3*.sqlite-wal
+docs/tradesv3*.sqlite-shm
 
 # OS / tooling junk
 .DS_Store

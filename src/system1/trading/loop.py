@@ -18,6 +18,7 @@ from system1.core.events import (
 )
 from system1.core.logging import get_logger
 from system1.exchange.base import ExchangeAdapter
+from system1.execution.accounting import fill_fee, slipped_fill_price, trade_net
 from system1.features.builder import (
     _TRAINING_DEFAULT_SLIPPAGE_BPS,
     context_from_history,
@@ -464,12 +465,13 @@ class PaperTradingLoop:
         exchange_order_id: str | None = None
         order_status = "FILLED"
         if self.config.mode == "paper":
-            slippage = self.config.slippage_bps / Decimal("10000")
-            entry_price = mark_price * (
-                Decimal("1") + slippage if side == "long" else Decimal("1") - slippage
+            entry_price = slipped_fill_price(
+                mark_price,
+                side="buy" if side == "long" else "sell",
+                slippage_bps=self.config.slippage_bps,
             )
             quantity = stake * self.config.leverage / entry_price
-            open_fee = entry_price * quantity * self.config.taker_fee
+            open_fee = fill_fee(entry_price, quantity, self.config.taker_fee)
         else:
             try:
                 filled_order = await self.adapter.create_order(
@@ -866,11 +868,12 @@ class PaperTradingLoop:
         entry = trade.entry_price
         full_close = fraction >= Decimal("1") or close_qty >= trade.quantity
         if self.config.mode == "paper":
-            slippage = self.config.slippage_bps / Decimal("10000")
-            exit_price = mark_price * (
-                Decimal("1") - slippage if trade.side == "long" else Decimal("1") + slippage
+            exit_price = slipped_fill_price(
+                mark_price,
+                side="sell" if trade.side == "long" else "buy",
+                slippage_bps=self.config.slippage_bps,
             )
-            close_fee = exit_price * close_qty * self.config.taker_fee
+            close_fee = fill_fee(exit_price, close_qty, self.config.taker_fee)
             exchange_order_id = f"paper-{uuid.uuid4().hex}"
             order_status = "FILLED"
         else:
@@ -890,9 +893,15 @@ class PaperTradingLoop:
             close_fee = info.fee or exit_price * close_qty * self.config.taker_fee
             exchange_order_id = info.id
             order_status = info.status
-        gross = (exit_price - entry) * close_qty * direction
         open_fee_share = (trade.fees or Decimal("0")) * fraction
-        net = gross - open_fee_share - close_fee
+        net = trade_net(
+            entry,
+            exit_price,
+            close_qty,
+            direction=direction,
+            open_fee_share=open_fee_share,
+            close_fee=close_fee,
+        )
         orders = OrderRepository(session)
         order = orders.create(
             exchange=self.config.exchange,
@@ -1021,12 +1030,13 @@ class PaperTradingLoop:
             )
             return
         if self.config.mode == "paper":
-            slippage = self.config.slippage_bps / Decimal("10000")
-            fill_price = mark_price * (
-                Decimal("1") + slippage if trade.side == "long" else Decimal("1") - slippage
+            fill_price = slipped_fill_price(
+                mark_price,
+                side="buy" if trade.side == "long" else "sell",
+                slippage_bps=self.config.slippage_bps,
             )
             add_qty = add_stake * trade.leverage / fill_price
-            fee = fill_price * add_qty * self.config.taker_fee
+            fee = fill_fee(fill_price, add_qty, self.config.taker_fee)
             exchange_order_id = f"paper-{uuid.uuid4().hex}"
             order_status = "FILLED"
         else:

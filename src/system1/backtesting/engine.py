@@ -7,7 +7,7 @@ from decimal import Decimal
 from typing import Any
 
 from system1.core.events import EventBus
-from system1.execution.fills import realised_pnl
+from system1.execution.accounting import fill_fee, trade_net
 from system1.market_data.candles import CandleService
 from system1.market_data.timeframes import timeframe_to_ms
 from system1.models.base import System1Model
@@ -29,6 +29,9 @@ class BacktestConfig:
     initial_balance: Decimal = Decimal("10000")
     taker_fee: Decimal = Decimal("0.00055")
     slippage_bps: Decimal = Decimal("2")
+    # Per-bar funding rate on open notional (Tier B forecast). Position
+    # perspective: a long pays a positive rate, a short receives it. Default 0.
+    funding_rate: Decimal = Decimal("0")
     exchange: str = "bybit"
     risk: RiskLimits = field(default_factory=RiskLimits)
     # Model-level confidence gate (``system1.confidence_threshold``).  This is
@@ -93,6 +96,8 @@ class BacktestEngine:
         self.risk_engine = RiskEngine(risk_limits or config.risk or RiskLimits())
         self.state = BacktestState(balance=config.initial_balance)
         self.bus = EventBus()
+        self._last_close: dict[str, Decimal] = {}
+        self._total_funding = Decimal("0")
 
     def run(self) -> BacktestMetrics:
         candles = self.candle_service.query(
@@ -115,14 +120,54 @@ class BacktestEngine:
 
         return self._compute_metrics()
 
-    def _process_candle(self, ts: int, candle: list[float], history: list[list[float]]) -> None:
-        # Update open positions
-        self._update_positions(ts, candle)
+    def run_portfolio(self, symbols: list[str]) -> BacktestMetrics:
+        """Tier B: multi-symbol portfolio replay with one shared balance.
+
+        Candles are interleaved by timestamp; each symbol's open trades are
+        evaluated against its own candle only (a BTC position is never stopped
+        out by an ETH wick); risk limits — max_open_positions, exposure caps —
+        apply to the shared portfolio state, exactly as in the live loop.
+        """
+        per_symbol: dict[str, list[list[float]]] = {}
+        for symbol in symbols:
+            candles = self.candle_service.query(
+                exchange=self.config.exchange,
+                symbol=symbol,
+                timeframe=self.config.timeframe,
+                start=self.config.start_ms,
+                end=self.config.end_ms,
+            )
+            if candles:
+                per_symbol[symbol] = candles
+        if not per_symbol:
+            raise ValueError("no candles for backtest range")
+
+        step = timeframe_to_ms(self.config.timeframe)
+        timeline: dict[int, list[tuple[str, int, list[float]]]] = {}
+        for symbol, candles in per_symbol.items():
+            for index, candle in enumerate(candles):
+                ts = int(candle[0])
+                if ts + step > self.config.end_ms:
+                    break
+                timeline.setdefault(ts, []).append((symbol, index, candle))
+
+        for ts in sorted(timeline):
+            for symbol, index, candle in timeline[ts]:
+                history = per_symbol[symbol][: index + 1]
+                self._process_candle(ts, candle, history, symbol=symbol)
+        return self._compute_metrics()
+
+    def _process_candle(
+        self, ts: int, candle: list[float], history: list[list[float]], symbol: str | None = None
+    ) -> None:
+        symbol = symbol or self.config.symbol
+        # Update open positions for this symbol only
+        self._update_positions(ts, candle, symbol=symbol)
 
         # Evaluate entry
         if len(self.state.open_trades) < self.risk_engine.limits.max_open_positions:
             decision = self.inference.evaluate_entry(
-                symbol=self.config.symbol,
+                symbol=symbol,
                 timeframe=self.config.timeframe,
                 ohlcv=history,
                 context={
@@ -132,10 +177,11 @@ class BacktestEngine:
                 default_leverage=float(self.config.leverage),
             )
             if decision.action != "DO_NOTHING":
-                self._execute_entry(decision, ts, candle, history)
+                self._execute_entry(decision, ts, candle, history, symbol=symbol)
 
-    def _risk_state(self, ts: int) -> dict[str, Any]:
+    def _risk_state(self, ts: int, symbol: str | None = None) -> dict[str, Any]:
         """Real account state for the risk engine at decision time."""
+        symbol = symbol or self.config.symbol
         exposure = sum(
             (t["entry_price"] * t["quantity"] for t in self.state.open_trades.values()),
             Decimal("0"),
@@ -144,7 +190,7 @@ class BacktestEngine:
             (
                 t["entry_price"] * t["quantity"]
                 for t in self.state.open_trades.values()
-                if t["symbol"] == self.config.symbol
+                if t["symbol"] == symbol
             ),
             Decimal("0"),
         )
@@ -187,9 +233,15 @@ class BacktestEngine:
         }
 
     def _execute_entry(
-        self, decision: EntryDecision, ts: int, candle: list[float], history: list[list[float]]
+        self,
+        decision: EntryDecision,
+        ts: int,
+        candle: list[float],
+        history: list[list[float]],
+        symbol: str | None = None,
     ) -> None:
-        risk_state = self._risk_state(ts)
+        symbol = symbol or self.config.symbol
+        risk_state = self._risk_state(ts, symbol=symbol)
         # Risk check
         assessment = self.risk_engine.evaluate(
             action=decision.action,
@@ -237,7 +289,7 @@ class BacktestEngine:
         )
         self.state.open_trades[trade_id] = {
             "trade_id": trade_id,
-            "symbol": self.config.symbol,
+            "symbol": symbol,
             "side": side,
             "entry_price": fill_price,
             "quantity": qty,
@@ -250,11 +302,17 @@ class BacktestEngine:
         }
         self.state.balance -= self.state.open_trades[trade_id]["fees"]
 
-    def _update_positions(self, ts: int, candle: list[float]) -> None:
+    def _update_positions(
+        self, ts: int, candle: list[float], symbol: str | None = None
+    ) -> None:
         high, low, close = Decimal(str(candle[2])), Decimal(str(candle[3])), Decimal(str(candle[4]))
+        symbol = symbol or self.config.symbol
+        self._last_close[symbol] = close
         closed_ids: list[str] = []
 
         for trade_id, trade in self.state.open_trades.items():
+            if trade["symbol"] != symbol:
+                continue  # a BTC position is never stopped out by an ETH candle
             side = trade["side"]
             entry = trade["entry_price"]
             qty = trade["quantity"]
@@ -279,13 +337,18 @@ class BacktestEngine:
 
             if hit_sl or hit_tp:
                 exit_price = sl if hit_sl else tp
-                gross, net = realised_pnl(
-                    side=side,
-                    entry_price=entry,
-                    exit_price=exit_price,
-                    quantity=qty,
-                    entry_fees=trade["fees"],
-                    exit_fees=exit_price * qty * self.config.taker_fee,
+                if exit_price is None:  # unreachable: a hit implies the level exists
+                    continue
+                direction = 1 if side == "long" else -1
+                exit_fee = fill_fee(exit_price, qty, self.config.taker_fee)
+                gross = (exit_price - entry) * qty * direction
+                net = trade_net(
+                    entry,
+                    exit_price,
+                    qty,
+                    direction=direction,
+                    open_fee_share=trade["fees"],
+                    close_fee=exit_fee,
                 )
                 trade["exit_price"] = exit_price
                 trade["exit_ts"] = ts
@@ -299,13 +362,25 @@ class BacktestEngine:
         for tid in closed_ids:
             del self.state.open_trades[tid]
 
-        # Equity snapshot
+        # Per-bar funding on open notional (Tier B), position perspective:
+        # a long pays a positive rate, a short receives it.
+        if self.config.funding_rate:
+            for trade in self.state.open_trades.values():
+                if trade["symbol"] != symbol:
+                    continue
+                notional = trade["entry_price"] * trade["quantity"]
+                funding = notional * self.config.funding_rate
+                self.state.balance += -funding if trade["side"] == "long" else funding
+                self._total_funding += funding if trade["side"] == "long" else -funding
+
+        # Equity snapshot: each open trade marked at its own symbol's last close
         unrealized = Decimal("0")
         for trade in self.state.open_trades.values():
+            mark = self._last_close.get(trade["symbol"], trade["entry_price"])
             if trade["side"] == "long":
-                unrealized += (close - trade["entry_price"]) * trade["quantity"]
+                unrealized += (mark - trade["entry_price"]) * trade["quantity"]
             else:
-                unrealized += (trade["entry_price"] - close) * trade["quantity"]
+                unrealized += (trade["entry_price"] - mark) * trade["quantity"]
         equity = self.state.balance + unrealized
         self.state.equity_curve.append((ts, equity))
 
@@ -339,6 +414,7 @@ class BacktestEngine:
             holding_bars.append(int((trade["exit_ts"] - trade["entry_ts"]) / timeframe_to_ms(self.config.timeframe)))
 
         m.net_profit = m.gross_profit - m.gross_loss
+        m.total_funding = self._total_funding
         m.win_rate = m.winning_trades / m.total_trades if m.total_trades else 0.0
         m.profit_factor = float(m.gross_profit / m.gross_loss) if m.gross_loss > 0 else 0.0
         m.avg_trade_return = sum(returns) / len(returns) if returns else 0.0

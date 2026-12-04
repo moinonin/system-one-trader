@@ -765,7 +765,7 @@ s1 notify test         [--channel webhook|telegram] [--json]
 
 ---
 
-## Sprint 20 — Backtesting replay & reconciliation (forecast engine)
+## Sprint 20 — Backtesting replay & reconciliation (forecast engine; shipped 2026-12-03, phase report in [docs/reports/sprint-20.md](reports/sprint-20.md))
 
 **Philosophy — build the engine backwards.** A backtester is only useful for
 forecasting if it is first *proven* to reproduce reality. This sprint develops
@@ -861,11 +861,11 @@ forecast smoke), `TRADER_ENG_SPEC.md` §9 (accounting module + replay contract).
 **Definition of done:**
 
 ```
-- [ ] s1 backtest reconcile + s1 backtest forecast exist and match this guide's command table
-- [ ] pytest green, including new tests for adapters, replay parity, forecast smoke
-- [ ] system1.db reconciliation PASS at 0.01 tolerance (evidence in docs/reports/sprint-20.md)
-- [ ] No CLI import reachable from core/domain packages
-- [ ] Phase report written to docs/reports/sprint-20.md
+- [x] s1 backtest reconcile + s1 backtest forecast exist and match this guide's command table
+- [x] pytest green, including new tests for adapters, replay parity, forecast smoke (133 passed)
+- [x] system1.db reconciliation PASS at 0.01 tolerance (evidence in docs/reports/sprint-20.md)
+- [x] No CLI import reachable from core/domain packages
+- [x] Phase report written to docs/reports/sprint-20.md
 ```
 
 ---
@@ -881,7 +881,7 @@ The canonical CLI surface. `s1 <group> --help` must match this table at all time
 | `model` | `train`, `evaluate`, `list`, `inspect`, `activate`, `deactivate`, `rollback`, `bootstrap`, `calibrate`, `provenance` |
 | `trade` | `start`, `stop`, `status`, `decisions`, `open`, `close`, `list`, `preflight` |
 | `order` | `submit`, `cancel`, `status`, `list` |
-| `backtest` | `run`, `matrix`, `compare`, `report` |
+| `backtest` | `run`, `matrix`, `compare`, `report`, `reconcile`, `forecast` |
 | `portfolio` | `status`, `equity`, `exposure`, `performance` |
 | `risk` | `status`, `configure`, `halt`, `resume`, `reset-overrides`, `lock`, `unlock`, `locks` |
 | `config` | `show`, `validate`, `effective` |

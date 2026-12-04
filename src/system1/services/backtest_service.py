@@ -1,9 +1,11 @@
 """Backtest service (Spec §9)."""
 from __future__ import annotations
 
+import random
 import uuid
 from dataclasses import asdict
 from decimal import Decimal
+from pathlib import Path
 from typing import Any
 
 from system1.backtesting import BacktestConfig, BacktestEngine
@@ -19,6 +21,15 @@ from system1.persistence.repositories.config_repository import ConfigRepository
 from system1.risk import RiskLimits
 
 RUN_KEY = "backtest.run"
+
+# Sprint 20 Tier B: every forecast is an in-sample replay of historical
+# candles with the current model and cost model. It must never be presented
+# as a held-out or guaranteed result.
+FORECAST_CAVEAT = (
+    "In-sample replay of historical candles with the current model and cost "
+    "model. No held-out split; past performance does not guarantee future "
+    "results. CI is a bootstrap over the replayed trade PnLs."
+)
 
 
 def _metrics_dict(metrics: BacktestMetrics) -> dict[str, Any]:
@@ -159,6 +170,116 @@ class BacktestService:
                     }
                 )
         return {"runs": runs, "count": len(runs)}
+
+    def forecast(
+        self,
+        *,
+        model: System1Model,
+        symbols: list[str],
+        timeframe: str,
+        start: str,
+        end: str,
+        stake: Decimal,
+        leverage: Decimal,
+        exchange: str = "bybit",
+        funding_rate: Decimal = Decimal("0"),
+        bootstrap: int = 1000,
+        seed: int = 42,
+        report_path: str | None = None,
+    ) -> dict:
+        """Tier B (Sprint 20): multi-symbol in-sample forecast.
+
+        Replays historical candles through the model with the live loop's
+        gates, then reports net PnL with a bootstrap CI, cost breakdown, and
+        the in-sample caveat. Not a held-out result — see FORECAST_CAVEAT.
+        """
+        risk = RiskLimits(**self.settings.risk.model_dump())
+        config = BacktestConfig(
+            model_name=model.name,
+            model_version=model.version,
+            symbol=symbols[0],
+            timeframe=timeframe,
+            start_ms=parse_timestamp(start),
+            end_ms=parse_timestamp(end, end=True),
+            stake=Decimal(str(stake)),
+            leverage=Decimal(str(leverage)),
+            initial_balance=Decimal(str(self.settings.paper.starting_balance)),
+            taker_fee=Decimal(str(self.settings.paper.taker_fee)),
+            slippage_bps=Decimal(str(self.settings.paper.slippage_bps)),
+            funding_rate=Decimal(str(funding_rate)),
+            exchange=exchange,
+            risk=risk,
+            confidence_threshold=float(self.settings.system1.confidence_threshold),
+        )
+        engine = BacktestEngine(model, self._store(), config=config, risk_limits=risk)
+        metrics = engine.run_portfolio(symbols)
+
+        pnls = [float(t["net_pnl"]) for t in engine.state.trades]
+        rng = random.Random(seed)
+        totals: list[float] = []
+        if pnls:
+            for _ in range(max(1, bootstrap)):
+                totals.append(sum(rng.choice(pnls) for _ in pnls))
+            totals.sort()
+            ci_low = totals[int(0.05 * len(totals))]
+            ci_high = totals[min(len(totals) - 1, int(0.95 * len(totals)))]
+            ci_median = totals[len(totals) // 2]
+        else:
+            ci_low = ci_high = ci_median = 0.0
+
+        slippage_cost = sum(
+            float(t["entry_price"] * t["quantity"]) * float(config.slippage_bps) / 10000.0
+            for t in engine.state.trades
+        )
+        payload: dict[str, Any] = {
+            "symbols": symbols,
+            "timeframe": timeframe,
+            "start": start,
+            "end": end,
+            "stake": str(stake),
+            "leverage": str(leverage),
+            "metrics": _metrics_dict(metrics),
+            "forecast": {
+                "net_profit": str(metrics.net_profit),
+                "ci_low": round(ci_low, 4),
+                "ci_median": round(ci_median, 4),
+                "ci_high": round(ci_high, 4),
+                "bootstrap_samples": max(1, bootstrap),
+                "seed": seed,
+            },
+            "costs": {
+                "total_fees": str(metrics.total_fees),
+                "total_funding": str(metrics.total_funding),
+                "slippage_bps": str(config.slippage_bps),
+                "slippage_note": "embedded in fill prices; estimated notional impact shown",
+                "slippage_estimated": round(slippage_cost, 4),
+            },
+            "caveat": FORECAST_CAVEAT,
+            "trades": [
+                {
+                    key: (str(value) if isinstance(value, Decimal) else value)
+                    for key, value in trade.items()
+                }
+                for trade in engine.state.trades
+            ],
+        }
+        if report_path:
+            lines = [
+                f"# Forecast: {', '.join(symbols)} ({timeframe})",
+                "",
+                f"- Period: {start} -> {end}",
+                f"- Trades: {metrics.total_trades} | Win rate: {metrics.win_rate:.2%}",
+                f"- Net profit: {metrics.net_profit}",
+                f"- Bootstrap 90% CI: [{ci_low:,.4f}, {ci_high:,.4f}] (median {ci_median:,.4f})",
+                f"- Costs: fees {metrics.total_fees}, funding {metrics.total_funding}, "
+                f"slippage ~{slippage_cost:,.4f} at {config.slippage_bps} bps",
+                "",
+                f"> {FORECAST_CAVEAT}",
+                "",
+            ]
+            Path(report_path).write_text("\n".join(lines), encoding="utf-8")
+            payload["report_path"] = report_path
+        return payload
 
     def list_runs(self, limit: int = 20) -> list[dict[str, Any]]:
         """List persisted backtest runs (newest first)."""

@@ -4,6 +4,8 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any
 
+from system1.execution.accounting import fill_fee, slipped_fill_price
+
 
 class SimulatedOrder:
     def __init__(
@@ -43,11 +45,11 @@ class PaperBroker:
 
     def submit(self, order: SimulatedOrder, current_price: Decimal) -> None:
         order.status = "FILLED"
+        fill_price = current_price
         if order.order_type == "market":
-            if order.side == "buy":
-                fill_price = current_price * (Decimal("1") + self.slippage_bps / Decimal("10000"))
-            else:
-                fill_price = current_price * (Decimal("1") - self.slippage_bps / Decimal("10000"))
+            fill_price = slipped_fill_price(
+                current_price, side=order.side, slippage_bps=self.slippage_bps
+            )
             order.filled = order.amount
         elif order.order_type == "limit":
             if order.side == "buy" and current_price <= order.price:
@@ -64,7 +66,7 @@ class PaperBroker:
             order.filled = Decimal("0")
 
         if order.filled > 0:
-            fee = fill_price * order.filled * self.taker_fee
+            fee = fill_fee(fill_price, order.filled, self.taker_fee)
             self.fills.append(
                 {
                     "symbol": order.symbol,

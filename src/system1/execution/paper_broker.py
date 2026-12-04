@@ -4,6 +4,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any
 
+from system1.execution.accounting import fill_fee, slipped_fill_price
 from system1.execution.orders import Order, OrderInstruction
 from system1.exchange.base import OrderInfo
 
@@ -45,10 +46,9 @@ class PaperBroker:
 
         # Simulate fill
         if instruction.order_type == "market":
-            if instruction.side == "buy":
-                fill_price = mark_price * (Decimal("1") + self.slippage_bps / Decimal("10000"))
-            else:
-                fill_price = mark_price * (Decimal("1") - self.slippage_bps / Decimal("10000"))
+            fill_price = slipped_fill_price(
+                mark_price, side=instruction.side, slippage_bps=self.slippage_bps
+            )
         elif instruction.order_type == "limit" and instruction.price:
             if instruction.side == "buy" and mark_price <= instruction.price:
                 fill_price = instruction.price
@@ -62,7 +62,7 @@ class PaperBroker:
             return order
 
         order.average_price = fill_price
-        order.apply_fill(order.amount, fill_price, fill_price * order.amount * self.taker_fee)
+        order.apply_fill(order.amount, fill_price, fill_fee(fill_price, order.amount, self.taker_fee))
         self.fills.append(order.as_dict())
         return order
 

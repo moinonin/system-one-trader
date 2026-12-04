@@ -902,6 +902,29 @@ s1 backtest run \
     --leverage 1
 ```
 
+### 9.5.1 Replay reconciliation and forecasting (Sprint 20)
+
+The backtester is developed **backwards**: it must first reproduce recorded
+history, then forecast.
+
+- **Shared accounting** — fill prices, per-leg fees, and net PnL come from
+  `src/system1/execution/accounting.py`, consumed by the trading loop, the
+  paper brokers, and the replay engine. The simulator mirrors the trader by
+  construction.
+- **Tier A — reconciliation:** `s1 backtest reconcile --ledger <sqlite>
+  [--tolerance 0.01]` replays *recorded fills only* (entry/exit prices,
+  quantity, fees, funding — never whole-hold excursions) and requires the
+  ledger's net total PnL to regenerate within tolerance. Ledger adapters:
+  platform (`data/system1.db`) and Freqtrade-format (`tradesv3*.sqlite`),
+  opened read-only. Foreign ledgers' fee deltas surface as cost-model
+  calibration, not failures.
+- **Tier B — forecasting:** `s1 backtest forecast --symbols ... --timeframe
+  ... --start ... --end ... [--funding-rate ...] [--report out.md]` replays
+  historical candles multi-symbol (one shared balance, per-symbol SL/TP
+  isolation, the loop's risk gates) and reports net PnL with a bootstrap CI,
+  cost breakdown, and the mandatory in-sample caveat. Forecasts are never
+  held-out results.
+
 Multiple timeframes:
 
 ```
