@@ -1,341 +1,445 @@
 # Operator Manual — System 1 Trading System
 
-This manual tells you how to run the System 1 trading system.
+This manual tells you how to run the System 1 trading system. It tells you
+how to start it, how to watch it, how to change it, and how to fix common
+problems.
 
-It tells you how to start it. It tells you how to change it. It tells you how to fix common problems.
+This manual does not explain how the system was built. It does not give
+investment advice.
 
-It does not tell you how the system was built. It does not mention old plans or test notes.
-
-Read this manual before you trade. Keep it near your trading computer.
+Read this manual before you trade. Keep the system in paper mode until you
+trust your setup.
 
 ---
 
-## What the system does
+## 1. How the system works
 
-The system watches crypto trading markets. It watches perpetual futures markets.
+The system runs a trading loop. Each loop cycle:
 
-The system has a built-in trading engine. The engine watches the market. It also looks at past trades. Then it decides what to do.
+1. It reads the latest price candles for the markets you selected.
+2. It gives the candles to the trading model. The model returns a decision.
+3. The decision goes through a risk check. The risk check can block the
+   decision.
+4. If the decision passes, the system records the trade in its local
+   database.
 
-The engine can:
+The model can make these entry decisions:
 
-- Open a **long** trade. A long trade buys with the hope that the price will go up.
-- Open a **short** trade. A short trade bets that the price will go down.
-- Do **nothing**. Doing nothing is a safe choice. The engine may do nothing when it does not see a good chance to trade.
+| Decision | Meaning |
+| --- | --- |
+| `LONG` | Buy. The model thinks the price will go up. |
+| `SHORT` | Sell. The model thinks the price will go down. |
+| `DO_NOTHING` | Stay out. This is a normal and frequent result. |
 
-The engine also watches open trades. It can:
+For an open trade, the model can:
 
-- **Hold** the trade.
-- **Close** the trade.
-- **Reduce** the trade. This means close part of it.
-- **Increase** the trade. This means open more.
+| Decision | Meaning |
+| --- | --- |
+| `HOLD` | Keep the trade open. |
+| `CLOSE` | Close the trade now. |
+| `INCREASE_POSITION` | Add to the trade. The risk check limits this. |
+| `REDUCE_POSITION` | Close part of the trade. |
 
-Every idea from the engine must pass a risk check. The risk check can block the idea. The engine never sends an order by itself.
+The risk engine checks every decision. It enforces position count, stake
+size, exposure, and confidence limits. The trading loop cannot bypass it.
 
-## What you need
+---
 
-- Python 3.11 or newer.
-- The trading system installed.
-- The built-in trading model file.
-- A local data file with trades.
+## 2. Install and start
 
-## Start the system in paper mode
-
-Paper mode is the default. Paper mode does not send real orders. It only keeps records on your computer.
-
-Run these commands:
+You need Python 3.11 or newer. Run these commands from the project folder:
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -e .
-
-make init-db
-make config-validate
-make trade-start
+make init-db            # create the local database
+make config-validate    # check your configuration
+make trade-start        # start the loop in paper mode
 ```
 
-Useful commands:
+Paper mode is the default. Paper mode does not send real orders. It records
+trades in `data/system1.db` on your computer.
 
-```bash
-make status          # show the system state
-make trade-status    # show the trading loop state
-make pnl             # show open profit and loss
-make trade-decisions SYMBOL=BTC/USDC:USDC LIMIT=20   # show recent engine decisions
-make trade-list      # show all trades
-make trade-stop     # stop the system
-```
-
-## Read the system status
-
-Use these commands to check what the system is doing:
-
-```bash
-make status
-make trade-status
-make pnl
-make trade-decisions SYMBOL=BTC/USDC:USDC LIMIT=20
-```
-
-If the system is running well, you will see heartbeat data. You will see decision counts. You will see open trades.
-
-If you see an error, read the error text. Then check the troubleshooting table below.
-
-## Stop the system
-
-```bash
-make trade-stop
-```
-
-Or use the command line:
-
-```bash
-s1 trade stop
-```
-
-Always stop the system before you close the program or before you do maintenance.
+The loop runs in your terminal. To stop it, press `Ctrl+C`, or run
+`make trade-stop` from another terminal.
 
 ---
 
-## Change the system to fit your operation
+## 3. Watch the system
 
-You can change the system. The changes are simple. You need to know what you want to change first.
-
-### Change the markets and trading speed
-
-You can set which markets the system watches. You can set the candle time. You can set the stake. You can set the leverage.
-
-Use the make commands:
+Run these commands while the loop runs.
 
 ```bash
-make trade-start SYMBOLS="BTC/USDC:USDC,ETH/USDC:USDC" STAKE=200 TIMEFRAMES=15m LEVERAGE=2
+make status             # overall dashboard: system, account, risk
+make trade-status       # loop state: PID, heartbeat, last errors
+make pnl                # open profit and loss, per trade
+make trade-list         # all recorded trades
+make trade-decisions SYMBOL=BTC/USDC:USDC LIMIT=20   # recent decisions
 ```
 
-You can also set values in the config file. The config file is `config/default.yaml`.
+The portfolio commands show the account history:
 
-Useful config keys:
+```bash
+s1 portfolio status     # account balance and open positions
+s1 portfolio equity     # equity curve, one point per closed trade
+s1 portfolio performance # win rate, profit factor, drawdown
+s1 portfolio exposure   # exposure by market
+```
+
+The `trade list` and `trade decisions` commands print a summary line above
+the table. The summary shows total profit and the count of long, short, open,
+and closed trades.
+
+To look at single trades or decisions in a script, add `--format json` or
+`--format csv`. The default table format is for reading, not for parsing.
+
+---
+
+## 4. Stop and control the system
+
+```bash
+make trade-stop         # stop the loop
+s1 trade stop           # same, direct command
+s1 risk halt            # kill switch: block all new entries
+s1 risk resume          # release the kill switch
+s1 risk lock SYMBOL=BTC/USDC:USDC      # block entries for one market
+s1 risk unlock SYMBOL=BTC/USDC:USDC    # release the market
+s1 risk locks           # list active blocks
+```
+
+Stop the loop before you close the terminal, before maintenance, and before
+you change configuration files.
+
+---
+
+## 5. Change the setup to fit your operation
+
+### 5.1 Markets, stake, and leverage
+
+You can set values when you start the loop:
+
+```bash
+make trade-start SYMBOLS="BTC/USDC:USDC,ETH/USDC:USDC" STAKE=200 LEVERAGE=2
+```
+
+Or set them in `config/default.yaml`. The loop reads this file at start:
 
 | Key | Meaning |
 | --- | --- |
-| `trading.symbols` | The markets the system watches. |
-| `trading.timeframes` | The candle time. |
-| `trading.default_stake` | The base size of a trade. |
-| `trading.leverage` | The use of leverage. |
-| `paper.starting_balance` | The starting money for paper trading. |
-| `risk.max_open_positions` | The most open trades allowed. |
+| `trading.symbols` | The markets to trade. |
+| `trading.timeframes` | The candle interval (default `15m`). |
+| `trading.default_stake` | Base stake per trade. |
+| `trading.default_leverage` | Leverage for new trades. |
+| `trading.max_open_positions` | Maximum open trades at the same time. |
+| `paper.starting_balance` | Starting balance for paper trading. |
 
-### Change the risk limits
+One market can hold one trade slot at a time. With 26 markets and a 3807.69
+stake, the system can use most of a 100000 balance.
 
-The risk check has limits. You can read the current limits:
+### 5.2 Fees
 
-```bash
-s1 risk status
-```
+The taker fee is a decimal ratio. `0.00055` means 5.5 basis points, one way,
+per fill. A trade pays it on entry and again on exit. Slippage sits inside
+the fill prices.
 
-You can change some limits. To change a limit, use:
+The cost model must stay the same in three files: `config/default.yaml`,
+`config/physics.yaml`, and the calibration script. If your exchange fee is
+different, change it in all three places, then calibrate a new model. Old
+models were trained with the old costs and do not adjust by themselves.
 
-```bash
-s1 risk configure
-```
-
-To undo a change you made in the database, use:
-
-```bash
-s1 risk reset-overrides
-```
-
-### Change the engine rules
-
-The engine rules are in `config/physics.yaml`.
-
-The system reads this file again when you save it. You can change:
-
-- The confidence level for trading.
-- The chance of a profitable trade.
-- The minimum expected return.
-- The minimum candle size.
-
-### Change the confidence level
-
-The engine gives a confidence score from 0 to 1.
-
-The system can refuse to trade when the confidence is low.
-
-You can set the confidence level in `config/default.yaml`:
-
-- `system1.confidence_threshold`
-- `risk.min_confidence`
-
-### Use the kill switch
-
-You can stop all trading at once.
+### 5.3 Risk limits
 
 ```bash
-s1 risk halt
+s1 risk status          # show the active limits
+s1 risk configure       # change a limit; the value stays pinned
+s1 risk reset-overrides # release pinned values; the config file applies again
 ```
 
-To allow trading again:
+Limits have order rules. The system rejects a configuration that breaks them:
 
-```bash
-s1 risk resume
-```
+- `max_order_size` must be greater than or equal to `max_stake_per_trade`.
+- `max_stake_per_trade` must be greater than or equal to
+  `trading.default_stake`.
+- Total exposure must cover `max_open_positions` times the stake.
+
+A pinned value from `risk configure` overrides the config file on every loop
+cycle. After you edit `config/default.yaml`, run `s1 risk status` to confirm
+which values are active. Use `s1 risk reset-overrides` if a pinned value
+blocks your change.
+
+### 5.4 Model gates
+
+The model gates live in `config/physics.yaml`. The loop reloads this file
+when you save it — you do not need to restart. You can change:
+
+| Key | Meaning |
+| --- | --- |
+| `entry.confidence_threshold` | Minimum model confidence for a new trade. |
+| `entry.min_prob_profitable` | Minimum probability of a profitable trade. |
+| `entry.min_expected_return` | Minimum expected return. |
+| `entry.directional_logit_bias` | A long/short balance adjustment. |
+
+Be careful with `directional_logit_bias`. It was fitted to the data that
+trained the current model. If your markets trade long and short equally,
+`0.0` is the honest value. Change it only with a reason from your own data.
+
+A higher confidence threshold means fewer trades. A lower threshold means
+more trades and more risk. Change one value at a time and watch the result
+for at least a day of paper trading.
+
+### 5.5 Confidence threshold (engine side)
+
+`config/default.yaml` has a second gate, `system1.confidence_threshold`
+(next to `risk.min_confidence`). The risk engine refuses entries below it.
+Keep the two thresholds consistent; the model gate decides what the model
+suggests, the risk gate decides what the system accepts.
 
 ---
 
-## Run the system in live mode
+## 6. Backtest before you trust
 
-Paper mode is the default. Live mode is not on by default.
+A backtest replays the model on old price data. It shows how the system
+would have traded. It does not promise the same result in the future.
 
-Live mode sends real orders to the exchange.
-
-To turn on live mode, you need all of the following:
-
-1. Set the mode to `live` in the config file.
-2. Start the system with `--confirm-live`.
-3. Give the confirmation phrase.
-4. Set your exchange keys in the environment.
-5. Set your risk profile.
-
-Example:
+### 6.1 Get market data
 
 ```bash
-s1 trade start --mode live --confirm-live
+s1 data download --symbol BTC/USDC:USDC --timeframe 15m \
+    --start 2025-01-01 --end 2026-01-01
+s1 data status          # what is stored
+s1 data validate        # check for gaps and bad candles
 ```
 
-Live mode can lose money. Only turn it on when you are ready.
+Data files are stored locally and are not part of the code.
 
-Safety rules for live mode:
+### 6.2 Run a backtest
 
-- Keep the risk check on.
-- Do not remove the risk check.
-- Do not raise the risk limits without care.
-- Do not use keys that allow withdrawals.
+```bash
+s1 backtest run --model trader-s1 --symbol BTC/USDC:USDC --timeframe 15m \
+    --start 2025-01-01 --end 2026-01-01 --stake 100 --leverage 1
+```
+
+The `--model` value is the registry name (`trader-s1`). Run
+`s1 model list` to see the registered names.
+
+The engine feeds the model the same amount of history the live loop feeds
+(120 candles). A backtest month over many markets runs in minutes.
+
+### 6.3 Multi-market forecast
+
+```bash
+s1 backtest forecast --model trader-s1 --symbols BTC/USDC:USDC,ETH/USDC:USDC \
+    --timeframe 15m --start 2026-11-04 --end 2026-12-04 --stake 3807.69
+```
+
+This replays all listed markets together, with position limits, fees, and
+optional funding. The report shows trades, win rate, profit factor, and
+drawdown, with a bootstrap confidence interval. The report is an in-sample
+result: the model saw this data during training. Treat it as a sanity check,
+not as a profit forecast.
+
+### 6.4 Compare models over the same window
+
+To compare several model files on the same markets and window:
+
+```bash
+.venv/bin/python scripts/run_model_comparison.py \
+    --start 2026-11-04 --end 2026-12-04
+```
+
+The script loads each model in `models/`, runs the same multi-market
+backtest, and prints one comparison table. Edit the `MODELS` list at the top
+of the script to change which models take part.
 
 ---
 
-## Use your own data with the built-in model
+## 7. Use your own trading data
 
-The built-in model was made from one trader's data.
+This is important. The model shipped with the system was calibrated on one
+operator's recorded trades. It may not fit your markets, your fees, or your
+risk. The system gives you tools to calibrate a model on your own data, but
+your data must be complete and correct before you trust any result.
 
-It may not fit your markets. This is very important.
+### 7.1 What the calibration needs
 
-If you want to use your own trading data:
+`make calibrate` runs `scripts/build_and_calibrate_s1.py`. It reads a
+SQLite trade ledger — a table of recorded trades with entry price, exit
+price, side, fees, and hold path extremes. The default configuration points
+at the operator's own ledger. You must point it at yours, or at a ledger you
+built from an export (next section).
+
+Before you calibrate:
+
+1. Check the fee values in your data. Fees are decimal ratios. A value of
+   `0.005` in a trades table is 50 basis points — a wrong fee flips every
+   conclusion.
+2. Check the trade count and the balance of wins, losses, longs, and shorts.
+   A corpus that is mostly losses will teach the model to refuse trades.
+3. Reconcile the ledger first (next section).
+
+### 7.2 Import a Freqtrade backtest export
+
+If you have a Freqtrade backtest result (ZIP or JSON), convert it to the
+SQLite ledger format:
 
 ```bash
-make calibrate
+.venv/bin/python scripts/reconstruct_ft_backtest.py \
+    --source backtest-result.zip \
+    --out data/ledgers/my_corpus.sqlite \
+    --strategy MyStrategy \
+    --exit-reason trailing_stop_loss \
+    --fee 0.00055 \
+    --timeframe 15m
 ```
 
-The command builds a new model from your data.
+Notes:
 
-Then you must register the new model:
+- `--fee` is per side, as a decimal ratio. Set your real fee. The tool
+  re-derives the net result from the gross prices with your fee.
+- `--exit-reason` selects which trades to keep. You can repeat the flag.
+- `--timeframe` must match the candle interval the strategy traded. The
+  export does not record it.
+
+### 7.3 Reconcile the ledger
+
+Always check the ledger before you calibrate:
 
 ```bash
-make init-db
+s1 backtest reconcile --ledger data/ledgers/my_corpus.sqlite
 ```
 
-Or use the model commands:
+This replays every recorded trade and compares the computed net result with
+the recorded one. The check must pass to the cent. If it fails, the ledger
+has bad rows — fix the data, not the check.
+
+### 7.4 Calibrate
 
 ```bash
-s1 model train
-s1 model activate <model-name>
+.venv/bin/python scripts/build_and_calibrate_s1.py \
+    --corpus my_corpus --timeframe 15 --no-teacher \
+    --entry-label mfe --tp-barrier 0.02 --sl-barrier 0.02 \
+    --output-dir models/my_model
 ```
 
-After you build a new model, test it in paper mode first.
+What the options mean:
 
-Do not go live right away.
+| Option | Meaning |
+| --- | --- |
+| `--corpus` | The registered data source to train on. |
+| `--entry-label mfe` | Label entries by the best price the trade reached (path labels), not by the final result. Use with `--tp-barrier` and `--sl-barrier`. |
+| `--tp-barrier` / `--sl-barrier` | Profit and loss barriers for the path labels (decimal ratios; `0.02` = 2%). |
+| `--no-teacher` | Skip the external teacher step. The calibration then needs no API access. |
+| `--output-dir` | Where the new model files are written. |
 
-Past results do not mean future results will be good.
+The run prints calibration quality (calibration error per head) and a
+holdout test. Read the holdout result with both metrics it prints: the
+path-scored result and the realized result. The realized result is the
+honest one.
+
+### 7.5 Register, compare, activate
+
+```bash
+s1 model list                     # see registered models
+s1 model inspect <model-name>     # see a model's training report
+s1 model activate <model-name>    # make a model active for trading
+s1 model rollback                 # go back to the previous model
+```
+
+Before you activate a new model:
+
+1. Run the comparison script (section 6.4) with the new model against the
+   current one.
+2. Run the live-trade replay to see how the new model would have handled
+   the trades the system actually made:
+
+   ```bash
+   .venv/bin/python scripts/experiment_live_trades.py \
+       --model models/my_model
+   ```
+
+   This checks two things: would the new model have taken the same entries,
+   and would its exit choices have beaten the recorded ones.
+3. Run paper mode for at least a week with the new model.
+4. Only then activate.
+
+An experimental model that skips almost all trades is telling you it does
+not recognize your market. Do not force it with lower gates until you have
+checked the data.
 
 ---
 
-## Run a backtest
-
-You can test the engine on old data.
-
-First, get market data:
-
-```bash
-s1 data download --symbol BTC/USDC:USDC --timeframe 15m --start 2025-01-01 --end 2026-01-01
-```
-
-Then run a backtest:
-
-```bash
-s1 backtest run --model trader-s1 --symbol BTC/USDC:USDC --timeframe 15m --start 2025-01-01 --end 2026-01-01
-```
-
-Other backtest commands:
-
-```bash
-s1 backtest matrix    # test many candle times
-s1 backtest forecast  # test future-like data
-s1 backtest reconcile # check old trades
-s1 backtest report    # write a report
-s1 backtest compare  # compare runs
-```
-
----
-
-## Fix common problems
+## 8. Fix common problems
 
 | You see | What it means | What to do |
 | --- | --- | --- |
-| `LOW_EDGE_NO_TRADE` | The engine did not see a good enough edge. Or the confidence or expected return was too low. | This is normal. The engine is being careful. |
-| `WAIT_GRACE` or `WAIT_BAR` | The system is waiting after a new trade. Or it waits for a new candle. | This is normal. |
-| `RISK_REJECT` | The risk check stopped the trade. | Read the reason. Change the risk limit or accept the stop. |
-| `inference exceeded configured timeout` | The engine took too long. | Check the computer load. |
-| `Feature version mismatch` | The model file does not match the system. | Use the same version. Or rebuild the model. |
-| `CURR n/a` or zero profit on USDC pairs | Market data problem for those pairs. | Use per-symbol queries. |
+| `LOW_EDGE_NO_TRADE` | The model saw no trade that passed the gates. | Normal. The system stays out. |
+| `WAIT_GRACE`, `WAIT_BAR` | The loop is waiting after entry, or for the next candle. | Normal. |
+| `RISK_REJECT(<code>)` | The risk engine blocked the trade. | Read the code. Check `s1 risk status`. Change the limit or accept the block. |
+| `inference exceeded configured timeout` | One model call was too slow. | The loop skips that bar and continues. Check computer load. |
+| Feature version mismatch on load | The model files do not match the code. | Rebuild the model with the calibration script, or restore the matching model files. |
+| Backtest finds no candles | Data not downloaded for the window. | Run `s1 data download` for each market and the same timeframe. |
+| Reconcile fails on a ledger | The ledger has bad rows or a wrong fee. | Fix the source data. Do not change the check. |
+| New model takes zero trades | Gates too strict for this data, or the model was trained on different market behavior. | Check the holdout report. Compare on the same window before you lower gates. |
 
 ---
 
-## Safety rules
+## 9. Safety rules
 
-Follow these rules when you use the system:
-
-1. The risk check can block any trade. The engine is not allowed to bypass it.
-2. `DO_NOTHING` is a normal result.
-3. Live mode needs three approvals. These are: the config flag, `--confirm-live`, and the confirmation phrase.
-4. Live mode needs exchange keys and a risk profile.
-5. The kill switch can stop all trading. Use it when you need to stop.
-6. Never remove risk checks to make trades happen.
+1. The risk engine can block any trade. Do not remove it.
+2. `DO_NOTHING` is a normal model result. Do not tune the system until it
+   trades constantly.
+3. Live mode needs three approvals: the config flag, `--confirm-live`, and
+   the confirmation phrase. Paper mode is the default.
+4. Use exchange keys without withdrawal permission.
+5. The kill switch (`s1 risk halt`) stops all new entries at once. Use it
+   when you need to stop.
+6. After any configuration change, run paper mode before live mode.
+7. Past results do not promise future results.
 
 ---
 
-## Where to change what
+## 10. Where to change what
 
-| What you want to change | Where to change it |
+| What you want to change | Where |
 | --- | --- |
-| System behavior | `config/default.yaml`, profile config files, environment variables. |
-| Risk limits | `config/default.yaml`, `s1 risk configure`, database overrides. |
-| Engine math and gates | `config/physics.yaml`. |
-| Trading model file | `models/trader_s1_15m`, `models/trader_s1_1m`, `models/trader_s1_v1`. |
+| Markets, stake, leverage, position count | `config/default.yaml` (`trading:` section) or `make trade-start` flags. |
+| Risk limits | `s1 risk configure` (pinned) or `config/default.yaml` (`risk:` section). |
+| Model gates (confidence, expected return) | `config/physics.yaml` (`entry:` section). Reloads on save. |
+| Fees | `config/default.yaml`, `config/physics.yaml`, and the calibration script. Change all three. |
+| Which model trades | `s1 model activate <name>`, or `system1.model` in `config/default.yaml`. |
+| Kill switch and market blocks | `s1 risk halt` / `resume`, `s1 risk lock` / `unlock`. |
 
 ---
 
-## Stop the system
+## 11. Operator tools in `scripts/`
 
-```bash
-make trade-stop
-```
+These tools answer operator questions. They print results to the terminal.
+They do not change the trading loop or its database.
 
-Or:
+| Tool | Question it answers |
+| --- | --- |
+| `scripts/reconstruct_ft_backtest.py` | How do I turn a Freqtrade export into a ledger I can calibrate on? |
+| `scripts/run_model_comparison.py` | Which model would have traded my markets best over a window? |
+| `scripts/experiment_live_trades.py` | Would a candidate model have taken and exited the trades the loop actually made? |
+| `scripts/experiment_s1_exits.py` | Which exit rule would have captured the most from a recorded corpus? |
+| `scripts/build_and_calibrate_s1.py` | How do I build and test a new model from a ledger? |
 
-```bash
-s1 trade stop
-```
+Run them with the project Python: `.venv/bin/python scripts/<tool> --help`.
+Each tool prints its options.
 
 ---
 
-## Final words
+## 12. Final words
 
-The system is a tool. It makes a decision. You keep the final control.
+The system is a tool. It makes decisions. You keep control.
 
-The risk check is your guard. Keep it.
+The risk engine is your guard. Keep it on. Paper mode is your safe place.
+Use it before every real change.
 
-Paper trading is your safe place. Use it.
+The built-in model was trained on one operator's data. Test it on your own
+markets before you trust it. Calibrate on your own data when you can, and
+reconcile that data before you calibrate.
 
-The built-in model may not fit your data. Be careful when you build a new model.
-
-Past results do not mean future results will be good.
-
-This manual only tells you how to run and change the system. It does not give investment advice.
+This manual tells you how to run and change the system. It does not tell you
+what to trade, and it does not promise profits.

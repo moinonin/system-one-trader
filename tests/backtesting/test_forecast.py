@@ -31,6 +31,7 @@ class FakeModel(System1Model):
     def __init__(self, every: int = 3) -> None:
         self.every = every
         self.calls = 0
+        self.history_lens: list[int] = []
 
     def evaluate_entry(
         self, *, symbol: str, timeframe: str, ohlcv: Sequence[Sequence[float]],
@@ -38,6 +39,7 @@ class FakeModel(System1Model):
         default_leverage: float = 1.0,
     ) -> EntryDecision:
         self.calls += 1
+        self.history_lens.append(len(ohlcv))
         if len(ohlcv) % self.every != 0:
             return self._noop(symbol, timeframe)
         return EntryDecision(
@@ -189,6 +191,24 @@ def _fake_settings():
 class _NullDatabase:
     def create_all(self) -> None:
         return None
+
+
+def test_history_window_is_bounded(candle_env) -> None:
+    """The engine feeds at most ``history_bars`` bars per decision (live-loop
+    parity, O(bars) inference cost over long windows)."""
+    model = FakeModel(every=1)
+    config = BacktestConfig(
+        model_name="fake", model_version="0.0.1",
+        symbol="A/USDC:USDC", timeframe=TF,
+        start_ms=START_MS, end_ms=START_MS + 40 * STEP_MS,
+        stake=Decimal("100"), leverage=Decimal("1"),
+        initial_balance=Decimal("10000"), confidence_threshold=0.0,
+        history_bars=3,
+    )
+    engine = BacktestEngine(model, candle_env, config=config)
+    engine.run()
+    lens = model.history_lens
+    assert lens and max(lens) <= 3
 
 
 def test_forecast_service_payload_and_report(candle_env, tmp_path, monkeypatch: pytest.MonkeyPatch) -> None:

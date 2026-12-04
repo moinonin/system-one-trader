@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import Any
 
 from system1.core.events import EventBus
+from system1.core.exceptions import ModelError
 from system1.execution.accounting import fill_fee, trade_net
 from system1.market_data.candles import CandleService
 from system1.market_data.timeframes import timeframe_to_ms
@@ -32,6 +33,10 @@ class BacktestConfig:
     # Per-bar funding rate on open notional (Tier B forecast). Position
     # perspective: a long pays a positive rate, a short receives it. Default 0.
     funding_rate: Decimal = Decimal("0")
+    # Bars of history fed to the model per decision — mirrors the live loop's
+    # ``TradingConfig.candle_limit`` (120). Bounds inference cost to O(bars)
+    # instead of O(n²) over long backtest windows.
+    history_bars: int = 120
     exchange: str = "bybit"
     risk: RiskLimits = field(default_factory=RiskLimits)
     # Model-level confidence gate (``system1.confidence_threshold``).  This is
@@ -111,11 +116,12 @@ class BacktestEngine:
             raise ValueError("no candles for backtest range")
 
         step = timeframe_to_ms(self.config.timeframe)
+        window = self.config.history_bars
         for i, candle in enumerate(candles):
             ts = int(candle[0])
             if ts + step > self.config.end_ms:
                 break
-            history = candles[: i + 1]
+            history = candles[max(0, i + 1 - window): i + 1]
             self._process_candle(ts, candle, history)
 
         return self._compute_metrics()
@@ -151,9 +157,10 @@ class BacktestEngine:
                     break
                 timeline.setdefault(ts, []).append((symbol, index, candle))
 
+        window = self.config.history_bars
         for ts in sorted(timeline):
             for symbol, index, candle in timeline[ts]:
-                history = per_symbol[symbol][: index + 1]
+                history = per_symbol[symbol][max(0, index + 1 - window): index + 1]
                 self._process_candle(ts, candle, history, symbol=symbol)
         return self._compute_metrics()
 
@@ -166,16 +173,21 @@ class BacktestEngine:
 
         # Evaluate entry
         if len(self.state.open_trades) < self.risk_engine.limits.max_open_positions:
-            decision = self.inference.evaluate_entry(
-                symbol=symbol,
-                timeframe=self.config.timeframe,
-                ohlcv=history,
-                context={
-                    "timeframe_mins": timeframe_to_ms(self.config.timeframe) / 60_000.0
-                },
-                base_stake=float(self.config.stake),
-                default_leverage=float(self.config.leverage),
-            )
+            try:
+                decision = self.inference.evaluate_entry(
+                    symbol=symbol,
+                    timeframe=self.config.timeframe,
+                    ohlcv=history,
+                    context={
+                        "timeframe_mins": timeframe_to_ms(self.config.timeframe) / 60_000.0
+                    },
+                    base_stake=float(self.config.stake),
+                    default_leverage=float(self.config.leverage),
+                )
+            except ModelError:
+                # Mirror the live loop: a slow inference is a skipped bar,
+                # never a crash of the run.
+                return
             if decision.action != "DO_NOTHING":
                 self._execute_entry(decision, ts, candle, history, symbol=symbol)
 

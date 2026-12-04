@@ -90,6 +90,28 @@ CORPUS_DB_SPECS: list[dict[str, Any]] = [
         "path": REPO_ROOT / "docs" / "tradesv3rotichUSDT10.sqlite",
         "strategy": "Strategy311rl",
     },
+    {
+        # Sprint 20.1 pipeline test: Strategy313rl backtest export (2021-01 ->
+        # 2023-08, 7 Binance USDT perps, 15m), trailing-stop exits only,
+        # reconstructed from the zip by scripts/reconstruct_ft_backtest.py.
+        "exchange": "backtest313",
+        "path": REPO_ROOT / "data" / "ledgers" / "backtest313_trailing.sqlite",
+        "strategy": "Strategy313rl",
+    },
+    {
+        # Same corpus with the fee corrected to 5 bps/side (the operator's
+        # intended cost; the export ran at 50 bps). Counterfactual ledger.
+        "exchange": "backtest313f5",
+        "path": REPO_ROOT / "data" / "ledgers" / "backtest313_trailing_fee5.sqlite",
+        "strategy": "Strategy313rl",
+    },
+    {
+        # Fee corrected to the LIVE cost model: 5.5 bps/side
+        # (config/default.yaml paper.taker_fee). Counterfactual ledger.
+        "exchange": "backtest313f55",
+        "path": REPO_ROOT / "data" / "ledgers" / "backtest313_trailing_fee55.sqlite",
+        "strategy": "Strategy313rl",
+    },
 ]
 
 
@@ -293,9 +315,29 @@ def fetch_or_load_candles(
 ) -> dict[str, list[list[float]]]:
     if cache_path.exists():
         cached = json.loads(cache_path.read_text())
-        if len(cached) >= int(0.8 * len(trades)):
-            print(f"[cache] Loaded OHLCV windows for {len(cached)} trades from {cache_path.name}")
-            return cached
+        # Resolve corpus uids against the cache. Uids embed the corpus label
+        # ("backtest313_12"); the same underlying trades may be relabelled
+        # ("backtest313f5_12"), so fall back to matching the trade-id suffix.
+        resolved: dict[str, list[list[float]]] = {}
+        suffix_index: dict[str, str] = {}
+        for key, window in cached.items():
+            _, _, tail = key.partition("_")
+            suffix_index.setdefault(tail, key)
+        for tr in trades:
+            uid = tr["uid"]
+            if uid in cached:
+                resolved[uid] = cached[uid]
+                continue
+            _, _, tail = uid.partition("_")
+            alt = suffix_index.get(tail)
+            if alt is not None:
+                resolved[uid] = cached[alt]
+        if len(resolved) >= int(0.8 * len(trades)):
+            print(
+                f"[cache] Loaded OHLCV windows for {len(resolved)}/{len(trades)} "
+                f"trades from {cache_path.name}"
+            )
+            return resolved
 
     print(f"[ohlcv] Fetching historical {tf_override or 'native'}m candle windows for {len(trades)} trades...")
     out: dict[str, list[list[float]]] = {}
@@ -399,11 +441,73 @@ def _rolling_context(
     }
 
 
+def entry_label(
+    *,
+    is_short: bool,
+    net_ret: float,
+    mfe: float,
+    mae: float,
+    mode: str = "net",
+    tp_barrier: float = 0.02,
+    sl_barrier: float = 0.02,
+) -> dict[str, Any]:
+    """Empirical entry-label for one closed trade.
+
+    Class layout (ENTRY_CLASSES): 0 = GO_LONG, 1 = GO_SHORT, 2 = DO_NOTHING.
+
+    - ``mode="net"`` (legacy, default): label from the final fee-adjusted
+      outcome (``net_ret``). Couples entry quality to the exit policy that
+      closed the trade.
+    - ``mode="mfe"`` (path-based, Sprint 20.1): the entry was RIGHT when the
+      trade's favorable excursion reached ``tp_barrier`` — independent of the
+      exit policy. When the adverse excursion is at least as large, the
+      favorable excursion is considered dominated (ledger extremes carry no
+      ordering, so both-barriers-touched is resolved conservatively).
+
+    ``mfe``/``mae`` are signed-neutral excursion ratios (favorable/adverse),
+    strictly non-negative.
+    """
+    if mode == "mfe":
+        if mfe >= tp_barrier and mfe >= mae:
+            if is_short:
+                return {"emp_probs": [0.03, 0.82, 0.15], "hard_y": 1, "dir_profitable": 1}
+            return {"emp_probs": [0.82, 0.03, 0.15], "hard_y": 0, "dir_profitable": 1}
+        if mae >= sl_barrier:
+            opp_mass = 0.18 if mae >= 2 * sl_barrier else 0.05
+            if is_short:
+                return {
+                    "emp_probs": [opp_mass, 0.05, 0.95 - opp_mass],
+                    "hard_y": 2,
+                    "dir_profitable": 0,
+                }
+            return {
+                "emp_probs": [0.05, opp_mass, 0.95 - opp_mass],
+                "hard_y": 2,
+                "dir_profitable": 0,
+            }
+        return {"emp_probs": [0.10, 0.10, 0.80], "hard_y": 2, "dir_profitable": 0}
+
+    # Legacy net mode: final outcome only (exact pre-Sprint-20.1 behavior).
+    if net_ret > 0.0025 and not is_short:
+        return {"emp_probs": [0.82, 0.03, 0.15], "hard_y": 0, "dir_profitable": 1}
+    if net_ret > 0.0025 and is_short:
+        return {"emp_probs": [0.03, 0.82, 0.15], "hard_y": 1, "dir_profitable": 1}
+    if net_ret < -0.0040:
+        opp_mass = 0.18 if net_ret < -0.020 else 0.05
+        if is_short:
+            return {"emp_probs": [opp_mass, 0.05, 0.95 - opp_mass], "hard_y": 2, "dir_profitable": 0}
+        return {"emp_probs": [0.05, opp_mass, 0.95 - opp_mass], "hard_y": 2, "dir_profitable": 0}
+    return {"emp_probs": [0.10, 0.10, 0.80], "hard_y": 2, "dir_profitable": 0}
+
+
 def build_datasets(
     trades: list[dict[str, Any]],
     pairlocks: list[dict[str, Any]],
     candles_map: dict[str, list[list[float]]],
     tf_override: int | None = None,
+    entry_label_mode: str = "net",
+    tp_barrier: float = 0.02,
+    sl_barrier: float = 0.02,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     entry_rows: list[dict[str, Any]] = []
     pos_rows: list[dict[str, Any]] = []
@@ -432,29 +536,34 @@ def build_datasets(
             if tr["is_short"]
             else max(0.0, (open_px - tr["min_rate"]) / max(open_px, 1e-9))
         )
+        # Favorable excursion (path-based label input; also whole-hold extreme,
+        # which is why it is a LABEL only and never a feature).
+        mfe = (
+            max(0.0, (open_px - tr["min_rate"]) / max(open_px, 1e-9))
+            if tr["is_short"]
+            else max(0.0, (tr["max_rate"] - open_px) / max(open_px, 1e-9))
+        )
 
-        # Empirical fee-adjusted outcome target: reward genuine net winners, route chop/losers to DO_NOTHING
-        if net_ret > 0.0025 and tr["is_short"] == 0:
-            emp_probs = [0.82, 0.03, 0.15]
-            hard_y = 0
-            dir_profitable = 1
-        elif net_ret > 0.0025 and tr["is_short"] == 1:
-            emp_probs = [0.03, 0.82, 0.15]
-            hard_y = 1
-            dir_profitable = 1
-        elif net_ret < -0.0040:
-            opp_mass = 0.18 if net_ret < -0.020 else 0.05
-            if tr["is_short"] == 0:
-                emp_probs = [0.05, opp_mass, 0.95 - opp_mass]
-            else:
-                emp_probs = [opp_mass, 0.05, 0.95 - opp_mass]
-            hard_y = 2
-            dir_profitable = 0
+        # Empirical entry target. Legacy 'net': final outcome. 'mfe': path
+        # barrier label — entry quality decoupled from the exit policy.
+        lab = entry_label(
+            is_short=bool(tr["is_short"]),
+            net_ret=net_ret,
+            mfe=mfe,
+            mae=mae,
+            mode=entry_label_mode,
+            tp_barrier=tp_barrier,
+            sl_barrier=sl_barrier,
+        )
+        emp_probs = lab["emp_probs"]
+        hard_y = lab["hard_y"]
+        dir_profitable = lab["dir_profitable"]
+        if entry_label_mode == "mfe":
+            # Regression target = path edge: favorable minus adverse excursion,
+            # direction-agnostic (direction is carried by the class labels).
+            asset_ret = mfe - mae
         else:
-            emp_probs = [0.10, 0.10, 0.80]
-            hard_y = 2
-            dir_profitable = 0
-        asset_ret = net_ret * (-1.0 if tr["is_short"] else 1.0)
+            asset_ret = net_ret * (-1.0 if tr["is_short"] else 1.0)
 
         entry_rows.append(
             {
@@ -619,16 +728,19 @@ def distill_with_jev(
     cache_path: Path,
     max_entry_queries: int = 180,
     max_pos_queries: int = 120,
+    use_teacher: bool = True,
 ) -> tuple[np.ndarray, np.ndarray, dict[str, Any]]:
     """Query live TypeSafe Jev on stratified states, cache responses, and propagate
     Jev's soft distributions across the full dataset blended with empirical targets.
+
+    ``use_teacher=False`` skips every live query and blends on empirical
+    outcomes only (zero API cost).
     """
     cache: dict[str, Any] = {"entry": {}, "pos": {}, "teacher_model": "offline"}
     if cache_path.exists():
         cache = json.loads(cache_path.read_text())
-
     client = JevTeacherClient()
-    if client.is_available():
+    if use_teacher and client.is_available():
         # Stratified indices across time
         e_step = max(1, len(entry_rows) // max_entry_queries)
         e_targets = [r for r in entry_rows[::e_step][:max_entry_queries] if r["id"] not in cache["entry"]]
@@ -745,6 +857,33 @@ def main() -> None:
             "faithful 1m strategies (Strategy312rl + Strategy311rl)."
         ),
     )
+    ap.add_argument(
+        "--no-teacher",
+        action="store_true",
+        help="Skip live Jev distillation (zero API cost; empirical targets only).",
+    )
+    ap.add_argument(
+        "--entry-label",
+        choices=["net", "mfe"],
+        default="net",
+        help=(
+            "Entry-head label source: 'net' = final outcome (legacy); 'mfe' = "
+            "path barrier label (entry reached tp_barrier favorably, decoupled "
+            "from the exit policy)."
+        ),
+    )
+    ap.add_argument(
+        "--tp-barrier",
+        type=float,
+        default=0.02,
+        help="MFE-mode favorable barrier (fraction; default 0.02).",
+    )
+    ap.add_argument(
+        "--sl-barrier",
+        type=float,
+        default=0.02,
+        help="MFE-mode adverse barrier (fraction; default 0.02).",
+    )
     args = ap.parse_args()
 
     overrides: dict[str, str] = {}
@@ -785,13 +924,22 @@ def main() -> None:
         REPO_ROOT / "data" / f"ohlcv_cache_{cache_suffix}.json",
         tf_override=tf_override,
     )
-    entry_rows, pos_rows = build_datasets(trades, pairlocks, candles_map, tf_override=tf_override)
+    entry_rows, pos_rows = build_datasets(
+        trades,
+        pairlocks,
+        candles_map,
+        tf_override=tf_override,
+        entry_label_mode=args.entry_label,
+        tp_barrier=args.tp_barrier,
+        sl_barrier=args.sl_barrier,
+    )
     print(f"[dataset] Built {len(entry_rows)} point-in-time Entry rows & {len(pos_rows)} Position rows")
 
     soft_e, soft_p, jev_stats = distill_with_jev(
         entry_rows,
         pos_rows,
         REPO_ROOT / "data" / "distill" / f"jev_cache_{cache_suffix}.json",
+        use_teacher=not args.no_teacher,
     )
 
     # Strict chronological 70 / 15 / 15 split
@@ -868,6 +1016,7 @@ def main() -> None:
     real_te = [(i, r) for i, r in enumerate(te_entry_rows) if r["kind"] == "real_trade"]
     raw_rets = [r["realized_ret"] for _, r in real_te]
     s1_rets: list[float] = []
+    s1_realized_rets: list[float] = []
     s1_long = 0
     s1_short = 0
     for local_i, r in real_te:
@@ -910,6 +1059,11 @@ def main() -> None:
             # actual 15 bps round-trip execution cost.
             net_s1 = pred_dir * r["signed_asset_ret"] - ROUND_TRIP_FEE
             s1_rets.append(float(net_s1))
+            # Path-independent accounting: the SAME gate scored on the trade's
+            # realized net outcome under the corpus's own exit policy. In mfe
+            # label mode signed_asset_ret is the path edge (label-consistent,
+            # circular by construction) — this is the non-circular companion.
+            s1_realized_rets.append(float(pred_dir * r["realized_ret"] - ROUND_TRIP_FEE))
 
     def _pf(vals: list[float]) -> float:
         gp = sum(v for v in vals if v > 0)
@@ -936,6 +1090,16 @@ def main() -> None:
         "holdout_s1_win_rate": round(sum(1 for x in s1_rets if x > 0) / max(len(s1_rets), 1), 4),
         "holdout_s1_cum_return_pct": round(sum(s1_rets) * 100.0, 2),
         "holdout_s1_profit_factor": _pf(s1_rets),
+        # Non-circular companion: the same gates scored on the trades'
+        # realized net outcome (final, under the corpus's own exit policy).
+        # In label mode "net" this equals the metrics above; in "mfe" mode it
+        # is the honest number.
+        "s1_realized_rets": s1_realized_rets,
+        "holdout_s1_realized_win_rate": round(
+            sum(1 for x in s1_realized_rets if x > 0) / max(len(s1_realized_rets), 1), 4
+        ),
+        "holdout_s1_realized_cum_return_pct": round(sum(s1_realized_rets) * 100.0, 2),
+        "holdout_s1_realized_profit_factor": _pf(s1_realized_rets),
         "holdout_policy": "dominant_directional_side",
         "holdout_round_trip_cost": ROUND_TRIP_FEE,
         "elapsed_sec": round(time.perf_counter() - t_start, 2),

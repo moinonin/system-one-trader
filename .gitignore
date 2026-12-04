@@ -14,6 +14,14 @@ data/archives/
 # Regenerable market-data / distillation caches (make calibrate, s1 data download)
 data/ohlcv_cache*.json
 data/market/
+# Derived counterfactual ledgers (scripts/reconstruct_ft_backtest.py --fee)
+data/ledgers/
+# Derived comparison reports + generated physics overrides (regenerated per run)
+data/model_comparison*.json
+data/physics_bias0.yaml
+# Experimental calibration artifacts (superseded by each re-export; regenerate
+# with scripts/build_and_calibrate_s1.py — see skill references/calibration.md)
+models/trader_s1_trailing_*/
 
 # SQLite WAL sidecars for tracked corpus ledgers (recreated on read)
 docs/tradesv3*.sqlite-wal
