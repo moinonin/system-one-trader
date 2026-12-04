@@ -254,14 +254,146 @@ of the script to change which models take part.
 
 ---
 
-## 7. Use your own trading data
+## 7. Build your own model
 
-This is important. The model shipped with the system was calibrated on one
-operator's recorded trades. It may not fit your markets, your fees, or your
-risk. The system gives you tools to calibrate a model on your own data, but
-your data must be complete and correct before you trust any result.
+This section is important. The model shipped with the system was calibrated
+on one operator's recorded trades. It may not fit your markets, your fees, or
+your risk. The system gives you tools to calibrate a model on your own data,
+but your data must be complete and correct before you trust any result.
 
-### 7.1 What the calibration needs
+### 7.1 The decision payload: what goes in, what comes out
+
+The trading loop and the model talk through two fixed messages. Any model
+that speaks these messages works with the system.
+
+The loop gives the model this input for an entry decision:
+
+| Input | Content |
+| --- | --- |
+| `symbol`, `timeframe` | Which market, which candle interval. |
+| `ohlcv` | The last ~120 closed candles. Each candle is `[timestamp, open, high, low, close, volume]`. Closed candles only — the current bar is not visible. |
+| `context` | The candle interval in minutes. |
+| `base_stake`, `default_leverage` | Your configured trade size and leverage. |
+
+From these candles the model builds 33 numbers before it decides: price
+returns over the last 1, 3, 6, 12, and 24 bars; trend gaps and spread;
+RSI; Bollinger position and width; ATR; realized volatility; candle shape
+(range, body, wicks); volume level, ratio, and imbalance; and a trend
+efficiency measure. Together with 12 history numbers (win rates by market
+and direction, average profit, profit factor, recent drawdown, consecutive
+losses, trade frequency, slippage, active blocks), these form the entry
+feature vector.
+
+The model returns an entry decision with these fields:
+
+| Field | Allowed range | Meaning |
+| --- | --- | --- |
+| `action` | `GO_LONG`, `GO_SHORT`, `DO_NOTHING` | The entry choice. |
+| `confidence` | 0 to 1 | How sure the model is. |
+| `probability_profitable` | 0 to 1 | Estimated chance of a profitable trade. |
+| `expected_return` | any | Estimated net return per unit of stake. |
+| `estimated_risk` | 0 or more | Estimated loss risk. |
+| `recommended_stake` | 0 or more | Suggested trade size. |
+| `recommended_leverage` | 1 to 50 | Suggested leverage. |
+| `recommended_stop_loss` | 0.0005 to 0.50 | Suggested stop distance (decimal ratio). |
+| `recommended_take_profit` | 0.0005 to 1.00 | Suggested target distance (decimal ratio). |
+| `action_probabilities` | three values, sum to 1 | The raw class probabilities. |
+| `reason_codes` | list of short strings | Why the model chose this. |
+
+The system rejects a decision with a value outside its range. The loop then
+applies its own gates (section 5.4) and the risk engine before any trade.
+
+For an open trade, the loop gives the model the same candles plus the state
+of the trade: direction, unrealized profit, the best and worst price reached
+since entry, how much of that best price was given back, elapsed time and
+bars, distance to the stop, leverage, entry slippage, and fill ratio. That
+makes 44 numbers. The model returns a position decision:
+
+| Field | Allowed range | Meaning |
+| --- | --- | --- |
+| `action` | `HOLD`, `EXIT`, `REDUCE_POSITION`, `INCREASE_POSITION` | The management choice. |
+| `confidence` | 0 to 1 | How sure the model is. |
+| `expected_remaining_return` | any | Estimated return from here to the exit. |
+| `recommended_stop_loss`, `recommended_take_profit` | as above | Updated suggestions. |
+
+### 7.2 The generic workflow
+
+The same workflow applies to any data source. Each step has a tool:
+
+1. **Collect trades.** Record them with the loop, or import an export
+   (section 7.5). The result is a SQLite ledger: one row per trade with
+   entry and exit price, side, fees, and the highest and lowest price
+   reached while the trade was open.
+2. **Check the data.** Fees are decimal ratios — `0.00055` is 5.5 basis
+   points, `0.005` is 50 basis points. A wrong fee in the source flips every
+   conclusion. Count wins, losses, longs, and shorts. A corpus that is
+   mostly losses teaches the model to refuse trades.
+3. **Reconcile to the cent** (section 7.6). Do not continue with a failing
+   ledger.
+4. **Label the entries.** Two label styles exist. Outcome labels mark each
+   entry by its final result — simple, but the label then contains the exit
+   policy, not the entry quality. Path labels (`--entry-label mfe`) mark
+   each entry by whether the price reached a profit barrier before a loss
+   barrier. Path labels separate entry quality from exit policy. The
+   highest and lowest prices are label inputs only — they never enter the
+   features, because they are not known at decision time.
+5. **Add teacher judgments (optional).** Section 7.3.
+6. **Train and calibrate.** The script trains three parts: an entry head
+   (long / short / do nothing), a position head (hold / exit / reduce /
+   increase), and an expected-return estimate. It then calibrates the
+   probabilities on a validation slice and tunes the gate thresholds.
+7. **Holdout test.** The script holds back the newest trades and reports
+   two results: the path-scored result and the realized result. Read the
+   realized one — it is scored against what the trades actually paid, so it
+   cannot fool itself with the labels it was trained on.
+8. **Compare before you switch** (section 7.8).
+9. **Paper trade for at least a week.** Then activate.
+
+### 7.3 The teacher-student step (Jev)
+
+The calibration can use a large reasoning model as a teacher while the
+small fast model the loop runs is the student. The recommended teacher is
+**Jev** (`jev-latest`, the TypeSafe API).
+
+How it works:
+
+1. For each training example, the calibration sends the example's market
+   state and history to the Jev API and asks two questions. For entries:
+   "which action — long, short, or stay out" and "would this trade be
+   profitable after costs". For open positions: "which action — hold, exit,
+   reduce, increase" and "would holding from here add profit".
+2. Jev answers with probabilities, not a single answer. A hard label says
+   win or lose. Jev says "68% long, 21% stay out, 11% short". These soft
+   judgments carry more information per example than a 0/1 outcome.
+3. The calibration queries the API for part of the corpus, then fits a
+   surrogate that predicts Jev's judgment from the features. The surrogate
+   gives every training row a teacher opinion, so you do not pay for an API
+   call per row.
+4. The student trains on a blend of both signals: **45% teacher judgment +
+   55% realized outcome**, for each head separately. The realized outcome
+   keeps the student honest to what actually paid. The teacher adds graded
+   nuance where 0/1 labels are noisy — especially for staying out, where
+   the ledger alone cannot say how good the refused trades would have been.
+
+What you need:
+
+- `TYPESAFE_API_KEY` in your `.env` file (and optionally
+  `SYSTEMONE_BASE_URL`). The calibration reads them; nothing else does. The
+  running loop never calls the API — teacher judgments are baked in at
+  training time.
+- At least 20 judged examples per head for the blend to start. Below that,
+  the script falls back to realized outcomes only, automatically.
+
+When to use the teacher:
+
+- Use Jev when your corpus is small, lopsided, or comes from a single exit
+  policy (then the outcome labels reflect the policy, and the teacher adds
+  what the policy hid).
+- Skip it with `--no-teacher` when your corpus is large, clean, and
+  balanced. The offline run is free, faster, and fully repeatable, and on
+  such data the outcomes carry the signal by themselves.
+
+### 7.4 What the calibration needs
 
 `make calibrate` runs `scripts/build_and_calibrate_s1.py`. It reads a
 SQLite trade ledger — a table of recorded trades with entry price, exit
@@ -278,7 +410,7 @@ Before you calibrate:
    A corpus that is mostly losses will teach the model to refuse trades.
 3. Reconcile the ledger first (next section).
 
-### 7.2 Import a Freqtrade backtest export
+### 7.5 Import a Freqtrade backtest export
 
 If you have a Freqtrade backtest result (ZIP or JSON), convert it to the
 SQLite ledger format:
@@ -301,7 +433,7 @@ Notes:
 - `--timeframe` must match the candle interval the strategy traded. The
   export does not record it.
 
-### 7.3 Reconcile the ledger
+### 7.6 Reconcile the ledger
 
 Always check the ledger before you calibrate:
 
@@ -313,7 +445,7 @@ This replays every recorded trade and compares the computed net result with
 the recorded one. The check must pass to the cent. If it fails, the ledger
 has bad rows — fix the data, not the check.
 
-### 7.4 Calibrate
+### 7.7 Calibrate
 
 ```bash
 .venv/bin/python scripts/build_and_calibrate_s1.py \
@@ -337,7 +469,7 @@ holdout test. Read the holdout result with both metrics it prints: the
 path-scored result and the realized result. The realized result is the
 honest one.
 
-### 7.5 Register, compare, activate
+### 7.8 Register, compare, activate
 
 ```bash
 s1 model list                     # see registered models
@@ -366,6 +498,43 @@ Before you activate a new model:
 An experimental model that skips almost all trades is telling you it does
 not recognize your market. Do not force it with lower gates until you have
 checked the data.
+
+### 7.9 Write your own model implementation
+
+You are not limited to the shipped model. The system accepts any model that
+implements the two decision methods. This is how you adapt the system to
+your own approach:
+
+1. Subclass `System1Model` from `src/system1/models/base.py`. Give it three
+   attributes: `name`, `version`, `feature_version`.
+2. Implement `evaluate_entry` and `evaluate_position`. The signatures below
+   are the whole contract:
+
+   ```python
+   def evaluate_entry(self, *, symbol, timeframe, ohlcv, context=None,
+                      base_stake=100.0, default_leverage=1.0) -> EntryDecision
+
+   def evaluate_position(self, *, trade_id, symbol, ohlcv, position_state,
+                         context=None, timeframe="15m") -> PositionDecision
+   ```
+
+3. Return the contract dataclasses from `src/system1/models/contracts.py`
+   with every field in its allowed range (section 7.1). The system
+   validates each decision and rejects a bad one.
+4. Keep the model point-in-time: read only closed candles and the given
+   trade state. Never read future prices or trade results.
+5. Keep it fast. One call must finish in under one second. A slower call is
+   skipped and the loop continues without a trade.
+6. Package it, register it, and test it the same way as a calibrated model
+   (sections 7.7 and 7.8). The comparison script and the live-trade replay
+   work with any model that follows this contract.
+
+You can reuse the shipped parts when you build your own: the feature list
+lives in `trader_s1/features.py`, the decision contracts in
+`trader_s1/contracts.py`, and the calibration pipeline in
+`scripts/build_and_calibrate_s1.py`. A common path is to keep the feature
+pipeline and replace one head, or to retrain on your own ledger with your
+own label rule.
 
 ---
 
