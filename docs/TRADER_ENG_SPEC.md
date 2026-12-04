@@ -890,10 +890,19 @@ Results must be exportable to JSON, CSV and Markdown.
 
 ## 9.5 Backtest commands
 
+Prerequisites: the model must be registered (`s1 model list` — the shipped
+artifact is `trader-s1`) and the candles must be in the store:
+
+```
+s1 data download --symbol BTC/USDT:USDT --timeframe 15m \
+    --start 2025-01-01 --end 2026-01-01
+```
+
+Run a backtest:
+
 ```
 s1 backtest run \
-    --strategy system1 \
-    --model system1-v1 \
+    --model trader-s1 \
     --symbol BTC/USDT:USDT \
     --timeframe 15m \
     --start 2025-01-01 \
@@ -929,7 +938,7 @@ Multiple timeframes:
 
 ```
 s1 backtest matrix \
-    --model system1-v1 \
+    --model trader-s1 \
     --symbol BTC/USDT:USDT \
     --timeframes 1m,3m,5m,15m,30m,1h,4h,1d,3d,1M \
     --start 2025-01-01 \
@@ -1262,7 +1271,7 @@ Run a backtest:
 
 ```
 s1 backtest run \
-    --model system1-v1 \
+    --model trader-s1 \
     --symbol BTC/USDT:USDT \
     --timeframe 15m
 ```
@@ -1519,7 +1528,7 @@ trading:
   default_timeframe: 15m
 
 system1:
-  model: system1-v1
+  model: trader_s1_15m
   confidence_threshold: 0.70
   inference_timeout_ms: 100
 
@@ -1781,7 +1790,7 @@ Exchange:          Bybit
 Connection:        Connected
 Environment:       TESTNET
 Trading mode:      PAPER
-System 1 model:    system1-v1
+System 1 model:    trader-s1
 Model status:      Loaded
 WebSocket:         Healthy
 REST:              Available

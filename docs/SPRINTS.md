@@ -345,8 +345,8 @@ s1 data validate   --symbol ... --timeframe ... [--strict]
 
 ```
 s1 model list
-s1 model inspect       --model system1-v1
-s1 model evaluate      --model system1-v1 --symbol BTC/USDT:USDT --timeframe 15m [--offline]
+s1 model inspect       --model trader-s1
+s1 model evaluate      --model trader-s1 --symbol BTC/USDT:USDT --timeframe 15m [--offline]
 s1 trade decisions     --symbol ... [--limit 20] [--json]
 ```
 
@@ -379,11 +379,11 @@ s1 trade decisions     --symbol ... [--limit 20] [--json]
 
 ```
 s1 model train       --dataset market-level --timeframe 15m [--start ...] [--end ...]
-s1 model evaluate    --model system1-v1 --split holdout
+s1 model evaluate    --model trader-s1 --split holdout
 s1 model list
-s1 model activate    --model system1-v1
-s1 model deactivate  --model system1-v1
-s1 model rollback    --model system1-v1
+s1 model activate    --model trader-s1
+s1 model deactivate  --model trader-s1
+s1 model rollback    --model trader-s1
 ```
 
 ### Acceptance criteria
@@ -515,9 +515,9 @@ s1 exchange reconcile
 ### CLI surface
 
 ```
-s1 backtest run      --model system1-v1 --symbol BTC/USDT:USDT --timeframe 15m \
+s1 backtest run      --model trader-s1 --symbol BTC/USDT:USDT --timeframe 15m \
                       --start 2025-01-01 --end 2026-01-01 --stake 100 --leverage 1
-s1 backtest matrix   --model system1-v1 --symbol BTC/USDT:USDT \
+s1 backtest matrix   --model trader-s1 --symbol BTC/USDT:USDT \
                       --timeframes 1m,3m,5m,15m,30m,1h,4h,1d,3d,1M
 s1 backtest compare  --run-id a --run-id b
 s1 backtest report   --run-id <id> [--format markdown|json|csv]
