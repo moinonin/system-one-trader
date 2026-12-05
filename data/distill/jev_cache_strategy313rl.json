@@ -1,0 +1,6847 @@
+{
+  "entry": {
+    "backtest313b_92": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.22,
+      "probs": {
+        "GO_LONG": 0.26,
+        "GO_SHORT": 0.26,
+        "DO_NOTHING": 0.48
+      },
+      "p_profitable": 0.29
+    },
+    "backtest313b_53": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.2,
+      "probs": {
+        "GO_LONG": 0.47,
+        "GO_SHORT": 0.07,
+        "DO_NOTHING": 0.46
+      },
+      "p_profitable": 0.44
+    },
+    "backtest313b_63": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.31,
+      "probs": {
+        "GO_LONG": 0.41,
+        "GO_SHORT": 0.05,
+        "DO_NOTHING": 0.54
+      },
+      "p_profitable": 0.41
+    },
+    "backtest313b_1_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.25,
+      "probs": {
+        "GO_LONG": 0.35,
+        "GO_SHORT": 0.15,
+        "DO_NOTHING": 0.5
+      },
+      "p_profitable": 0.39
+    },
+    "backtest313b_128": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.37,
+      "probs": {
+        "GO_LONG": 0.35,
+        "GO_SHORT": 0.07,
+        "DO_NOTHING": 0.58
+      },
+      "p_profitable": 0.39
+    },
+    "backtest313b_23": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.14,
+      "probs": {
+        "GO_LONG": 0.23,
+        "GO_SHORT": 0.34,
+        "DO_NOTHING": 0.43
+      },
+      "p_profitable": 0.33
+    },
+    "backtest313b_150": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.6,
+      "probs": {
+        "GO_LONG": 0.2,
+        "GO_SHORT": 0.07,
+        "DO_NOTHING": 0.73
+      },
+      "p_profitable": 0.35
+    },
+    "backtest313b_81": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.46,
+      "probs": {
+        "GO_LONG": 0.24,
+        "GO_SHORT": 0.12,
+        "DO_NOTHING": 0.64
+      },
+      "p_profitable": 0.32
+    },
+    "backtest313b_41": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.33,
+      "probs": {
+        "GO_LONG": 0.14,
+        "GO_SHORT": 0.31,
+        "DO_NOTHING": 0.55
+      },
+      "p_profitable": 0.3
+    },
+    "backtest313b_117": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.18,
+      "probs": {
+        "GO_LONG": 0.45,
+        "GO_SHORT": 0.16,
+        "DO_NOTHING": 0.39
+      },
+      "p_profitable": 0.39
+    },
+    "backtest313b_12": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.66,
+      "probs": {
+        "GO_LONG": 0.22,
+        "GO_SHORT": 0.01,
+        "DO_NOTHING": 0.77
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313b_136": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.25,
+      "probs": {
+        "GO_LONG": 0.5,
+        "GO_SHORT": 0.21,
+        "DO_NOTHING": 0.29
+      },
+      "p_profitable": 0.42
+    },
+    "backtest313b_300": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.46,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.34,
+        "DO_NOTHING": 0.64
+      },
+      "p_profitable": 0.24
+    },
+    "backtest313b_259": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.56,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.26,
+        "DO_NOTHING": 0.71
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313b_194": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.48,
+      "probs": {
+        "GO_LONG": 0.24,
+        "GO_SHORT": 0.11,
+        "DO_NOTHING": 0.65
+      },
+      "p_profitable": 0.31
+    },
+    "backtest313b_268": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.19,
+      "probs": {
+        "GO_LONG": 0.33,
+        "GO_SHORT": 0.21,
+        "DO_NOTHING": 0.46
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313b_179": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.7,
+      "probs": {
+        "GO_LONG": 0.07,
+        "GO_SHORT": 0.13,
+        "DO_NOTHING": 0.8
+      },
+      "p_profitable": 0.27
+    },
+    "backtest313b_322": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.3,
+      "probs": {
+        "GO_LONG": 0.41,
+        "GO_SHORT": 0.06,
+        "DO_NOTHING": 0.53
+      },
+      "p_profitable": 0.37
+    },
+    "backtest313b_284": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.73,
+      "probs": {
+        "GO_LONG": 0.14,
+        "GO_SHORT": 0.04,
+        "DO_NOTHING": 0.82
+      },
+      "p_profitable": 0.29
+    },
+    "backtest313b_239": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.49,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.66,
+        "DO_NOTHING": 0.3
+      },
+      "p_profitable": 0.31
+    },
+    "backtest313b_242": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.24,
+      "probs": {
+        "GO_LONG": 0.25,
+        "GO_SHORT": 0.26,
+        "DO_NOTHING": 0.49
+      },
+      "p_profitable": 0.32
+    },
+    "backtest313b_166_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.16,
+      "probs": {
+        "GO_LONG": 0.4,
+        "GO_SHORT": 0.16,
+        "DO_NOTHING": 0.44
+      },
+      "p_profitable": 0.42
+    },
+    "backtest313b_309": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.56,
+      "probs": {
+        "GO_LONG": 0.27,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.71
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313b_211": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.24,
+      "probs": {
+        "GO_LONG": 0.27,
+        "GO_SHORT": 0.24,
+        "DO_NOTHING": 0.49
+      },
+      "p_profitable": 0.41
+    },
+    "backtest313b_396": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.3,
+      "probs": {
+        "GO_LONG": 0.53,
+        "GO_SHORT": 0.04,
+        "DO_NOTHING": 0.43
+      },
+      "p_profitable": 0.42
+    },
+    "backtest313b_372": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.5,
+      "probs": {
+        "GO_LONG": 0.23,
+        "GO_SHORT": 0.1,
+        "DO_NOTHING": 0.67
+      },
+      "p_profitable": 0.35
+    },
+    "backtest313b_354": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.53,
+      "probs": {
+        "GO_LONG": 0.69,
+        "GO_SHORT": 0.01,
+        "DO_NOTHING": 0.3
+      },
+      "p_profitable": 0.48
+    },
+    "backtest313b_382": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.37,
+      "probs": {
+        "GO_LONG": 0.37,
+        "GO_SHORT": 0.05,
+        "DO_NOTHING": 0.58
+      },
+      "p_profitable": 0.4
+    },
+    "backtest313b_344": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.4,
+      "probs": {
+        "GO_LONG": 0.28,
+        "GO_SHORT": 0.12,
+        "DO_NOTHING": 0.6
+      },
+      "p_profitable": 0.33
+    },
+    "backtest313b_496": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.28,
+      "probs": {
+        "GO_LONG": 0.35,
+        "GO_SHORT": 0.13,
+        "DO_NOTHING": 0.52
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313b_449": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.38,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.59,
+        "DO_NOTHING": 0.38
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313b_477": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.26,
+      "probs": {
+        "GO_LONG": 0.28,
+        "GO_SHORT": 0.21,
+        "DO_NOTHING": 0.51
+      },
+      "p_profitable": 0.35
+    },
+    "backtest313b_411": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.49,
+      "probs": {
+        "GO_LONG": 0.21,
+        "GO_SHORT": 0.13,
+        "DO_NOTHING": 0.66
+      },
+      "p_profitable": 0.34
+    },
+    "backtest313b_428": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.04,
+      "probs": {
+        "GO_LONG": 0.36,
+        "GO_SHORT": 0.28,
+        "DO_NOTHING": 0.36
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313b_459": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.31,
+      "probs": {
+        "GO_LONG": 0.27,
+        "GO_SHORT": 0.19,
+        "DO_NOTHING": 0.54
+      },
+      "p_profitable": 0.35
+    },
+    "backtest313b_507": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.44,
+      "probs": {
+        "GO_LONG": 0.23,
+        "GO_SHORT": 0.14,
+        "DO_NOTHING": 0.63
+      },
+      "p_profitable": 0.37
+    },
+    "backtest313b_541": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.43,
+      "probs": {
+        "GO_LONG": 0.31,
+        "GO_SHORT": 0.07,
+        "DO_NOTHING": 0.62
+      },
+      "p_profitable": 0.36
+    },
+    "backtest313b_522": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.34,
+      "probs": {
+        "GO_LONG": 0.25,
+        "GO_SHORT": 0.19,
+        "DO_NOTHING": 0.56
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313b_548": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.34,
+      "probs": {
+        "GO_LONG": 0.32,
+        "GO_SHORT": 0.12,
+        "DO_NOTHING": 0.56
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313b_575": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.56,
+      "probs": {
+        "GO_LONG": 0.27,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.71
+      },
+      "p_profitable": 0.43
+    },
+    "backtest313b_648": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.24,
+      "probs": {
+        "GO_LONG": 0.37,
+        "GO_SHORT": 0.14,
+        "DO_NOTHING": 0.49
+      },
+      "p_profitable": 0.35
+    },
+    "backtest313b_595": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.16,
+      "probs": {
+        "GO_LONG": 0.43,
+        "GO_SHORT": 0.13,
+        "DO_NOTHING": 0.44
+      },
+      "p_profitable": 0.4
+    },
+    "backtest313b_669": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.37,
+      "probs": {
+        "GO_LONG": 0.37,
+        "GO_SHORT": 0.05,
+        "DO_NOTHING": 0.58
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313b_565": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.33,
+      "probs": {
+        "GO_LONG": 0.44,
+        "GO_SHORT": 0.01,
+        "DO_NOTHING": 0.55
+      },
+      "p_profitable": 0.41
+    },
+    "backtest313b_622": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.55,
+      "probs": {
+        "GO_LONG": 0.19,
+        "GO_SHORT": 0.11,
+        "DO_NOTHING": 0.7
+      },
+      "p_profitable": 0.33
+    },
+    "backtest313b_612": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.52,
+      "probs": {
+        "GO_LONG": 0.13,
+        "GO_SHORT": 0.19,
+        "DO_NOTHING": 0.68
+      },
+      "p_profitable": 0.31
+    },
+    "backtest313b_635": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.26,
+      "probs": {
+        "GO_LONG": 0.06,
+        "GO_SHORT": 0.43,
+        "DO_NOTHING": 0.51
+      },
+      "p_profitable": 0.29
+    },
+    "backtest313b_685": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.26,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.44,
+        "DO_NOTHING": 0.51
+      },
+      "p_profitable": 0.29
+    },
+    "backtest313b_710": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.5,
+      "probs": {
+        "GO_LONG": 0.25,
+        "GO_SHORT": 0.08,
+        "DO_NOTHING": 0.67
+      },
+      "p_profitable": 0.35
+    },
+    "backtest313b_703": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.37,
+      "probs": {
+        "GO_LONG": 0.13,
+        "GO_SHORT": 0.29,
+        "DO_NOTHING": 0.58
+      },
+      "p_profitable": 0.35
+    },
+    "backtest313b_799": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.24,
+      "probs": {
+        "GO_LONG": 0.49,
+        "GO_SHORT": 0.16,
+        "DO_NOTHING": 0.35
+      },
+      "p_profitable": 0.41
+    },
+    "backtest313b_759": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.58,
+      "probs": {
+        "GO_LONG": 0.25,
+        "GO_SHORT": 0.03,
+        "DO_NOTHING": 0.72
+      },
+      "p_profitable": 0.39
+    },
+    "backtest313b_722": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.22,
+      "probs": {
+        "GO_LONG": 0.4,
+        "GO_SHORT": 0.12,
+        "DO_NOTHING": 0.48
+      },
+      "p_profitable": 0.39
+    },
+    "backtest313b_754": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.42,
+      "probs": {
+        "GO_LONG": 0.61,
+        "GO_SHORT": 0.05,
+        "DO_NOTHING": 0.34
+      },
+      "p_profitable": 0.43
+    },
+    "backtest313b_794": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.61,
+      "probs": {
+        "GO_LONG": 0.07,
+        "GO_SHORT": 0.19,
+        "DO_NOTHING": 0.74
+      },
+      "p_profitable": 0.31
+    },
+    "backtest313b_812": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.4,
+      "probs": {
+        "GO_LONG": 0.16,
+        "GO_SHORT": 0.24,
+        "DO_NOTHING": 0.6
+      },
+      "p_profitable": 0.35
+    },
+    "backtest313b_830": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.3,
+      "probs": {
+        "GO_LONG": 0.36,
+        "GO_SHORT": 0.11,
+        "DO_NOTHING": 0.53
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313b_780": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.43,
+      "probs": {
+        "GO_LONG": 0.2,
+        "GO_SHORT": 0.18,
+        "DO_NOTHING": 0.62
+      },
+      "p_profitable": 0.36
+    },
+    "backtest313b_869": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.25,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.5,
+        "DO_NOTHING": 0.47
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313b_844_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.28,
+      "probs": {
+        "GO_LONG": 0.31,
+        "GO_SHORT": 0.17,
+        "DO_NOTHING": 0.52
+      },
+      "p_profitable": 0.39
+    },
+    "backtest313b_936": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.61,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.22,
+        "DO_NOTHING": 0.74
+      },
+      "p_profitable": 0.26
+    },
+    "backtest313b_973": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.46,
+      "probs": {
+        "GO_LONG": 0.26,
+        "GO_SHORT": 0.1,
+        "DO_NOTHING": 0.64
+      },
+      "p_profitable": 0.36
+    },
+    "backtest313b_874": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.46,
+      "probs": {
+        "GO_LONG": 0.08,
+        "GO_SHORT": 0.28,
+        "DO_NOTHING": 0.64
+      },
+      "p_profitable": 0.31
+    },
+    "backtest313b_955": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.26,
+      "probs": {
+        "GO_LONG": 0.4,
+        "GO_SHORT": 0.09,
+        "DO_NOTHING": 0.51
+      },
+      "p_profitable": 0.41
+    },
+    "backtest313b_926": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.14,
+      "probs": {
+        "GO_LONG": 0.43,
+        "GO_SHORT": 0.22,
+        "DO_NOTHING": 0.35
+      },
+      "p_profitable": 0.37
+    },
+    "backtest313b_891": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.28,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.44,
+        "DO_NOTHING": 0.52
+      },
+      "p_profitable": 0.27
+    },
+    "backtest313b_903": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.3,
+      "probs": {
+        "GO_LONG": 0.43,
+        "GO_SHORT": 0.04,
+        "DO_NOTHING": 0.53
+      },
+      "p_profitable": 0.42
+    },
+    "backtest313b_942": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.28,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.46,
+        "DO_NOTHING": 0.52
+      },
+      "p_profitable": 0.25
+    },
+    "backtest313b_988": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.6,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.24,
+        "DO_NOTHING": 0.73
+      },
+      "p_profitable": 0.23
+    },
+    "backtest313b_1024": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.58,
+      "probs": {
+        "GO_LONG": 0.24,
+        "GO_SHORT": 0.04,
+        "DO_NOTHING": 0.72
+      },
+      "p_profitable": 0.36
+    },
+    "backtest313b_1021": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.46,
+      "probs": {
+        "GO_LONG": 0.64,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.34
+      },
+      "p_profitable": 0.46
+    },
+    "backtest313b_997": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.38,
+      "probs": {
+        "GO_LONG": 0.31,
+        "GO_SHORT": 0.1,
+        "DO_NOTHING": 0.59
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313b_1084_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.74,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.14,
+        "DO_NOTHING": 0.83
+      },
+      "p_profitable": 0.29
+    },
+    "backtest313b_1055": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.22,
+      "probs": {
+        "GO_LONG": 0.35,
+        "GO_SHORT": 0.17,
+        "DO_NOTHING": 0.48
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313b_1111": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.33,
+      "probs": {
+        "GO_LONG": 0.26,
+        "GO_SHORT": 0.19,
+        "DO_NOTHING": 0.55
+      },
+      "p_profitable": 0.39
+    },
+    "backtest313b_1149": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.44,
+      "probs": {
+        "GO_LONG": 0.35,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.63
+      },
+      "p_profitable": 0.44
+    },
+    "backtest313b_1069": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.43,
+      "probs": {
+        "GO_LONG": 0.06,
+        "GO_SHORT": 0.32,
+        "DO_NOTHING": 0.62
+      },
+      "p_profitable": 0.32
+    },
+    "backtest313b_1134": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.46,
+      "probs": {
+        "GO_LONG": 0.27,
+        "GO_SHORT": 0.09,
+        "DO_NOTHING": 0.64
+      },
+      "p_profitable": 0.34
+    },
+    "backtest313b_1038": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.24,
+      "probs": {
+        "GO_LONG": 0.49,
+        "GO_SHORT": 0.13,
+        "DO_NOTHING": 0.38
+      },
+      "p_profitable": 0.39
+    },
+    "backtest313b_1213": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.38,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.38,
+        "DO_NOTHING": 0.59
+      },
+      "p_profitable": 0.25
+    },
+    "backtest313b_1165": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.66,
+      "probs": {
+        "GO_LONG": 0.06,
+        "GO_SHORT": 0.17,
+        "DO_NOTHING": 0.77
+      },
+      "p_profitable": 0.31
+    },
+    "backtest313b_1092": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.48,
+      "probs": {
+        "GO_LONG": 0.18,
+        "GO_SHORT": 0.17,
+        "DO_NOTHING": 0.65
+      },
+      "p_profitable": 0.32
+    },
+    "backtest313b_1133": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.22,
+      "probs": {
+        "GO_LONG": 0.48,
+        "GO_SHORT": 0.17,
+        "DO_NOTHING": 0.35
+      },
+      "p_profitable": 0.41
+    },
+    "backtest313b_1191": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.61,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.24,
+        "DO_NOTHING": 0.74
+      },
+      "p_profitable": 0.21
+    },
+    "backtest313b_1206": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.4,
+      "probs": {
+        "GO_LONG": 0.37,
+        "GO_SHORT": 0.03,
+        "DO_NOTHING": 0.6
+      },
+      "p_profitable": 0.44
+    },
+    "backtest313b_1222": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.44,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.33,
+        "DO_NOTHING": 0.63
+      },
+      "p_profitable": 0.25
+    },
+    "backtest313b_1274": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.46,
+      "probs": {
+        "GO_LONG": 0.32,
+        "GO_SHORT": 0.04,
+        "DO_NOTHING": 0.64
+      },
+      "p_profitable": 0.4
+    },
+    "backtest313b_1262": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.28,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.46,
+        "DO_NOTHING": 0.52
+      },
+      "p_profitable": 0.24
+    },
+    "backtest313b_1318": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.34,
+      "probs": {
+        "GO_LONG": 0.36,
+        "GO_SHORT": 0.08,
+        "DO_NOTHING": 0.56
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313b_1322": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.31,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.54,
+        "DO_NOTHING": 0.44
+      },
+      "p_profitable": 0.25
+    },
+    "backtest313b_1249": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.66,
+      "probs": {
+        "GO_LONG": 0.17,
+        "GO_SHORT": 0.06,
+        "DO_NOTHING": 0.77
+      },
+      "p_profitable": 0.33
+    },
+    "backtest313b_1240_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.44,
+      "probs": {
+        "GO_LONG": 0.24,
+        "GO_SHORT": 0.13,
+        "DO_NOTHING": 0.63
+      },
+      "p_profitable": 0.34
+    },
+    "backtest313b_1303": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.68,
+      "probs": {
+        "GO_LONG": 0.12,
+        "GO_SHORT": 0.09,
+        "DO_NOTHING": 0.79
+      },
+      "p_profitable": 0.33
+    },
+    "backtest313b_1358": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.16,
+      "probs": {
+        "GO_LONG": 0.44,
+        "GO_SHORT": 0.18,
+        "DO_NOTHING": 0.38
+      },
+      "p_profitable": 0.42
+    },
+    "backtest313b_1345": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.25,
+      "probs": {
+        "GO_LONG": 0.44,
+        "GO_SHORT": 0.06,
+        "DO_NOTHING": 0.5
+      },
+      "p_profitable": 0.42
+    },
+    "backtest313b_1329": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.44,
+      "probs": {
+        "GO_LONG": 0.29,
+        "GO_SHORT": 0.08,
+        "DO_NOTHING": 0.63
+      },
+      "p_profitable": 0.39
+    },
+    "backtest313b_1402": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.26,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.46,
+        "DO_NOTHING": 0.51
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313b_1426_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.67,
+      "probs": {
+        "GO_LONG": 0.08,
+        "GO_SHORT": 0.14,
+        "DO_NOTHING": 0.78
+      },
+      "p_profitable": 0.27
+    },
+    "backtest313b_1413_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.64,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.21,
+        "DO_NOTHING": 0.76
+      },
+      "p_profitable": 0.27
+    },
+    "backtest313b_1389": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.26,
+      "probs": {
+        "GO_LONG": 0.47,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.51
+      },
+      "p_profitable": 0.41
+    },
+    "backtest313b_1371": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.33,
+      "probs": {
+        "GO_LONG": 0.06,
+        "GO_SHORT": 0.55,
+        "DO_NOTHING": 0.39
+      },
+      "p_profitable": 0.29
+    },
+    "backtest313b_1511": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.76,
+      "probs": {
+        "GO_LONG": 0.11,
+        "GO_SHORT": 0.05,
+        "DO_NOTHING": 0.84
+      },
+      "p_profitable": 0.29
+    },
+    "backtest313b_1523": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.16,
+      "probs": {
+        "GO_LONG": 0.33,
+        "GO_SHORT": 0.23,
+        "DO_NOTHING": 0.44
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313b_1488": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.28,
+      "probs": {
+        "GO_LONG": 0.08,
+        "GO_SHORT": 0.52,
+        "DO_NOTHING": 0.4
+      },
+      "p_profitable": 0.32
+    },
+    "backtest313b_1457": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.56,
+      "probs": {
+        "GO_LONG": 0.71,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.27
+      },
+      "p_profitable": 0.51
+    },
+    "backtest313b_1467": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.24,
+      "probs": {
+        "GO_LONG": 0.49,
+        "GO_SHORT": 0.09,
+        "DO_NOTHING": 0.42
+      },
+      "p_profitable": 0.41
+    },
+    "backtest313b_1509": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.35,
+      "probs": {
+        "GO_LONG": 0.41,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.57
+      },
+      "p_profitable": 0.39
+    },
+    "backtest313b_1463": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.4,
+      "probs": {
+        "GO_LONG": 0.36,
+        "GO_SHORT": 0.04,
+        "DO_NOTHING": 0.6
+      },
+      "p_profitable": 0.4
+    },
+    "backtest313b_1560": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.2,
+      "probs": {
+        "GO_LONG": 0.47,
+        "GO_SHORT": 0.06,
+        "DO_NOTHING": 0.47
+      },
+      "p_profitable": 0.41
+    },
+    "backtest313b_1666": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.53,
+      "probs": {
+        "GO_LONG": 0.06,
+        "GO_SHORT": 0.25,
+        "DO_NOTHING": 0.69
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313b_1693": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.28,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.45,
+        "DO_NOTHING": 0.52
+      },
+      "p_profitable": 0.3
+    },
+    "backtest313b_1570": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.64,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.21,
+        "DO_NOTHING": 0.76
+      },
+      "p_profitable": 0.24
+    },
+    "backtest313b_1618_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.58,
+      "probs": {
+        "GO_LONG": 0.09,
+        "GO_SHORT": 0.19,
+        "DO_NOTHING": 0.72
+      },
+      "p_profitable": 0.33
+    },
+    "backtest313b_1620": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.34,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.56,
+        "DO_NOTHING": 0.41
+      },
+      "p_profitable": 0.27
+    },
+    "backtest313b_1547": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.52,
+      "probs": {
+        "GO_LONG": 0.27,
+        "GO_SHORT": 0.05,
+        "DO_NOTHING": 0.68
+      },
+      "p_profitable": 0.34
+    },
+    "backtest313b_1652": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.58,
+      "probs": {
+        "GO_LONG": 0.72,
+        "GO_SHORT": 0.01,
+        "DO_NOTHING": 0.27
+      },
+      "p_profitable": 0.47
+    },
+    "backtest313b_1673": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.58,
+      "probs": {
+        "GO_LONG": 0.22,
+        "GO_SHORT": 0.06,
+        "DO_NOTHING": 0.72
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313b_1606_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.25,
+      "probs": {
+        "GO_LONG": 0.48,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.5
+      },
+      "p_profitable": 0.41
+    },
+    "backtest313b_1577": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.33,
+      "probs": {
+        "GO_LONG": 0.55,
+        "GO_SHORT": 0.04,
+        "DO_NOTHING": 0.41
+      },
+      "p_profitable": 0.42
+    },
+    "backtest313b_1664_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.28,
+      "probs": {
+        "GO_LONG": 0.34,
+        "GO_SHORT": 0.14,
+        "DO_NOTHING": 0.52
+      },
+      "p_profitable": 0.42
+    },
+    "backtest313b_1752": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.34,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.56,
+        "DO_NOTHING": 0.41
+      },
+      "p_profitable": 0.27
+    },
+    "backtest313b_1710": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.35,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.39,
+        "DO_NOTHING": 0.57
+      },
+      "p_profitable": 0.27
+    },
+    "backtest313b_1720": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.52,
+      "probs": {
+        "GO_LONG": 0.23,
+        "GO_SHORT": 0.09,
+        "DO_NOTHING": 0.68
+      },
+      "p_profitable": 0.34
+    },
+    "backtest313b_1738": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.7,
+      "probs": {
+        "GO_LONG": 0.19,
+        "GO_SHORT": 0.01,
+        "DO_NOTHING": 0.8
+      },
+      "p_profitable": 0.36
+    },
+    "backtest313b_1771": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.46,
+      "probs": {
+        "GO_LONG": 0.28,
+        "GO_SHORT": 0.08,
+        "DO_NOTHING": 0.64
+      },
+      "p_profitable": 0.39
+    },
+    "backtest313b_1865": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.3,
+      "probs": {
+        "GO_LONG": 0.41,
+        "GO_SHORT": 0.06,
+        "DO_NOTHING": 0.53
+      },
+      "p_profitable": 0.37
+    },
+    "backtest313b_1802": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.25,
+      "probs": {
+        "GO_LONG": 0.09,
+        "GO_SHORT": 0.5,
+        "DO_NOTHING": 0.41
+      },
+      "p_profitable": 0.3
+    },
+    "backtest313b_1816": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.48,
+      "probs": {
+        "GO_LONG": 0.32,
+        "GO_SHORT": 0.03,
+        "DO_NOTHING": 0.65
+      },
+      "p_profitable": 0.37
+    },
+    "backtest313b_1758": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.34,
+      "probs": {
+        "GO_LONG": 0.36,
+        "GO_SHORT": 0.08,
+        "DO_NOTHING": 0.56
+      },
+      "p_profitable": 0.36
+    },
+    "backtest313b_1820": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.26,
+      "probs": {
+        "GO_LONG": 0.14,
+        "GO_SHORT": 0.35,
+        "DO_NOTHING": 0.51
+      },
+      "p_profitable": 0.33
+    },
+    "backtest313b_1848": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.25,
+      "probs": {
+        "GO_LONG": 0.42,
+        "GO_SHORT": 0.08,
+        "DO_NOTHING": 0.5
+      },
+      "p_profitable": 0.41
+    },
+    "backtest313b_1835": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.22,
+      "probs": {
+        "GO_LONG": 0.06,
+        "GO_SHORT": 0.48,
+        "DO_NOTHING": 0.46
+      },
+      "p_profitable": 0.33
+    },
+    "backtest313b_1917_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.64,
+      "probs": {
+        "GO_LONG": 0.07,
+        "GO_SHORT": 0.17,
+        "DO_NOTHING": 0.76
+      },
+      "p_profitable": 0.31
+    },
+    "backtest313b_1869": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.26,
+      "probs": {
+        "GO_LONG": 0.33,
+        "GO_SHORT": 0.16,
+        "DO_NOTHING": 0.51
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313b_1888": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.26,
+      "probs": {
+        "GO_LONG": 0.16,
+        "GO_SHORT": 0.51,
+        "DO_NOTHING": 0.33
+      },
+      "p_profitable": 0.33
+    },
+    "backtest313b_1923": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.43,
+      "probs": {
+        "GO_LONG": 0.15,
+        "GO_SHORT": 0.23,
+        "DO_NOTHING": 0.62
+      },
+      "p_profitable": 0.31
+    },
+    "backtest313b_1991": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.31,
+      "probs": {
+        "GO_LONG": 0.21,
+        "GO_SHORT": 0.25,
+        "DO_NOTHING": 0.54
+      },
+      "p_profitable": 0.35
+    },
+    "backtest313b_2025": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.72,
+      "probs": {
+        "GO_LONG": 0.09,
+        "GO_SHORT": 0.1,
+        "DO_NOTHING": 0.81
+      },
+      "p_profitable": 0.35
+    },
+    "backtest313b_1955": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.73,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.13,
+        "DO_NOTHING": 0.82
+      },
+      "p_profitable": 0.3
+    },
+    "backtest313b_1976": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.33,
+      "probs": {
+        "GO_LONG": 0.17,
+        "GO_SHORT": 0.28,
+        "DO_NOTHING": 0.55
+      },
+      "p_profitable": 0.35
+    },
+    "backtest313b_1963": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.24,
+      "probs": {
+        "GO_LONG": 0.49,
+        "GO_SHORT": 0.11,
+        "DO_NOTHING": 0.4
+      },
+      "p_profitable": 0.41
+    },
+    "backtest313b_2004": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.38,
+      "probs": {
+        "GO_LONG": 0.34,
+        "GO_SHORT": 0.07,
+        "DO_NOTHING": 0.59
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313b_1916": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.61,
+      "probs": {
+        "GO_LONG": 0.17,
+        "GO_SHORT": 0.09,
+        "DO_NOTHING": 0.74
+      },
+      "p_profitable": 0.34
+    },
+    "backtest313b_1949": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.19,
+      "probs": {
+        "GO_LONG": 0.41,
+        "GO_SHORT": 0.13,
+        "DO_NOTHING": 0.46
+      },
+      "p_profitable": 0.4
+    },
+    "backtest313b_2033": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.58,
+      "probs": {
+        "GO_LONG": 0.2,
+        "GO_SHORT": 0.08,
+        "DO_NOTHING": 0.72
+      },
+      "p_profitable": 0.33
+    },
+    "backtest313b_2071": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.06,
+      "probs": {
+        "GO_LONG": 0.26,
+        "GO_SHORT": 0.37,
+        "DO_NOTHING": 0.37
+      },
+      "p_profitable": 0.39
+    },
+    "backtest313b_2074": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.34,
+      "probs": {
+        "GO_LONG": 0.36,
+        "GO_SHORT": 0.08,
+        "DO_NOTHING": 0.56
+      },
+      "p_profitable": 0.39
+    },
+    "backtest313b_2135": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.24,
+      "probs": {
+        "GO_LONG": 0.49,
+        "GO_SHORT": 0.05,
+        "DO_NOTHING": 0.46
+      },
+      "p_profitable": 0.42
+    },
+    "backtest313b_2091": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.6,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.25,
+        "DO_NOTHING": 0.73
+      },
+      "p_profitable": 0.24
+    },
+    "backtest313b_2105": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.58,
+      "probs": {
+        "GO_LONG": 0.25,
+        "GO_SHORT": 0.03,
+        "DO_NOTHING": 0.72
+      },
+      "p_profitable": 0.32
+    },
+    "backtest313b_2047": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.11,
+      "probs": {
+        "GO_LONG": 0.41,
+        "GO_SHORT": 0.19,
+        "DO_NOTHING": 0.4
+      },
+      "p_profitable": 0.41
+    },
+    "backtest313b_2123": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.34,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.56,
+        "DO_NOTHING": 0.39
+      },
+      "p_profitable": 0.29
+    },
+    "backtest313b_2154": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.49,
+      "probs": {
+        "GO_LONG": 0.25,
+        "GO_SHORT": 0.09,
+        "DO_NOTHING": 0.66
+      },
+      "p_profitable": 0.35
+    },
+    "backtest313b_2162": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.33,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.55,
+        "DO_NOTHING": 0.42
+      },
+      "p_profitable": 0.29
+    },
+    "backtest313b_2190": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.25,
+      "probs": {
+        "GO_LONG": 0.44,
+        "GO_SHORT": 0.06,
+        "DO_NOTHING": 0.5
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313b_2208": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.3,
+      "probs": {
+        "GO_LONG": 0.53,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.45
+      },
+      "p_profitable": 0.43
+    },
+    "backtest313b_2329": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.31,
+      "probs": {
+        "GO_LONG": 0.54,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.44
+      },
+      "p_profitable": 0.41
+    },
+    "backtest313b_2215": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.58,
+      "probs": {
+        "GO_LONG": 0.22,
+        "GO_SHORT": 0.06,
+        "DO_NOTHING": 0.72
+      },
+      "p_profitable": 0.35
+    },
+    "backtest313b_2241": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.34,
+      "probs": {
+        "GO_LONG": 0.3,
+        "GO_SHORT": 0.14,
+        "DO_NOTHING": 0.56
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313b_2273": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.28,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.52,
+        "DO_NOTHING": 0.44
+      },
+      "p_profitable": 0.3
+    },
+    "backtest313b_2332": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.42,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.34,
+        "DO_NOTHING": 0.61
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313b_2255": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.49,
+      "probs": {
+        "GO_LONG": 0.27,
+        "GO_SHORT": 0.07,
+        "DO_NOTHING": 0.66
+      },
+      "p_profitable": 0.35
+    },
+    "backtest313b_2310": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.37,
+      "probs": {
+        "GO_LONG": 0.41,
+        "GO_SHORT": 0.01,
+        "DO_NOTHING": 0.58
+      },
+      "p_profitable": 0.42
+    },
+    "backtest313b_2316": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.44,
+      "probs": {
+        "GO_LONG": 0.34,
+        "GO_SHORT": 0.03,
+        "DO_NOTHING": 0.63
+      },
+      "p_profitable": 0.41
+    },
+    "backtest313b_2342": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.64,
+      "probs": {
+        "GO_LONG": 0.14,
+        "GO_SHORT": 0.1,
+        "DO_NOTHING": 0.76
+      },
+      "p_profitable": 0.3
+    },
+    "backtest313b_2200": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.28,
+      "probs": {
+        "GO_LONG": 0.06,
+        "GO_SHORT": 0.42,
+        "DO_NOTHING": 0.52
+      },
+      "p_profitable": 0.31
+    },
+    "backtest313b_2289": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.52,
+      "probs": {
+        "GO_LONG": 0.29,
+        "GO_SHORT": 0.03,
+        "DO_NOTHING": 0.68
+      },
+      "p_profitable": 0.39
+    },
+    "backtest313b_2398": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.43,
+      "probs": {
+        "GO_LONG": 0.24,
+        "GO_SHORT": 0.14,
+        "DO_NOTHING": 0.62
+      },
+      "p_profitable": 0.33
+    },
+    "backtest313b_2372": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.72,
+      "probs": {
+        "GO_LONG": 0.11,
+        "GO_SHORT": 0.08,
+        "DO_NOTHING": 0.81
+      },
+      "p_profitable": 0.31
+    },
+    "backtest313b_2395": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.31,
+      "probs": {
+        "GO_LONG": 0.54,
+        "GO_SHORT": 0.01,
+        "DO_NOTHING": 0.45
+      },
+      "p_profitable": 0.42
+    },
+    "backtest313b_2408_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.64,
+      "probs": {
+        "GO_LONG": 0.15,
+        "GO_SHORT": 0.09,
+        "DO_NOTHING": 0.76
+      },
+      "p_profitable": 0.3
+    },
+    "backtest313b_2361": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.56,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.27,
+        "DO_NOTHING": 0.71
+      },
+      "p_profitable": 0.23
+    },
+    "backtest313b_2457": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.31,
+      "probs": {
+        "GO_LONG": 0.34,
+        "GO_SHORT": 0.12,
+        "DO_NOTHING": 0.54
+      },
+      "p_profitable": 0.34
+    },
+    "backtest313b_2428": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.55,
+      "probs": {
+        "GO_LONG": 0.08,
+        "GO_SHORT": 0.22,
+        "DO_NOTHING": 0.7
+      },
+      "p_profitable": 0.29
+    },
+    "backtest313b_2529": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.68,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.18,
+        "DO_NOTHING": 0.79
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313b_2439": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.25,
+      "probs": {
+        "GO_LONG": 0.45,
+        "GO_SHORT": 0.05,
+        "DO_NOTHING": 0.5
+      },
+      "p_profitable": 0.41
+    },
+    "backtest313b_2463": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.25,
+      "probs": {
+        "GO_LONG": 0.5,
+        "GO_SHORT": 0.01,
+        "DO_NOTHING": 0.49
+      },
+      "p_profitable": 0.43
+    },
+    "backtest313b_2476": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.46,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.33,
+        "DO_NOTHING": 0.64
+      },
+      "p_profitable": 0.25
+    },
+    "backtest313b_2515": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.24,
+      "probs": {
+        "GO_LONG": 0.49,
+        "GO_SHORT": 0.04,
+        "DO_NOTHING": 0.47
+      },
+      "p_profitable": 0.42
+    },
+    "backtest313b_2522": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.2,
+      "probs": {
+        "GO_LONG": 0.47,
+        "GO_SHORT": 0.08,
+        "DO_NOTHING": 0.45
+      },
+      "p_profitable": 0.4
+    },
+    "backtest313c_439": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.46,
+      "probs": {
+        "GO_LONG": 0.64,
+        "GO_SHORT": 0.01,
+        "DO_NOTHING": 0.35
+      },
+      "p_profitable": 0.45
+    },
+    "backtest313c_350": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.8,
+      "probs": {
+        "GO_LONG": 0.06,
+        "GO_SHORT": 0.07,
+        "DO_NOTHING": 0.87
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313c_309": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.48,
+      "probs": {
+        "GO_LONG": 0.65,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.33
+      },
+      "p_profitable": 0.45
+    },
+    "backtest313c_225": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.34,
+      "probs": {
+        "GO_LONG": 0.56,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.42
+      },
+      "p_profitable": 0.42
+    },
+    "backtest313c_136": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.22,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.48,
+        "DO_NOTHING": 0.48
+      },
+      "p_profitable": 0.26
+    },
+    "backtest313c_95": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.4,
+      "probs": {
+        "GO_LONG": 0.6,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.38
+      },
+      "p_profitable": 0.44
+    },
+    "backtest313c_271": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.64,
+      "probs": {
+        "GO_LONG": 0.11,
+        "GO_SHORT": 0.13,
+        "DO_NOTHING": 0.76
+      },
+      "p_profitable": 0.31
+    },
+    "backtest313c_43": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.2,
+      "probs": {
+        "GO_LONG": 0.24,
+        "GO_SHORT": 0.29,
+        "DO_NOTHING": 0.47
+      },
+      "p_profitable": 0.31
+    },
+    "backtest313c_1_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.26,
+      "probs": {
+        "GO_LONG": 0.35,
+        "GO_SHORT": 0.14,
+        "DO_NOTHING": 0.51
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313c_533_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.42,
+      "probs": {
+        "GO_LONG": 0.18,
+        "GO_SHORT": 0.21,
+        "DO_NOTHING": 0.61
+      },
+      "p_profitable": 0.31
+    },
+    "backtest313c_176": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.53,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.27,
+        "DO_NOTHING": 0.69
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313c_403": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.49,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.29,
+        "DO_NOTHING": 0.66
+      },
+      "p_profitable": 0.3
+    },
+    "backtest313c_616": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.28,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.43,
+        "DO_NOTHING": 0.52
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313c_660": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.43,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.36,
+        "DO_NOTHING": 0.62
+      },
+      "p_profitable": 0.24
+    },
+    "backtest313c_704": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.4,
+      "probs": {
+        "GO_LONG": 0.6,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.38
+      },
+      "p_profitable": 0.45
+    },
+    "backtest313c_917": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.28,
+      "probs": {
+        "GO_LONG": 0.52,
+        "GO_SHORT": 0.04,
+        "DO_NOTHING": 0.44
+      },
+      "p_profitable": 0.42
+    },
+    "backtest313c_835": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.48,
+      "probs": {
+        "GO_LONG": 0.08,
+        "GO_SHORT": 0.27,
+        "DO_NOTHING": 0.65
+      },
+      "p_profitable": 0.32
+    },
+    "backtest313c_952": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.3,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.45,
+        "DO_NOTHING": 0.53
+      },
+      "p_profitable": 0.23
+    },
+    "backtest313c_754": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.38,
+      "probs": {
+        "GO_LONG": 0.3,
+        "GO_SHORT": 0.11,
+        "DO_NOTHING": 0.59
+      },
+      "p_profitable": 0.37
+    },
+    "backtest313c_874_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.43,
+      "probs": {
+        "GO_LONG": 0.26,
+        "GO_SHORT": 0.12,
+        "DO_NOTHING": 0.62
+      },
+      "p_profitable": 0.35
+    },
+    "backtest313c_798": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.48,
+      "probs": {
+        "GO_LONG": 0.29,
+        "GO_SHORT": 0.06,
+        "DO_NOTHING": 0.65
+      },
+      "p_profitable": 0.37
+    },
+    "backtest313c_528": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.48,
+      "probs": {
+        "GO_LONG": 0.06,
+        "GO_SHORT": 0.29,
+        "DO_NOTHING": 0.65
+      },
+      "p_profitable": 0.34
+    },
+    "backtest313c_570": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.33,
+      "probs": {
+        "GO_LONG": 0.2,
+        "GO_SHORT": 0.25,
+        "DO_NOTHING": 0.55
+      },
+      "p_profitable": 0.32
+    },
+    "backtest313c_998": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.68,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.17,
+        "DO_NOTHING": 0.79
+      },
+      "p_profitable": 0.29
+    },
+    "backtest313c_1088": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.31,
+      "probs": {
+        "GO_LONG": 0.54,
+        "GO_SHORT": 0.18,
+        "DO_NOTHING": 0.28
+      },
+      "p_profitable": 0.43
+    },
+    "backtest313c_1043": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.31,
+      "probs": {
+        "GO_LONG": 0.08,
+        "GO_SHORT": 0.38,
+        "DO_NOTHING": 0.54
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313c_1313": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.22,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.48,
+        "DO_NOTHING": 0.48
+      },
+      "p_profitable": 0.27
+    },
+    "backtest313c_1411": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.34,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.56,
+        "DO_NOTHING": 0.39
+      },
+      "p_profitable": 0.32
+    },
+    "backtest313c_1182": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.43,
+      "probs": {
+        "GO_LONG": 0.14,
+        "GO_SHORT": 0.24,
+        "DO_NOTHING": 0.62
+      },
+      "p_profitable": 0.33
+    },
+    "backtest313c_1541": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.3,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.53,
+        "DO_NOTHING": 0.42
+      },
+      "p_profitable": 0.27
+    },
+    "backtest313c_1220": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.6,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.24,
+        "DO_NOTHING": 0.73
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313c_1353": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.4,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.6,
+        "DO_NOTHING": 0.38
+      },
+      "p_profitable": 0.26
+    },
+    "backtest313c_1141": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.35,
+      "probs": {
+        "GO_LONG": 0.57,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.41
+      },
+      "p_profitable": 0.44
+    },
+    "backtest313c_1270": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.5,
+      "probs": {
+        "GO_LONG": 0.19,
+        "GO_SHORT": 0.14,
+        "DO_NOTHING": 0.67
+      },
+      "p_profitable": 0.34
+    },
+    "backtest313c_1453": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.73,
+      "probs": {
+        "GO_LONG": 0.12,
+        "GO_SHORT": 0.06,
+        "DO_NOTHING": 0.82
+      },
+      "p_profitable": 0.3
+    },
+    "backtest313c_1512": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.35,
+      "probs": {
+        "GO_LONG": 0.38,
+        "GO_SHORT": 0.05,
+        "DO_NOTHING": 0.57
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313c_1845": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.55,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.28,
+        "DO_NOTHING": 0.7
+      },
+      "p_profitable": 0.26
+    },
+    "backtest313c_1804": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.42,
+      "probs": {
+        "GO_LONG": 0.06,
+        "GO_SHORT": 0.61,
+        "DO_NOTHING": 0.33
+      },
+      "p_profitable": 0.3
+    },
+    "backtest313c_1633": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.52,
+      "probs": {
+        "GO_LONG": 0.3,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.68
+      },
+      "p_profitable": 0.4
+    },
+    "backtest313c_1585": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.37,
+      "probs": {
+        "GO_LONG": 0.5800000000000001,
+        "GO_SHORT": 0.07000000000000002,
+        "DO_NOTHING": 0.35000000000000003
+      },
+      "p_profitable": 0.42
+    },
+    "backtest313c_1716": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.43,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.62,
+        "DO_NOTHING": 0.36
+      },
+      "p_profitable": 0.3
+    },
+    "backtest313c_1674": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.55,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.27,
+        "DO_NOTHING": 0.7
+      },
+      "p_profitable": 0.29
+    },
+    "backtest313c_1759": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.42,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.61,
+        "DO_NOTHING": 0.36
+      },
+      "p_profitable": 0.29
+    },
+    "backtest313c_1886_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.3,
+      "probs": {
+        "GO_LONG": 0.46,
+        "GO_SHORT": 0.01,
+        "DO_NOTHING": 0.53
+      },
+      "p_profitable": 0.42
+    },
+    "backtest313c_1966": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.26,
+      "probs": {
+        "GO_LONG": 0.12,
+        "GO_SHORT": 0.37,
+        "DO_NOTHING": 0.51
+      },
+      "p_profitable": 0.35
+    },
+    "backtest313c_1926": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.28,
+      "probs": {
+        "GO_LONG": 0.4,
+        "GO_SHORT": 0.08,
+        "DO_NOTHING": 0.52
+      },
+      "p_profitable": 0.4
+    },
+    "backtest313c_2052": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.64,
+      "probs": {
+        "GO_LONG": 0.19,
+        "GO_SHORT": 0.05,
+        "DO_NOTHING": 0.76
+      },
+      "p_profitable": 0.34
+    },
+    "backtest313c_2011": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.6,
+      "probs": {
+        "GO_LONG": 0.73,
+        "GO_SHORT": 0.01,
+        "DO_NOTHING": 0.26
+      },
+      "p_profitable": 0.49
+    },
+    "backtest313c_2194": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.67,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.19,
+        "DO_NOTHING": 0.78
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313c_2144": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.56,
+      "probs": {
+        "GO_LONG": 0.27,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.71
+      },
+      "p_profitable": 0.41
+    },
+    "backtest313c_2227": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.26,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.51,
+        "DO_NOTHING": 0.46
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313c_2095": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.58,
+      "probs": {
+        "GO_LONG": 0.24,
+        "GO_SHORT": 0.04,
+        "DO_NOTHING": 0.72
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313c_2358": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.52,
+      "probs": {
+        "GO_LONG": 0.25,
+        "GO_SHORT": 0.07,
+        "DO_NOTHING": 0.68
+      },
+      "p_profitable": 0.35
+    },
+    "backtest313c_2400": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.38,
+      "probs": {
+        "GO_LONG": 0.31,
+        "GO_SHORT": 0.1,
+        "DO_NOTHING": 0.59
+      },
+      "p_profitable": 0.35
+    },
+    "backtest313c_2438": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.55,
+      "probs": {
+        "GO_LONG": 0.27,
+        "GO_SHORT": 0.03,
+        "DO_NOTHING": 0.7
+      },
+      "p_profitable": 0.36
+    },
+    "backtest313c_2521": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.34,
+      "probs": {
+        "GO_LONG": 0.09,
+        "GO_SHORT": 0.35,
+        "DO_NOTHING": 0.56
+      },
+      "p_profitable": 0.34
+    },
+    "backtest313c_2276_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.61,
+      "probs": {
+        "GO_LONG": 0.11,
+        "GO_SHORT": 0.15,
+        "DO_NOTHING": 0.74
+      },
+      "p_profitable": 0.33
+    },
+    "backtest313c_2566": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.62,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.2,
+        "DO_NOTHING": 0.75
+      },
+      "p_profitable": 0.3
+    },
+    "backtest313c_2484_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.73,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.16,
+        "DO_NOTHING": 0.82
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313c_2747": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.58,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.24,
+        "DO_NOTHING": 0.72
+      },
+      "p_profitable": 0.3
+    },
+    "backtest313c_2617": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.33,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.4,
+        "DO_NOTHING": 0.55
+      },
+      "p_profitable": 0.29
+    },
+    "backtest313c_2781": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.33,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.55,
+        "DO_NOTHING": 0.43
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313c_2913": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.68,
+      "probs": {
+        "GO_LONG": 0.2,
+        "GO_SHORT": 0.01,
+        "DO_NOTHING": 0.79
+      },
+      "p_profitable": 0.39
+    },
+    "backtest313c_2951": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.26,
+      "probs": {
+        "GO_LONG": 0.31,
+        "GO_SHORT": 0.18,
+        "DO_NOTHING": 0.51
+      },
+      "p_profitable": 0.37
+    },
+    "backtest313c_2646": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.28,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.52,
+        "DO_NOTHING": 0.44
+      },
+      "p_profitable": 0.26
+    },
+    "backtest313c_3034": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.26,
+      "probs": {
+        "GO_LONG": 0.51,
+        "GO_SHORT": 0.03,
+        "DO_NOTHING": 0.46
+      },
+      "p_profitable": 0.42
+    },
+    "backtest313c_2700": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.26,
+      "probs": {
+        "GO_LONG": 0.42,
+        "GO_SHORT": 0.07,
+        "DO_NOTHING": 0.51
+      },
+      "p_profitable": 0.41
+    },
+    "backtest313c_2865": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.19,
+      "probs": {
+        "GO_LONG": 0.1,
+        "GO_SHORT": 0.46,
+        "DO_NOTHING": 0.44
+      },
+      "p_profitable": 0.3
+    },
+    "backtest313c_2823": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.49,
+      "probs": {
+        "GO_LONG": 0.25,
+        "GO_SHORT": 0.09,
+        "DO_NOTHING": 0.66
+      },
+      "p_profitable": 0.39
+    },
+    "backtest313c_3000": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.62,
+      "probs": {
+        "GO_LONG": 0.2,
+        "GO_SHORT": 0.05,
+        "DO_NOTHING": 0.75
+      },
+      "p_profitable": 0.34
+    },
+    "backtest313c_2314": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.53,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.28,
+        "DO_NOTHING": 0.69
+      },
+      "p_profitable": 0.27
+    },
+    "backtest313c_3125": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.42,
+      "probs": {
+        "GO_LONG": 0.14,
+        "GO_SHORT": 0.25,
+        "DO_NOTHING": 0.61
+      },
+      "p_profitable": 0.35
+    },
+    "backtest313c_3294": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.49,
+      "probs": {
+        "GO_LONG": 0.25,
+        "GO_SHORT": 0.09,
+        "DO_NOTHING": 0.66
+      },
+      "p_profitable": 0.34
+    },
+    "backtest313c_3514": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.73,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.15,
+        "DO_NOTHING": 0.82
+      },
+      "p_profitable": 0.23
+    },
+    "backtest313c_3205": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.49,
+      "probs": {
+        "GO_LONG": 0.24,
+        "GO_SHORT": 0.1,
+        "DO_NOTHING": 0.66
+      },
+      "p_profitable": 0.41
+    },
+    "backtest313c_3255": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.46,
+      "probs": {
+        "GO_LONG": 0.34,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.64
+      },
+      "p_profitable": 0.41
+    },
+    "backtest313c_3078": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.67,
+      "probs": {
+        "GO_LONG": 0.11,
+        "GO_SHORT": 0.11,
+        "DO_NOTHING": 0.78
+      },
+      "p_profitable": 0.32
+    },
+    "backtest313c_3435": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.38,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.38,
+        "DO_NOTHING": 0.59
+      },
+      "p_profitable": 0.31
+    },
+    "backtest313c_3379": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.33,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.55,
+        "DO_NOTHING": 0.41
+      },
+      "p_profitable": 0.31
+    },
+    "backtest313c_3473": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.4,
+      "probs": {
+        "GO_LONG": 0.29,
+        "GO_SHORT": 0.11,
+        "DO_NOTHING": 0.6
+      },
+      "p_profitable": 0.33
+    },
+    "backtest313c_3334": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.3,
+      "probs": {
+        "GO_LONG": 0.16,
+        "GO_SHORT": 0.31,
+        "DO_NOTHING": 0.53
+      },
+      "p_profitable": 0.39
+    },
+    "backtest313c_3163": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.33,
+      "probs": {
+        "GO_LONG": 0.06,
+        "GO_SHORT": 0.55,
+        "DO_NOTHING": 0.39
+      },
+      "p_profitable": 0.29
+    },
+    "backtest313c_3558": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.33,
+      "probs": {
+        "GO_LONG": 0.07,
+        "GO_SHORT": 0.38,
+        "DO_NOTHING": 0.55
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313c_3660": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.42,
+      "probs": {
+        "GO_LONG": 0.31,
+        "GO_SHORT": 0.08,
+        "DO_NOTHING": 0.61
+      },
+      "p_profitable": 0.36
+    },
+    "backtest313c_3694": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.25,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.45,
+        "DO_NOTHING": 0.5
+      },
+      "p_profitable": 0.29
+    },
+    "backtest313c_3602": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.64,
+      "probs": {
+        "GO_LONG": 0.2,
+        "GO_SHORT": 0.04,
+        "DO_NOTHING": 0.76
+      },
+      "p_profitable": 0.36
+    },
+    "backtest313c_3797": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.55,
+      "probs": {
+        "GO_LONG": 0.28,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.7
+      },
+      "p_profitable": 0.41
+    },
+    "backtest313c_3736": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.1,
+      "probs": {
+        "GO_LONG": 0.23,
+        "GO_SHORT": 0.37,
+        "DO_NOTHING": 0.4
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313c_3901": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.56,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.24,
+        "DO_NOTHING": 0.71
+      },
+      "p_profitable": 0.27
+    },
+    "backtest313c_3828": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.2,
+      "probs": {
+        "GO_LONG": 0.06,
+        "GO_SHORT": 0.47,
+        "DO_NOTHING": 0.47
+      },
+      "p_profitable": 0.27
+    },
+    "backtest313c_3865": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.55,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.26,
+        "DO_NOTHING": 0.7
+      },
+      "p_profitable": 0.27
+    },
+    "backtest313c_3940": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.31,
+      "probs": {
+        "GO_LONG": 0.31,
+        "GO_SHORT": 0.15,
+        "DO_NOTHING": 0.54
+      },
+      "p_profitable": 0.36
+    },
+    "backtest313c_4034": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.38,
+      "probs": {
+        "GO_LONG": 0.28,
+        "GO_SHORT": 0.13,
+        "DO_NOTHING": 0.59
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313c_4071_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.28,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.44,
+        "DO_NOTHING": 0.52
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313c_3983": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.26,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.46,
+        "DO_NOTHING": 0.51
+      },
+      "p_profitable": 0.24
+    },
+    "backtest313c_4117": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.53,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.27,
+        "DO_NOTHING": 0.69
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313c_4277": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.28,
+      "probs": {
+        "GO_LONG": 0.52,
+        "GO_SHORT": 0.01,
+        "DO_NOTHING": 0.47
+      },
+      "p_profitable": 0.42
+    },
+    "backtest313c_4316_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.58,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.26,
+        "DO_NOTHING": 0.72
+      },
+      "p_profitable": 0.27
+    },
+    "backtest313c_4194": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.3,
+      "probs": {
+        "GO_LONG": 0.53,
+        "GO_SHORT": 0.05,
+        "DO_NOTHING": 0.42
+      },
+      "p_profitable": 0.4
+    },
+    "backtest313c_4151": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.35,
+      "probs": {
+        "GO_LONG": 0.41,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.57
+      },
+      "p_profitable": 0.41
+    },
+    "backtest313c_4235": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.61,
+      "probs": {
+        "GO_LONG": 0.22,
+        "GO_SHORT": 0.04,
+        "DO_NOTHING": 0.74
+      },
+      "p_profitable": 0.36
+    },
+    "backtest313c_4361": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.5,
+      "probs": {
+        "GO_LONG": 0.11,
+        "GO_SHORT": 0.22,
+        "DO_NOTHING": 0.67
+      },
+      "p_profitable": 0.31
+    },
+    "backtest313c_4401": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.67,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.17,
+        "DO_NOTHING": 0.78
+      },
+      "p_profitable": 0.3
+    },
+    "backtest313c_4444_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.67,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.17,
+        "DO_NOTHING": 0.78
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313c_4485": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.25,
+      "probs": {
+        "GO_LONG": 0.47,
+        "GO_SHORT": 0.03,
+        "DO_NOTHING": 0.5
+      },
+      "p_profitable": 0.4
+    },
+    "backtest313c_4523": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.6,
+      "probs": {
+        "GO_LONG": 0.07,
+        "GO_SHORT": 0.2,
+        "DO_NOTHING": 0.73
+      },
+      "p_profitable": 0.3
+    },
+    "backtest313c_4564": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.5,
+      "probs": {
+        "GO_LONG": 0.67,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.31
+      },
+      "p_profitable": 0.51
+    },
+    "backtest313c_4610": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.25,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.5,
+        "DO_NOTHING": 0.47
+      },
+      "p_profitable": 0.26
+    },
+    "backtest313c_4762": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.24,
+      "probs": {
+        "GO_LONG": 0.49,
+        "GO_SHORT": 0.12,
+        "DO_NOTHING": 0.39
+      },
+      "p_profitable": 0.42
+    },
+    "backtest313c_4686": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.52,
+      "probs": {
+        "GO_LONG": 0.17,
+        "GO_SHORT": 0.15,
+        "DO_NOTHING": 0.68
+      },
+      "p_profitable": 0.33
+    },
+    "backtest313c_4658_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.82,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.08,
+        "DO_NOTHING": 0.88
+      },
+      "p_profitable": 0.25
+    },
+    "backtest313c_4845_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.68,
+      "probs": {
+        "GO_LONG": 0.14,
+        "GO_SHORT": 0.07,
+        "DO_NOTHING": 0.79
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313c_4814": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.58,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.26,
+        "DO_NOTHING": 0.72
+      },
+      "p_profitable": 0.22
+    },
+    "backtest313c_4881": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.33,
+      "probs": {
+        "GO_LONG": 0.29,
+        "GO_SHORT": 0.16,
+        "DO_NOTHING": 0.55
+      },
+      "p_profitable": 0.34
+    },
+    "backtest313c_4723": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.28,
+      "probs": {
+        "GO_LONG": 0.46,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.52
+      },
+      "p_profitable": 0.45
+    },
+    "backtest313c_4929": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.28,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.45,
+        "DO_NOTHING": 0.52
+      },
+      "p_profitable": 0.25
+    },
+    "backtest313c_4963": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.73,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.16,
+        "DO_NOTHING": 0.82
+      },
+      "p_profitable": 0.25
+    },
+    "backtest313c_5009": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.67,
+      "probs": {
+        "GO_LONG": 0.19,
+        "GO_SHORT": 0.03,
+        "DO_NOTHING": 0.78
+      },
+      "p_profitable": 0.35
+    },
+    "backtest313c_5056": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.38,
+      "probs": {
+        "GO_LONG": 0.59,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.39
+      },
+      "p_profitable": 0.43
+    },
+    "backtest313c_5139": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.61,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.21,
+        "DO_NOTHING": 0.74
+      },
+      "p_profitable": 0.24
+    },
+    "backtest313c_5104": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.5,
+      "probs": {
+        "GO_LONG": 0.26,
+        "GO_SHORT": 0.07,
+        "DO_NOTHING": 0.67
+      },
+      "p_profitable": 0.34
+    },
+    "backtest313c_5221": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.64,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.2,
+        "DO_NOTHING": 0.76
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313c_5279": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.52,
+      "probs": {
+        "GO_LONG": 0.06,
+        "GO_SHORT": 0.26,
+        "DO_NOTHING": 0.68
+      },
+      "p_profitable": 0.26
+    },
+    "backtest313c_5308": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.4,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.35,
+        "DO_NOTHING": 0.6
+      },
+      "p_profitable": 0.25
+    },
+    "backtest313c_5178": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.26,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.51,
+        "DO_NOTHING": 0.44
+      },
+      "p_profitable": 0.3
+    },
+    "backtest313c_5354": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.5,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.29,
+        "DO_NOTHING": 0.67
+      },
+      "p_profitable": 0.27
+    },
+    "backtest313c_5388": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.18,
+      "probs": {
+        "GO_LONG": 0.35,
+        "GO_SHORT": 0.2,
+        "DO_NOTHING": 0.45
+      },
+      "p_profitable": 0.4
+    },
+    "backtest313c_5435": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.28,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.52,
+        "DO_NOTHING": 0.44
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313c_5557": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.34,
+      "probs": {
+        "GO_LONG": 0.32,
+        "GO_SHORT": 0.12,
+        "DO_NOTHING": 0.56
+      },
+      "p_profitable": 0.42
+    },
+    "backtest313c_5596": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.49,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.66,
+        "DO_NOTHING": 0.31
+      },
+      "p_profitable": 0.29
+    },
+    "backtest313c_5710": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.44,
+      "probs": {
+        "GO_LONG": 0.31,
+        "GO_SHORT": 0.06,
+        "DO_NOTHING": 0.63
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313c_5522": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.6,
+      "probs": {
+        "GO_LONG": 0.25,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.73
+      },
+      "p_profitable": 0.39
+    },
+    "backtest313c_5467": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.26,
+      "probs": {
+        "GO_LONG": 0.45,
+        "GO_SHORT": 0.04,
+        "DO_NOTHING": 0.51
+      },
+      "p_profitable": 0.4
+    },
+    "backtest313c_5635_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.76,
+      "probs": {
+        "GO_LONG": 0.09,
+        "GO_SHORT": 0.07,
+        "DO_NOTHING": 0.84
+      },
+      "p_profitable": 0.29
+    },
+    "backtest313c_5795": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.66,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.19,
+        "DO_NOTHING": 0.77
+      },
+      "p_profitable": 0.25
+    },
+    "backtest313c_5757": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.66,
+      "probs": {
+        "GO_LONG": 0.07,
+        "GO_SHORT": 0.16,
+        "DO_NOTHING": 0.77
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313c_5897": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.52,
+      "probs": {
+        "GO_LONG": 0.22,
+        "GO_SHORT": 0.1,
+        "DO_NOTHING": 0.68
+      },
+      "p_profitable": 0.32
+    },
+    "backtest313c_5686": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.56,
+      "probs": {
+        "GO_LONG": 0.18,
+        "GO_SHORT": 0.11,
+        "DO_NOTHING": 0.71
+      },
+      "p_profitable": 0.35
+    },
+    "backtest313c_5841": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.33,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.55,
+        "DO_NOTHING": 0.43
+      },
+      "p_profitable": 0.27
+    },
+    "backtest313c_5934_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.7,
+      "probs": {
+        "GO_LONG": 0.13,
+        "GO_SHORT": 0.07,
+        "DO_NOTHING": 0.8
+      },
+      "p_profitable": 0.33
+    },
+    "backtest313c_6273": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.48,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.33,
+        "DO_NOTHING": 0.65
+      },
+      "p_profitable": 0.25
+    },
+    "backtest313c_5969": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.22,
+      "probs": {
+        "GO_LONG": 0.32,
+        "GO_SHORT": 0.2,
+        "DO_NOTHING": 0.48
+      },
+      "p_profitable": 0.37
+    },
+    "backtest313c_6012": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.34,
+      "probs": {
+        "GO_LONG": 0.28,
+        "GO_SHORT": 0.16,
+        "DO_NOTHING": 0.56
+      },
+      "p_profitable": 0.4
+    },
+    "backtest313c_6097": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.26,
+      "probs": {
+        "GO_LONG": 0.3,
+        "GO_SHORT": 0.19,
+        "DO_NOTHING": 0.51
+      },
+      "p_profitable": 0.4
+    },
+    "backtest313c_6053": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.25,
+      "probs": {
+        "GO_LONG": 0.06,
+        "GO_SHORT": 0.44,
+        "DO_NOTHING": 0.5
+      },
+      "p_profitable": 0.32
+    },
+    "backtest313c_6230": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.24,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.49,
+        "DO_NOTHING": 0.47
+      },
+      "p_profitable": 0.29
+    },
+    "backtest313c_6362": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.42,
+      "probs": {
+        "GO_LONG": 0.08,
+        "GO_SHORT": 0.31,
+        "DO_NOTHING": 0.61
+      },
+      "p_profitable": 0.3
+    },
+    "backtest313c_6315_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.31,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.44,
+        "DO_NOTHING": 0.54
+      },
+      "p_profitable": 0.26
+    },
+    "backtest313c_6399": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.34,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.56,
+        "DO_NOTHING": 0.42
+      },
+      "p_profitable": 0.25
+    },
+    "backtest313c_6182": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.28,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.52,
+        "DO_NOTHING": 0.45
+      },
+      "p_profitable": 0.29
+    },
+    "backtest313c_6141": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.6,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.23,
+        "DO_NOTHING": 0.73
+      },
+      "p_profitable": 0.27
+    },
+    "backtest313c_6443": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.31,
+      "probs": {
+        "GO_LONG": 0.43,
+        "GO_SHORT": 0.03,
+        "DO_NOTHING": 0.54
+      },
+      "p_profitable": 0.42
+    },
+    "backtest313c_6575": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.67,
+      "probs": {
+        "GO_LONG": 0.18,
+        "GO_SHORT": 0.04,
+        "DO_NOTHING": 0.78
+      },
+      "p_profitable": 0.33
+    },
+    "backtest313c_6484": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.5,
+      "probs": {
+        "GO_LONG": 0.18,
+        "GO_SHORT": 0.15,
+        "DO_NOTHING": 0.67
+      },
+      "p_profitable": 0.32
+    },
+    "backtest313c_6528": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.28,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.45,
+        "DO_NOTHING": 0.52
+      },
+      "p_profitable": 0.26
+    },
+    "backtest313c_6704": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.19,
+      "probs": {
+        "GO_LONG": 0.46,
+        "GO_SHORT": 0.13,
+        "DO_NOTHING": 0.41
+      },
+      "p_profitable": 0.41
+    },
+    "backtest313c_6738": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.4,
+      "probs": {
+        "GO_LONG": 0.17,
+        "GO_SHORT": 0.23,
+        "DO_NOTHING": 0.6
+      },
+      "p_profitable": 0.36
+    },
+    "backtest313c_6777": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.48,
+      "probs": {
+        "GO_LONG": 0.33,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.65
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313c_6654": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.4,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.37,
+        "DO_NOTHING": 0.6
+      },
+      "p_profitable": 0.26
+    },
+    "backtest313c_6612": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.48,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.33,
+        "DO_NOTHING": 0.65
+      },
+      "p_profitable": 0.22
+    },
+    "backtest313c_6880": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.58,
+      "probs": {
+        "GO_LONG": 0.26,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.72
+      },
+      "p_profitable": 0.39
+    },
+    "backtest313c_6829": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.64,
+      "probs": {
+        "GO_LONG": 0.17,
+        "GO_SHORT": 0.07,
+        "DO_NOTHING": 0.76
+      },
+      "p_profitable": 0.29
+    },
+    "backtest313c_6906": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.31,
+      "probs": {
+        "GO_LONG": 0.42,
+        "GO_SHORT": 0.04,
+        "DO_NOTHING": 0.54
+      },
+      "p_profitable": 0.43
+    },
+    "backtest313c_6947": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.26,
+      "probs": {
+        "GO_LONG": 0.3,
+        "GO_SHORT": 0.19,
+        "DO_NOTHING": 0.51
+      },
+      "p_profitable": 0.34
+    },
+    "backtest313c_7071": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.26,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.51,
+        "DO_NOTHING": 0.46
+      },
+      "p_profitable": 0.29
+    },
+    "backtest313c_7047": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.38,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.38,
+        "DO_NOTHING": 0.59
+      },
+      "p_profitable": 0.26
+    },
+    "backtest313c_7156": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.64,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.2,
+        "DO_NOTHING": 0.76
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313c_7113": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.5,
+      "probs": {
+        "GO_LONG": 0.02,
+        "GO_SHORT": 0.31,
+        "DO_NOTHING": 0.67
+      },
+      "p_profitable": 0.26
+    },
+    "backtest313c_7320": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.24,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.49,
+        "DO_NOTHING": 0.46
+      },
+      "p_profitable": 0.27
+    },
+    "backtest313c_7232": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.58,
+      "probs": {
+        "GO_LONG": 0.26,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.72
+      },
+      "p_profitable": 0.36
+    },
+    "backtest313c_7194": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.46,
+      "probs": {
+        "GO_LONG": 0.32,
+        "GO_SHORT": 0.04,
+        "DO_NOTHING": 0.64
+      },
+      "p_profitable": 0.39
+    },
+    "backtest313c_7282": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.44,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.34,
+        "DO_NOTHING": 0.63
+      },
+      "p_profitable": 0.26
+    },
+    "backtest313c_7362": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.5,
+      "probs": {
+        "GO_LONG": 0.25,
+        "GO_SHORT": 0.08,
+        "DO_NOTHING": 0.67
+      },
+      "p_profitable": 0.38
+    },
+    "backtest313c_7446": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.33,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.41,
+        "DO_NOTHING": 0.55
+      },
+      "p_profitable": 0.28
+    },
+    "backtest313c_7407": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_LONG",
+      "confidence": 0.34,
+      "probs": {
+        "GO_LONG": 0.56,
+        "GO_SHORT": 0.02,
+        "DO_NOTHING": 0.42
+      },
+      "p_profitable": 0.47
+    },
+    "backtest313c_6984": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.52,
+      "probs": {
+        "GO_LONG": 0.11,
+        "GO_SHORT": 0.21,
+        "DO_NOTHING": 0.68
+      },
+      "p_profitable": 0.32
+    },
+    "backtest313c_7541": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "DO_NOTHING",
+      "confidence": 0.35,
+      "probs": {
+        "GO_LONG": 0.34,
+        "GO_SHORT": 0.09,
+        "DO_NOTHING": 0.57
+      },
+      "p_profitable": 0.39
+    },
+    "backtest313c_7614_flat": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.38,
+      "probs": {
+        "GO_LONG": 0.05,
+        "GO_SHORT": 0.59,
+        "DO_NOTHING": 0.36
+      },
+      "p_profitable": 0.29
+    },
+    "backtest313c_7524": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.34,
+      "probs": {
+        "GO_LONG": 0.04,
+        "GO_SHORT": 0.56,
+        "DO_NOTHING": 0.4
+      },
+      "p_profitable": 0.27
+    },
+    "backtest313c_7570": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "GO_SHORT",
+      "confidence": 0.24,
+      "probs": {
+        "GO_LONG": 0.03,
+        "GO_SHORT": 0.49,
+        "DO_NOTHING": 0.48
+      },
+      "p_profitable": 0.27
+    }
+  },
+  "pos": {
+    "backtest313b_85_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.71,
+      "probs": {
+        "HOLD": 0.78,
+        "EXIT": 0.1,
+        "REDUCE_POSITION": 0.08,
+        "INCREASE_POSITION": 0.04
+      },
+      "p_keep_holding": 0.51
+    },
+    "backtest313b_144_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.53,
+      "probs": {
+        "HOLD": 0.33,
+        "EXIT": 0.65,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.27
+    },
+    "backtest313b_1_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.61,
+      "probs": {
+        "HOLD": 0.26,
+        "EXIT": 0.71,
+        "REDUCE_POSITION": 0.02,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.26
+    },
+    "backtest313b_65_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.75,
+      "probs": {
+        "HOLD": 0.81,
+        "EXIT": 0.1,
+        "REDUCE_POSITION": 0.06,
+        "INCREASE_POSITION": 0.03
+      },
+      "p_keep_holding": 0.5
+    },
+    "backtest313b_19_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.44,
+      "probs": {
+        "HOLD": 0.4,
+        "EXIT": 0.58,
+        "REDUCE_POSITION": 0.02,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.32
+    },
+    "backtest313b_165_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.31,
+      "probs": {
+        "HOLD": 0.48,
+        "EXIT": 0.4,
+        "REDUCE_POSITION": 0.1,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.4
+    },
+    "backtest313b_102_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.36,
+      "probs": {
+        "HOLD": 0.52,
+        "EXIT": 0.34,
+        "REDUCE_POSITION": 0.11,
+        "INCREASE_POSITION": 0.03
+      },
+      "p_keep_holding": 0.35
+    },
+    "backtest313b_213_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.93,
+      "probs": {
+        "HOLD": 0.03,
+        "EXIT": 0.95,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.24
+    },
+    "backtest313b_185_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.53,
+      "probs": {
+        "HOLD": 0.34,
+        "EXIT": 0.65,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.37
+    },
+    "backtest313b_39_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.83,
+      "probs": {
+        "HOLD": 0.12,
+        "EXIT": 0.87,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.26
+    },
+    "backtest313b_234_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.95,
+      "probs": {
+        "HOLD": 0.03,
+        "EXIT": 0.96,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.24
+    },
+    "backtest313b_126_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.99,
+      "probs": {
+        "HOLD": 0.01,
+        "EXIT": 0.99,
+        "REDUCE_POSITION": 0.0,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.2
+    },
+    "backtest313b_250_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.28,
+      "probs": {
+        "HOLD": 0.46,
+        "EXIT": 0.41,
+        "REDUCE_POSITION": 0.11,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.47
+    },
+    "backtest313b_336_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.31,
+      "probs": {
+        "HOLD": 0.39,
+        "EXIT": 0.48,
+        "REDUCE_POSITION": 0.12,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.38
+    },
+    "backtest313b_272_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.43,
+      "probs": {
+        "HOLD": 0.39,
+        "EXIT": 0.57,
+        "REDUCE_POSITION": 0.03,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.33
+    },
+    "backtest313b_421_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.92,
+      "probs": {
+        "HOLD": 0.05,
+        "EXIT": 0.94,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.23
+    },
+    "backtest313b_369_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.6,
+      "probs": {
+        "HOLD": 0.7,
+        "EXIT": 0.2,
+        "REDUCE_POSITION": 0.07,
+        "INCREASE_POSITION": 0.03
+      },
+      "p_keep_holding": 0.46
+    },
+    "backtest313b_438_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.81,
+      "probs": {
+        "HOLD": 0.13,
+        "EXIT": 0.86,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.23
+    },
+    "backtest313b_400_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.73,
+      "probs": {
+        "HOLD": 0.19,
+        "EXIT": 0.8,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.29
+    },
+    "backtest313b_375_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.95,
+      "probs": {
+        "HOLD": 0.03,
+        "EXIT": 0.96,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.23
+    },
+    "backtest313b_295_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.48,
+      "probs": {
+        "HOLD": 0.38,
+        "EXIT": 0.61,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.31
+    },
+    "backtest313b_462_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.53,
+      "probs": {
+        "HOLD": 0.65,
+        "EXIT": 0.3,
+        "REDUCE_POSITION": 0.04,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.37
+    },
+    "backtest313b_314_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.92,
+      "probs": {
+        "HOLD": 0.05,
+        "EXIT": 0.94,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.22
+    },
+    "backtest313b_487_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.29,
+      "probs": {
+        "HOLD": 0.47,
+        "EXIT": 0.45,
+        "REDUCE_POSITION": 0.07,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.38
+    },
+    "backtest313b_514_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.71,
+      "probs": {
+        "HOLD": 0.21,
+        "EXIT": 0.78,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.27
+    },
+    "backtest313b_615_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.41,
+      "probs": {
+        "HOLD": 0.43,
+        "EXIT": 0.56,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.33
+    },
+    "backtest313b_550_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.69,
+      "probs": {
+        "HOLD": 0.77,
+        "EXIT": 0.08,
+        "REDUCE_POSITION": 0.09,
+        "INCREASE_POSITION": 0.06
+      },
+      "p_keep_holding": 0.53
+    },
+    "backtest313b_569_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.28,
+      "probs": {
+        "HOLD": 0.46,
+        "EXIT": 0.44,
+        "REDUCE_POSITION": 0.09,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.42
+    },
+    "backtest313b_588_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.75,
+      "probs": {
+        "HOLD": 0.18,
+        "EXIT": 0.81,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.27
+    },
+    "backtest313b_674_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.47,
+      "probs": {
+        "HOLD": 0.6000000000000001,
+        "EXIT": 0.30000000000000004,
+        "REDUCE_POSITION": 0.08000000000000002,
+        "INCREASE_POSITION": 0.020000000000000004
+      },
+      "p_keep_holding": 0.39
+    },
+    "backtest313b_671_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.64,
+      "probs": {
+        "HOLD": 0.26,
+        "EXIT": 0.73,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.33
+    },
+    "backtest313b_633_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.77,
+      "probs": {
+        "HOLD": 0.16,
+        "EXIT": 0.83,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.28
+    },
+    "backtest313b_692_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.72,
+      "probs": {
+        "HOLD": 0.2,
+        "EXIT": 0.79,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.28
+    },
+    "backtest313b_530_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.29,
+      "probs": {
+        "HOLD": 0.43000000000000005,
+        "EXIT": 0.47000000000000003,
+        "REDUCE_POSITION": 0.09000000000000001,
+        "INCREASE_POSITION": 0.010000000000000002
+      },
+      "p_keep_holding": 0.45
+    },
+    "backtest313b_716_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.64,
+      "probs": {
+        "HOLD": 0.26,
+        "EXIT": 0.73,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.28
+    },
+    "backtest313b_739_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.69,
+      "probs": {
+        "HOLD": 0.22,
+        "EXIT": 0.77,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.3
+    },
+    "backtest313b_845_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.73,
+      "probs": {
+        "HOLD": 0.19,
+        "EXIT": 0.8,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.31
+    },
+    "backtest313b_856_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.71,
+      "probs": {
+        "HOLD": 0.21,
+        "EXIT": 0.78,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.26
+    },
+    "backtest313b_751_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.55,
+      "probs": {
+        "HOLD": 0.33,
+        "EXIT": 0.66,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.29
+    },
+    "backtest313b_813_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.33,
+      "probs": {
+        "HOLD": 0.5,
+        "EXIT": 0.33,
+        "REDUCE_POSITION": 0.15,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.39
+    },
+    "backtest313b_808_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.68,
+      "probs": {
+        "HOLD": 0.76,
+        "EXIT": 0.19,
+        "REDUCE_POSITION": 0.03,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.45
+    },
+    "backtest313b_772_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.92,
+      "probs": {
+        "HOLD": 0.05,
+        "EXIT": 0.94,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.25
+    },
+    "backtest313b_942_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.95,
+      "probs": {
+        "HOLD": 0.03,
+        "EXIT": 0.96,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.25
+    },
+    "backtest313b_981_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.37,
+      "probs": {
+        "HOLD": 0.53,
+        "EXIT": 0.38,
+        "REDUCE_POSITION": 0.08,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.37
+    },
+    "backtest313b_923_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.52,
+      "probs": {
+        "HOLD": 0.28,
+        "EXIT": 0.64,
+        "REDUCE_POSITION": 0.07,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.4
+    },
+    "backtest313b_896_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.31,
+      "probs": {
+        "HOLD": 0.48,
+        "EXIT": 0.47,
+        "REDUCE_POSITION": 0.04,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.35
+    },
+    "backtest313b_958_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.57,
+      "probs": {
+        "HOLD": 0.3,
+        "EXIT": 0.68,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.26
+    },
+    "backtest313b_887_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.48,
+      "probs": {
+        "HOLD": 0.35,
+        "EXIT": 0.61,
+        "REDUCE_POSITION": 0.03,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.4
+    },
+    "backtest313b_1104_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.91,
+      "probs": {
+        "HOLD": 0.05,
+        "EXIT": 0.93,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.24
+    },
+    "backtest313b_1186_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.93,
+      "probs": {
+        "HOLD": 0.04,
+        "EXIT": 0.95,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.23
+    },
+    "backtest313b_1144_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.32,
+      "probs": {
+        "HOLD": 0.44,
+        "EXIT": 0.49,
+        "REDUCE_POSITION": 0.06,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.35
+    },
+    "backtest313b_999_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.4,
+      "probs": {
+        "HOLD": 0.55,
+        "EXIT": 0.32,
+        "REDUCE_POSITION": 0.11,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.38
+    },
+    "backtest313b_1091_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.49,
+      "probs": {
+        "HOLD": 0.62,
+        "EXIT": 0.31,
+        "REDUCE_POSITION": 0.06,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.44
+    },
+    "backtest313b_1062_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.73,
+      "probs": {
+        "HOLD": 0.19,
+        "EXIT": 0.8,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.27
+    },
+    "backtest313b_1169_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.33,
+      "probs": {
+        "HOLD": 0.38,
+        "EXIT": 0.5,
+        "REDUCE_POSITION": 0.11,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.44
+    },
+    "backtest313b_1123_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.45,
+      "probs": {
+        "HOLD": 0.5900000000000001,
+        "EXIT": 0.29000000000000004,
+        "REDUCE_POSITION": 0.09000000000000001,
+        "INCREASE_POSITION": 0.030000000000000002
+      },
+      "p_keep_holding": 0.37
+    },
+    "backtest313b_1041_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.73,
+      "probs": {
+        "HOLD": 0.15,
+        "EXIT": 0.8,
+        "REDUCE_POSITION": 0.04,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.31
+    },
+    "backtest313b_1020_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.88,
+      "probs": {
+        "HOLD": 0.08,
+        "EXIT": 0.91,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.26
+    },
+    "backtest313b_1250_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.59,
+      "probs": {
+        "HOLD": 0.6900000000000001,
+        "EXIT": 0.19000000000000003,
+        "REDUCE_POSITION": 0.08000000000000002,
+        "INCREASE_POSITION": 0.04000000000000001
+      },
+      "p_keep_holding": 0.46
+    },
+    "backtest313b_1225_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.73,
+      "probs": {
+        "HOLD": 0.19,
+        "EXIT": 0.8,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.27
+    },
+    "backtest313b_1245_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.47,
+      "probs": {
+        "HOLD": 0.6,
+        "EXIT": 0.28,
+        "REDUCE_POSITION": 0.1,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.39
+    },
+    "backtest313b_1328_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.61,
+      "probs": {
+        "HOLD": 0.27,
+        "EXIT": 0.71,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.26
+    },
+    "backtest313b_1322_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.52,
+      "probs": {
+        "HOLD": 0.35,
+        "EXIT": 0.64,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.35
+    },
+    "backtest313b_1370_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.61,
+      "probs": {
+        "HOLD": 0.71,
+        "EXIT": 0.23,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.36
+    },
+    "backtest313b_1267_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.87,
+      "probs": {
+        "HOLD": 0.09,
+        "EXIT": 0.9,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.25
+    },
+    "backtest313b_1360_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.35,
+      "probs": {
+        "HOLD": 0.51,
+        "EXIT": 0.43,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.4
+    },
+    "backtest313b_1308_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.31,
+      "probs": {
+        "HOLD": 0.41000000000000003,
+        "EXIT": 0.48000000000000004,
+        "REDUCE_POSITION": 0.09000000000000001,
+        "INCREASE_POSITION": 0.020000000000000004
+      },
+      "p_keep_holding": 0.35
+    },
+    "backtest313b_1454_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.55,
+      "probs": {
+        "HOLD": 0.66,
+        "EXIT": 0.22,
+        "REDUCE_POSITION": 0.09,
+        "INCREASE_POSITION": 0.03
+      },
+      "p_keep_holding": 0.39
+    },
+    "backtest313b_1411_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.28,
+      "probs": {
+        "HOLD": 0.45,
+        "EXIT": 0.46,
+        "REDUCE_POSITION": 0.08,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.37
+    },
+    "backtest313b_1432_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.79,
+      "probs": {
+        "HOLD": 0.13,
+        "EXIT": 0.84,
+        "REDUCE_POSITION": 0.02,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.23
+    },
+    "backtest313b_1412_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.36,
+      "probs": {
+        "HOLD": 0.38,
+        "EXIT": 0.52,
+        "REDUCE_POSITION": 0.09,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.43
+    },
+    "backtest313b_1472_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.43,
+      "probs": {
+        "HOLD": 0.5700000000000001,
+        "EXIT": 0.32000000000000006,
+        "REDUCE_POSITION": 0.09000000000000001,
+        "INCREASE_POSITION": 0.020000000000000004
+      },
+      "p_keep_holding": 0.37
+    },
+    "backtest313b_1628_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.44,
+      "probs": {
+        "HOLD": 0.41,
+        "EXIT": 0.58,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.29
+    },
+    "backtest313b_1495_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.36,
+      "probs": {
+        "HOLD": 0.42,
+        "EXIT": 0.52,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.34
+    },
+    "backtest313b_1578_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.75,
+      "probs": {
+        "HOLD": 0.18,
+        "EXIT": 0.81,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.27
+    },
+    "backtest313b_1513_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.75,
+      "probs": {
+        "HOLD": 0.17,
+        "EXIT": 0.81,
+        "REDUCE_POSITION": 0.02,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.3
+    },
+    "backtest313b_1617_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.56,
+      "probs": {
+        "HOLD": 0.32,
+        "EXIT": 0.67,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.33
+    },
+    "backtest313b_1572_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.77,
+      "probs": {
+        "HOLD": 0.16,
+        "EXIT": 0.83,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.29
+    },
+    "backtest313b_1539_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.69,
+      "probs": {
+        "HOLD": 0.77,
+        "EXIT": 0.14,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.04
+      },
+      "p_keep_holding": 0.48
+    },
+    "backtest313b_1731_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.32,
+      "probs": {
+        "HOLD": 0.45,
+        "EXIT": 0.49,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.41
+    },
+    "backtest313b_1639_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.91,
+      "probs": {
+        "HOLD": 0.06,
+        "EXIT": 0.93,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.24
+    },
+    "backtest313b_1679_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.56,
+      "probs": {
+        "HOLD": 0.28,
+        "EXIT": 0.67,
+        "REDUCE_POSITION": 0.04,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.3
+    },
+    "backtest313b_1659_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.6,
+      "probs": {
+        "HOLD": 0.28,
+        "EXIT": 0.7,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.26
+    },
+    "backtest313b_1729_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.61,
+      "probs": {
+        "HOLD": 0.71,
+        "EXIT": 0.23,
+        "REDUCE_POSITION": 0.04,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.46
+    },
+    "backtest313b_1947_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.72,
+      "probs": {
+        "HOLD": 0.2,
+        "EXIT": 0.79,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.26
+    },
+    "backtest313b_1826_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.73,
+      "probs": {
+        "HOLD": 0.19,
+        "EXIT": 0.8,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.25
+    },
+    "backtest313b_1855_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.95,
+      "probs": {
+        "HOLD": 0.03,
+        "EXIT": 0.96,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.23
+    },
+    "backtest313b_2002_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.72,
+      "probs": {
+        "HOLD": 0.19,
+        "EXIT": 0.79,
+        "REDUCE_POSITION": 0.02,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.35
+    },
+    "backtest313b_1891_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.69,
+      "probs": {
+        "HOLD": 0.22,
+        "EXIT": 0.77,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.27
+    },
+    "backtest313b_1868_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.4,
+      "probs": {
+        "HOLD": 0.55,
+        "EXIT": 0.36,
+        "REDUCE_POSITION": 0.08,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.39
+    },
+    "backtest313b_1789_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.39,
+      "probs": {
+        "HOLD": 0.54,
+        "EXIT": 0.3,
+        "REDUCE_POSITION": 0.14,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.4
+    },
+    "backtest313b_1803_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.79,
+      "probs": {
+        "HOLD": 0.15,
+        "EXIT": 0.84,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.28
+    },
+    "backtest313b_1744_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.75,
+      "probs": {
+        "HOLD": 0.81,
+        "EXIT": 0.08,
+        "REDUCE_POSITION": 0.06,
+        "INCREASE_POSITION": 0.05
+      },
+      "p_keep_holding": 0.49
+    },
+    "backtest313b_1906_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.67,
+      "probs": {
+        "HOLD": 0.24,
+        "EXIT": 0.75,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.29
+    },
+    "backtest313b_1970_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.71,
+      "probs": {
+        "HOLD": 0.21,
+        "EXIT": 0.78,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.29
+    },
+    "backtest313b_1768_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.61,
+      "probs": {
+        "HOLD": 0.23,
+        "EXIT": 0.71,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.34
+    },
+    "backtest313b_2156_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.4,
+      "probs": {
+        "HOLD": 0.55,
+        "EXIT": 0.39,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.36
+    },
+    "backtest313b_2197_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.83,
+      "probs": {
+        "HOLD": 0.12,
+        "EXIT": 0.87,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.24
+    },
+    "backtest313b_2058_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.59,
+      "probs": {
+        "HOLD": 0.3,
+        "EXIT": 0.69,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.27
+    },
+    "backtest313b_2122_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.41,
+      "probs": {
+        "HOLD": 0.43,
+        "EXIT": 0.56,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.32
+    },
+    "backtest313b_2097_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.57,
+      "probs": {
+        "HOLD": 0.68,
+        "EXIT": 0.25,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.46
+    },
+    "backtest313b_2034_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.65,
+      "probs": {
+        "HOLD": 0.25,
+        "EXIT": 0.74,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.27
+    },
+    "backtest313b_2178_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.84,
+      "probs": {
+        "HOLD": 0.11,
+        "EXIT": 0.88,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.23
+    },
+    "backtest313b_2072_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.56,
+      "probs": {
+        "HOLD": 0.27,
+        "EXIT": 0.67,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.34
+    },
+    "backtest313b_2017_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.28,
+      "probs": {
+        "HOLD": 0.45,
+        "EXIT": 0.46,
+        "REDUCE_POSITION": 0.07,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.36
+    },
+    "backtest313b_1989_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.68,
+      "probs": {
+        "HOLD": 0.23,
+        "EXIT": 0.76,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.31
+    },
+    "backtest313b_2225_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.61,
+      "probs": {
+        "HOLD": 0.28,
+        "EXIT": 0.71,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.28
+    },
+    "backtest313b_2134_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.84,
+      "probs": {
+        "HOLD": 0.11,
+        "EXIT": 0.88,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.3
+    },
+    "backtest313b_2362_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.88,
+      "probs": {
+        "HOLD": 0.08,
+        "EXIT": 0.91,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.23
+    },
+    "backtest313b_2425_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.39,
+      "probs": {
+        "HOLD": 0.54,
+        "EXIT": 0.41,
+        "REDUCE_POSITION": 0.04,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.41
+    },
+    "backtest313b_2383_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.69,
+      "probs": {
+        "HOLD": 0.22,
+        "EXIT": 0.77,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.27
+    },
+    "backtest313b_2257_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.64,
+      "probs": {
+        "HOLD": 0.25,
+        "EXIT": 0.73,
+        "REDUCE_POSITION": 0.02,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.3
+    },
+    "backtest313b_2280_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.55,
+      "probs": {
+        "HOLD": 0.33,
+        "EXIT": 0.66,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.3
+    },
+    "backtest313b_2235_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.4,
+      "probs": {
+        "HOLD": 0.37,
+        "EXIT": 0.55,
+        "REDUCE_POSITION": 0.07,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.38
+    },
+    "backtest313b_2326_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.75,
+      "probs": {
+        "HOLD": 0.18,
+        "EXIT": 0.81,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.3
+    },
+    "backtest313b_2401_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.49,
+      "probs": {
+        "HOLD": 0.36,
+        "EXIT": 0.62,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.26
+    },
+    "backtest313b_2298_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.53,
+      "probs": {
+        "HOLD": 0.65,
+        "EXIT": 0.27,
+        "REDUCE_POSITION": 0.06,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.38
+    },
+    "backtest313b_2486_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.57,
+      "probs": {
+        "HOLD": 0.31,
+        "EXIT": 0.68,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.3
+    },
+    "backtest313b_2464_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.76,
+      "probs": {
+        "HOLD": 0.17,
+        "EXIT": 0.82,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.31
+    },
+    "backtest313b_2342_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.73,
+      "probs": {
+        "HOLD": 0.18,
+        "EXIT": 0.8,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.28
+    },
+    "backtest313c_262_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.43,
+      "probs": {
+        "HOLD": 0.5700000000000001,
+        "EXIT": 0.31000000000000005,
+        "REDUCE_POSITION": 0.10000000000000002,
+        "INCREASE_POSITION": 0.020000000000000004
+      },
+      "p_keep_holding": 0.4
+    },
+    "backtest313c_1_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.48,
+      "probs": {
+        "HOLD": 0.38,
+        "EXIT": 0.61,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.25
+    },
+    "backtest313c_722_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.87,
+      "probs": {
+        "HOLD": 0.9,
+        "EXIT": 0.03,
+        "REDUCE_POSITION": 0.03,
+        "INCREASE_POSITION": 0.04
+      },
+      "p_keep_holding": 0.54
+    },
+    "backtest313c_460_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.92,
+      "probs": {
+        "HOLD": 0.05,
+        "EXIT": 0.94,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.23
+    },
+    "backtest313c_66_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.49,
+      "probs": {
+        "HOLD": 0.24,
+        "EXIT": 0.62,
+        "REDUCE_POSITION": 0.13,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.42
+    },
+    "backtest313c_391_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.83,
+      "probs": {
+        "HOLD": 0.1,
+        "EXIT": 0.87,
+        "REDUCE_POSITION": 0.03,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.35
+    },
+    "backtest313c_521_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.64,
+      "probs": {
+        "HOLD": 0.73,
+        "EXIT": 0.17,
+        "REDUCE_POSITION": 0.07,
+        "INCREASE_POSITION": 0.03
+      },
+      "p_keep_holding": 0.46
+    },
+    "backtest313c_658_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.93,
+      "probs": {
+        "HOLD": 0.04,
+        "EXIT": 0.95,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.25
+    },
+    "backtest313c_200_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.75,
+      "probs": {
+        "HOLD": 0.19,
+        "EXIT": 0.81,
+        "REDUCE_POSITION": 0.0,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.3
+    },
+    "backtest313c_328_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.91,
+      "probs": {
+        "HOLD": 0.06,
+        "EXIT": 0.93,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.28
+    },
+    "backtest313c_586_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.76,
+      "probs": {
+        "HOLD": 0.17,
+        "EXIT": 0.82,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.22
+    },
+    "backtest313c_134_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.8,
+      "probs": {
+        "HOLD": 0.13,
+        "EXIT": 0.85,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.26
+    },
+    "backtest313c_784_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.33,
+      "probs": {
+        "HOLD": 0.41000000000000003,
+        "EXIT": 0.5000000000000001,
+        "REDUCE_POSITION": 0.08000000000000002,
+        "INCREASE_POSITION": 0.010000000000000002
+      },
+      "p_keep_holding": 0.36
+    },
+    "backtest313c_912_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.63,
+      "probs": {
+        "HOLD": 0.22,
+        "EXIT": 0.72,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.41
+    },
+    "backtest313c_1106_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.71,
+      "probs": {
+        "HOLD": 0.78,
+        "EXIT": 0.15,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.5
+    },
+    "backtest313c_849_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.95,
+      "probs": {
+        "HOLD": 0.03,
+        "EXIT": 0.96,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.24
+    },
+    "backtest313c_1043_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.53,
+      "probs": {
+        "HOLD": 0.33,
+        "EXIT": 0.65,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.28
+    },
+    "backtest313c_1299_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.83,
+      "probs": {
+        "HOLD": 0.12,
+        "EXIT": 0.87,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.25
+    },
+    "backtest313c_1167_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.85,
+      "probs": {
+        "HOLD": 0.1,
+        "EXIT": 0.89,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.27
+    },
+    "backtest313c_1004_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.56,
+      "probs": {
+        "HOLD": 0.67,
+        "EXIT": 0.24,
+        "REDUCE_POSITION": 0.07,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.47
+    },
+    "backtest313c_1439_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.75,
+      "probs": {
+        "HOLD": 0.8099999999999998,
+        "EXIT": 0.059999999999999984,
+        "REDUCE_POSITION": 0.06999999999999999,
+        "INCREASE_POSITION": 0.059999999999999984
+      },
+      "p_keep_holding": 0.48
+    },
+    "backtest313c_1237_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.53,
+      "probs": {
+        "HOLD": 0.34,
+        "EXIT": 0.65,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.26
+    },
+    "backtest313c_1373_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.93,
+      "probs": {
+        "HOLD": 0.04,
+        "EXIT": 0.95,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.26
+    },
+    "backtest313c_1505_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.43,
+      "probs": {
+        "HOLD": 0.42,
+        "EXIT": 0.57,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.34
+    },
+    "backtest313c_1630_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.69,
+      "probs": {
+        "HOLD": 0.21,
+        "EXIT": 0.77,
+        "REDUCE_POSITION": 0.02,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.3
+    },
+    "backtest313c_2076_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.88,
+      "probs": {
+        "HOLD": 0.08,
+        "EXIT": 0.91,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.25
+    },
+    "backtest313c_2273_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.75,
+      "probs": {
+        "HOLD": 0.18,
+        "EXIT": 0.81,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.29
+    },
+    "backtest313c_1823_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.63,
+      "probs": {
+        "HOLD": 0.72,
+        "EXIT": 0.19,
+        "REDUCE_POSITION": 0.06,
+        "INCREASE_POSITION": 0.03
+      },
+      "p_keep_holding": 0.47
+    },
+    "backtest313c_1568_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.65,
+      "probs": {
+        "HOLD": 0.7400000000000001,
+        "EXIT": 0.10000000000000002,
+        "REDUCE_POSITION": 0.08000000000000002,
+        "INCREASE_POSITION": 0.08000000000000002
+      },
+      "p_keep_holding": 0.48
+    },
+    "backtest313c_1695_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.33,
+      "probs": {
+        "HOLD": 0.42,
+        "EXIT": 0.5,
+        "REDUCE_POSITION": 0.07,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.35
+    },
+    "backtest313c_2012_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.37,
+      "probs": {
+        "HOLD": 0.53,
+        "EXIT": 0.4,
+        "REDUCE_POSITION": 0.06,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.35
+    },
+    "backtest313c_2203_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.88,
+      "probs": {
+        "HOLD": 0.08,
+        "EXIT": 0.91,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.25
+    },
+    "backtest313c_1759_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.76,
+      "probs": {
+        "HOLD": 0.8200000000000001,
+        "EXIT": 0.020000000000000004,
+        "REDUCE_POSITION": 0.060000000000000005,
+        "INCREASE_POSITION": 0.10000000000000002
+      },
+      "p_keep_holding": 0.52
+    },
+    "backtest313c_1949_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.64,
+      "probs": {
+        "HOLD": 0.21,
+        "EXIT": 0.73,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.41
+    },
+    "backtest313c_1889_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.77,
+      "probs": {
+        "HOLD": 0.16,
+        "EXIT": 0.83,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.24
+    },
+    "backtest313c_2137_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.45,
+      "probs": {
+        "HOLD": 0.34,
+        "EXIT": 0.59,
+        "REDUCE_POSITION": 0.06,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.33
+    },
+    "backtest313c_2334_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.35,
+      "probs": {
+        "HOLD": 0.44,
+        "EXIT": 0.51,
+        "REDUCE_POSITION": 0.04,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.4
+    },
+    "backtest313c_2459_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.29,
+      "probs": {
+        "HOLD": 0.45,
+        "EXIT": 0.47,
+        "REDUCE_POSITION": 0.07,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.35
+    },
+    "backtest313c_2403_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.33,
+      "probs": {
+        "HOLD": 0.5,
+        "EXIT": 0.4,
+        "REDUCE_POSITION": 0.08,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.44
+    },
+    "backtest313c_2906_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.59,
+      "probs": {
+        "HOLD": 0.25,
+        "EXIT": 0.69,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.31
+    },
+    "backtest313c_2589_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.44,
+      "probs": {
+        "HOLD": 0.5800000000000001,
+        "EXIT": 0.30000000000000004,
+        "REDUCE_POSITION": 0.09000000000000001,
+        "INCREASE_POSITION": 0.030000000000000002
+      },
+      "p_keep_holding": 0.47
+    },
+    "backtest313c_2844_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.71,
+      "probs": {
+        "HOLD": 0.78,
+        "EXIT": 0.11,
+        "REDUCE_POSITION": 0.07,
+        "INCREASE_POSITION": 0.04
+      },
+      "p_keep_holding": 0.48
+    },
+    "backtest313c_2652_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.39,
+      "probs": {
+        "HOLD": 0.54,
+        "EXIT": 0.34,
+        "REDUCE_POSITION": 0.09,
+        "INCREASE_POSITION": 0.03
+      },
+      "p_keep_holding": 0.46
+    },
+    "backtest313c_2716_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.33,
+      "probs": {
+        "HOLD": 0.41000000000000003,
+        "EXIT": 0.5000000000000001,
+        "REDUCE_POSITION": 0.08000000000000002,
+        "INCREASE_POSITION": 0.010000000000000002
+      },
+      "p_keep_holding": 0.37
+    },
+    "backtest313c_2784_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.97,
+      "probs": {
+        "HOLD": 0.02,
+        "EXIT": 0.98,
+        "REDUCE_POSITION": 0.0,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.22
+    },
+    "backtest313c_2525_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.48,
+      "probs": {
+        "HOLD": 0.61,
+        "EXIT": 0.33,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.43
+    },
+    "backtest313c_3036_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.81,
+      "probs": {
+        "HOLD": 0.14,
+        "EXIT": 0.86,
+        "REDUCE_POSITION": 0.0,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.28
+    },
+    "backtest313c_2970_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.95,
+      "probs": {
+        "HOLD": 0.03,
+        "EXIT": 0.96,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.24
+    },
+    "backtest313c_3098_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.57,
+      "probs": {
+        "HOLD": 0.68,
+        "EXIT": 0.19,
+        "REDUCE_POSITION": 0.09,
+        "INCREASE_POSITION": 0.04
+      },
+      "p_keep_holding": 0.46
+    },
+    "backtest313c_3547_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.57,
+      "probs": {
+        "HOLD": 0.68,
+        "EXIT": 0.24,
+        "REDUCE_POSITION": 0.06,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.39
+    },
+    "backtest313c_3419_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.93,
+      "probs": {
+        "HOLD": 0.04,
+        "EXIT": 0.95,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.22
+    },
+    "backtest313c_3163_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.81,
+      "probs": {
+        "HOLD": 0.13,
+        "EXIT": 0.86,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.25
+    },
+    "backtest313c_3486_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.64,
+      "probs": {
+        "HOLD": 0.73,
+        "EXIT": 0.19,
+        "REDUCE_POSITION": 0.06,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.5
+    },
+    "backtest313c_3352_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.48,
+      "probs": {
+        "HOLD": 0.32,
+        "EXIT": 0.61,
+        "REDUCE_POSITION": 0.06,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.35
+    },
+    "backtest313c_3231_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.57,
+      "probs": {
+        "HOLD": 0.3,
+        "EXIT": 0.68,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.24
+    },
+    "backtest313c_3289_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.52,
+      "probs": {
+        "HOLD": 0.28,
+        "EXIT": 0.64,
+        "REDUCE_POSITION": 0.07,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.35
+    },
+    "backtest313c_3674_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.36,
+      "probs": {
+        "HOLD": 0.37,
+        "EXIT": 0.52,
+        "REDUCE_POSITION": 0.09,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.34
+    },
+    "backtest313c_3803_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.49,
+      "probs": {
+        "HOLD": 0.62,
+        "EXIT": 0.28,
+        "REDUCE_POSITION": 0.07,
+        "INCREASE_POSITION": 0.03
+      },
+      "p_keep_holding": 0.46
+    },
+    "backtest313c_3610_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.37,
+      "probs": {
+        "HOLD": 0.41,
+        "EXIT": 0.53,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.34
+    },
+    "backtest313c_3738_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.49,
+      "probs": {
+        "HOLD": 0.62,
+        "EXIT": 0.27,
+        "REDUCE_POSITION": 0.08,
+        "INCREASE_POSITION": 0.03
+      },
+      "p_keep_holding": 0.37
+    },
+    "backtest313c_3999_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.28,
+      "probs": {
+        "HOLD": 0.46,
+        "EXIT": 0.46,
+        "REDUCE_POSITION": 0.07,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.37
+    },
+    "backtest313c_3867_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.61,
+      "probs": {
+        "HOLD": 0.28,
+        "EXIT": 0.71,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.33
+    },
+    "backtest313c_3931_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.53,
+      "probs": {
+        "HOLD": 0.28,
+        "EXIT": 0.65,
+        "REDUCE_POSITION": 0.06,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.42
+    },
+    "backtest313c_4454_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.33,
+      "probs": {
+        "HOLD": 0.43,
+        "EXIT": 0.5,
+        "REDUCE_POSITION": 0.06,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.37
+    },
+    "backtest313c_4387_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.47,
+      "probs": {
+        "HOLD": 0.6000000000000001,
+        "EXIT": 0.30000000000000004,
+        "REDUCE_POSITION": 0.08000000000000002,
+        "INCREASE_POSITION": 0.020000000000000004
+      },
+      "p_keep_holding": 0.44
+    },
+    "backtest313c_4133_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.43,
+      "probs": {
+        "HOLD": 0.38,
+        "EXIT": 0.57,
+        "REDUCE_POSITION": 0.04,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.33
+    },
+    "backtest313c_4197_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.33,
+      "probs": {
+        "HOLD": 0.5,
+        "EXIT": 0.35,
+        "REDUCE_POSITION": 0.13,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.37
+    },
+    "backtest313c_4265_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.8,
+      "probs": {
+        "HOLD": 0.14,
+        "EXIT": 0.85,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.3
+    },
+    "backtest313c_4586_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.39,
+      "probs": {
+        "HOLD": 0.39,
+        "EXIT": 0.54,
+        "REDUCE_POSITION": 0.06,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.37
+    },
+    "backtest313c_4068_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.67,
+      "probs": {
+        "HOLD": 0.75,
+        "EXIT": 0.12,
+        "REDUCE_POSITION": 0.07,
+        "INCREASE_POSITION": 0.06
+      },
+      "p_keep_holding": 0.45
+    },
+    "backtest313c_4325_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.87,
+      "probs": {
+        "HOLD": 0.09,
+        "EXIT": 0.9,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.26
+    },
+    "backtest313c_4517_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.55,
+      "probs": {
+        "HOLD": 0.27,
+        "EXIT": 0.66,
+        "REDUCE_POSITION": 0.06,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.43
+    },
+    "backtest313c_4969_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.85,
+      "probs": {
+        "HOLD": 0.11,
+        "EXIT": 0.89,
+        "REDUCE_POSITION": 0.0,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.27
+    },
+    "backtest313c_4899_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.84,
+      "probs": {
+        "HOLD": 0.1,
+        "EXIT": 0.88,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.23
+    },
+    "backtest313c_4774_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.49,
+      "probs": {
+        "HOLD": 0.62,
+        "EXIT": 0.3,
+        "REDUCE_POSITION": 0.06,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.45
+    },
+    "backtest313c_4649_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.77,
+      "probs": {
+        "HOLD": 0.16,
+        "EXIT": 0.83,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.26
+    },
+    "backtest313c_4708_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.92,
+      "probs": {
+        "HOLD": 0.05,
+        "EXIT": 0.94,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.26
+    },
+    "backtest313c_5154_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.68,
+      "probs": {
+        "HOLD": 0.76,
+        "EXIT": 0.14,
+        "REDUCE_POSITION": 0.06,
+        "INCREASE_POSITION": 0.04
+      },
+      "p_keep_holding": 0.48
+    },
+    "backtest313c_5344_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.75,
+      "probs": {
+        "HOLD": 0.18,
+        "EXIT": 0.81,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.35
+    },
+    "backtest313c_5094_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.84,
+      "probs": {
+        "HOLD": 0.11,
+        "EXIT": 0.88,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.24
+    },
+    "backtest313c_5025_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.32,
+      "probs": {
+        "HOLD": 0.49000000000000005,
+        "EXIT": 0.41000000000000003,
+        "REDUCE_POSITION": 0.09000000000000001,
+        "INCREASE_POSITION": 0.010000000000000002
+      },
+      "p_keep_holding": 0.45
+    },
+    "backtest313c_5281_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.75,
+      "probs": {
+        "HOLD": 0.81,
+        "EXIT": 0.11,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.03
+      },
+      "p_keep_holding": 0.51
+    },
+    "backtest313c_5217_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.97,
+      "probs": {
+        "HOLD": 0.02,
+        "EXIT": 0.98,
+        "REDUCE_POSITION": 0.0,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.25
+    },
+    "backtest313c_4835_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.79,
+      "probs": {
+        "HOLD": 0.84,
+        "EXIT": 0.09,
+        "REDUCE_POSITION": 0.04,
+        "INCREASE_POSITION": 0.03
+      },
+      "p_keep_holding": 0.49
+    },
+    "backtest313c_5470_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.72,
+      "probs": {
+        "HOLD": 0.2,
+        "EXIT": 0.79,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.28
+    },
+    "backtest313c_5547_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.75,
+      "probs": {
+        "HOLD": 0.19,
+        "EXIT": 0.81,
+        "REDUCE_POSITION": 0.0,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.28
+    },
+    "backtest313c_5409_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.73,
+      "probs": {
+        "HOLD": 0.19,
+        "EXIT": 0.8,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.27
+    },
+    "backtest313c_5604_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.71,
+      "probs": {
+        "HOLD": 0.78,
+        "EXIT": 0.13,
+        "REDUCE_POSITION": 0.06,
+        "INCREASE_POSITION": 0.03
+      },
+      "p_keep_holding": 0.47
+    },
+    "backtest313c_5984_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.81,
+      "probs": {
+        "HOLD": 0.13,
+        "EXIT": 0.86,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.3
+    },
+    "backtest313c_5921_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.52,
+      "probs": {
+        "HOLD": 0.64,
+        "EXIT": 0.25,
+        "REDUCE_POSITION": 0.08,
+        "INCREASE_POSITION": 0.03
+      },
+      "p_keep_holding": 0.47
+    },
+    "backtest313c_5790_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.77,
+      "probs": {
+        "HOLD": 0.16,
+        "EXIT": 0.83,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.28
+    },
+    "backtest313c_5731_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.4,
+      "probs": {
+        "HOLD": 0.55,
+        "EXIT": 0.35,
+        "REDUCE_POSITION": 0.08,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.37
+    },
+    "backtest313c_5854_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.73,
+      "probs": {
+        "HOLD": 0.8,
+        "EXIT": 0.1,
+        "REDUCE_POSITION": 0.06,
+        "INCREASE_POSITION": 0.04
+      },
+      "p_keep_holding": 0.47
+    },
+    "backtest313c_6300_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.8,
+      "probs": {
+        "HOLD": 0.14,
+        "EXIT": 0.85,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.28
+    },
+    "backtest313c_6364_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.67,
+      "probs": {
+        "HOLD": 0.75,
+        "EXIT": 0.18,
+        "REDUCE_POSITION": 0.06,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.45
+    },
+    "backtest313c_6173_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.71,
+      "probs": {
+        "HOLD": 0.21,
+        "EXIT": 0.78,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.27
+    },
+    "backtest313c_6045_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.37,
+      "probs": {
+        "HOLD": 0.53,
+        "EXIT": 0.43,
+        "REDUCE_POSITION": 0.03,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.41
+    },
+    "backtest313c_6237_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.91,
+      "probs": {
+        "HOLD": 0.06,
+        "EXIT": 0.93,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.23
+    },
+    "backtest313c_6433_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.25,
+      "probs": {
+        "HOLD": 0.44,
+        "EXIT": 0.43,
+        "REDUCE_POSITION": 0.11,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.34
+    },
+    "backtest313c_6620_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.83,
+      "probs": {
+        "HOLD": 0.12,
+        "EXIT": 0.87,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.25
+    },
+    "backtest313c_6558_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.49,
+      "probs": {
+        "HOLD": 0.62,
+        "EXIT": 0.28,
+        "REDUCE_POSITION": 0.08,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.46
+    },
+    "backtest313c_6492_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.33,
+      "probs": {
+        "HOLD": 0.5,
+        "EXIT": 0.45,
+        "REDUCE_POSITION": 0.04,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.43
+    },
+    "backtest313c_6682_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.61,
+      "probs": {
+        "HOLD": 0.28,
+        "EXIT": 0.71,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.33
+    },
+    "backtest313c_6811_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.81,
+      "probs": {
+        "HOLD": 0.13,
+        "EXIT": 0.86,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.27
+    },
+    "backtest313c_6934_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.75,
+      "probs": {
+        "HOLD": 0.18,
+        "EXIT": 0.81,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.33
+    },
+    "backtest313c_6881_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.4,
+      "probs": {
+        "HOLD": 0.4,
+        "EXIT": 0.55,
+        "REDUCE_POSITION": 0.04,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.42
+    },
+    "backtest313c_6747_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.61,
+      "probs": {
+        "HOLD": 0.25,
+        "EXIT": 0.71,
+        "REDUCE_POSITION": 0.03,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.39
+    },
+    "backtest313c_7002_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.88,
+      "probs": {
+        "HOLD": 0.08,
+        "EXIT": 0.91,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.23
+    },
+    "backtest313c_7191_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.48,
+      "probs": {
+        "HOLD": 0.61,
+        "EXIT": 0.24,
+        "REDUCE_POSITION": 0.1,
+        "INCREASE_POSITION": 0.05
+      },
+      "p_keep_holding": 0.44
+    },
+    "backtest313c_7061_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.61,
+      "probs": {
+        "HOLD": 0.71,
+        "EXIT": 0.2,
+        "REDUCE_POSITION": 0.07,
+        "INCREASE_POSITION": 0.02
+      },
+      "p_keep_holding": 0.46
+    },
+    "backtest313c_7132_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.31,
+      "probs": {
+        "HOLD": 0.43000000000000005,
+        "EXIT": 0.48000000000000004,
+        "REDUCE_POSITION": 0.08000000000000002,
+        "INCREASE_POSITION": 0.010000000000000002
+      },
+      "p_keep_holding": 0.35
+    },
+    "backtest313c_7259_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.71,
+      "probs": {
+        "HOLD": 0.2,
+        "EXIT": 0.78,
+        "REDUCE_POSITION": 0.02,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.33
+    },
+    "backtest313c_7319_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.29,
+      "probs": {
+        "HOLD": 0.47,
+        "EXIT": 0.46,
+        "REDUCE_POSITION": 0.06,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.35
+    },
+    "backtest313c_7448_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.68,
+      "probs": {
+        "HOLD": 0.23,
+        "EXIT": 0.76,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.32
+    },
+    "backtest313c_7509_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "HOLD",
+      "confidence": 0.61,
+      "probs": {
+        "HOLD": 0.71,
+        "EXIT": 0.19,
+        "REDUCE_POSITION": 0.07,
+        "INCREASE_POSITION": 0.03
+      },
+      "p_keep_holding": 0.47
+    },
+    "backtest313c_7388_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.73,
+      "probs": {
+        "HOLD": 0.17,
+        "EXIT": 0.8,
+        "REDUCE_POSITION": 0.03,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.32
+    },
+    "backtest313c_7579_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.87,
+      "probs": {
+        "HOLD": 0.09,
+        "EXIT": 0.9,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.28
+    },
+    "backtest313c_7639_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.81,
+      "probs": {
+        "HOLD": 0.12,
+        "EXIT": 0.86,
+        "REDUCE_POSITION": 0.02,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.37
+    },
+    "backtest313c_5665_cp_70": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.47,
+      "probs": {
+        "HOLD": 0.34,
+        "EXIT": 0.6,
+        "REDUCE_POSITION": 0.05,
+        "INCREASE_POSITION": 0.01
+      },
+      "p_keep_holding": 0.34
+    },
+    "backtest313c_6109_cp_35": {
+      "teacher_model": "jev-1.14.0",
+      "choice": "EXIT",
+      "confidence": 0.61,
+      "probs": {
+        "HOLD": 0.28,
+        "EXIT": 0.71,
+        "REDUCE_POSITION": 0.01,
+        "INCREASE_POSITION": 0.0
+      },
+      "p_keep_holding": 0.28
+    }
+  },
+  "teacher_model": "jev-1.14.0"
+}

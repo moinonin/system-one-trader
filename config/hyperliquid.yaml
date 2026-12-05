@@ -1,0 +1,32 @@
+# Hyperliquid profile. Activate with SYSTEM1_ENVIRONMENT=hyperliquid
+# (this overlays config/default.yaml — any key omitted here is inherited).
+#
+# Credential model (ccxt hyperliquid): the EVM wallet signs every request,
+# so wallet_address + private_key replace the apiKey/apiSecret pair.
+# Secrets belong in environment variables, not in committed YAML:
+#   export SYSTEM1_EXCHANGE__WALLET_ADDRESS=0x...
+#   export SYSTEM1_EXCHANGE__PRIVATE_KEY=***
+# (wallet_address/private_key below accept the values too, for local-only
+# configs kept out of git.)
+exchange:
+  name: hyperliquid
+  market_type: linear
+  # Mainnet feed. Set true for Hyperliquid testnet (api.hyperliquid-testnet.xyz)
+  # — testnet needs its own wallet/private key funded with testnet USDC.
+  testnet: false
+  # Master wallet (or API/agent wallet) address, e.g. 0x0000...0000.
+  wallet_address: ""
+  # Private key of the signing wallet. NEVER commit the real value.
+  private_key: ""
+  ccxt_config:
+    options:
+      # Vault trading: the agent wallet signs, the vault holds the position.
+      # The UI copies the address as "HL:0x..." — both it and the bare 0x form
+      # are accepted (the prefix is stripped before signing):
+      # vaultAddress: "0x719b83d75c2d3823317cd7c77727dcffc8884dfa"
+    enableRateLimit: true
+    # Optional: throttle between requests in MILLISECONDS (ccxt semantic).
+    # ccxt hyperliquid defaults to 50 (= 20 req/s, its public limit). Larger
+    # values slow every call — 500 turns the market-metadata burst of
+    # load_markets() into minutes. Only set it if you must share the IP budget:
+    # rateLimit: 50

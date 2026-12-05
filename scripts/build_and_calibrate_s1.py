@@ -4,10 +4,13 @@ chronological calibration, and holdout benchmark for `trader-s1`.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
+import platform
 import re
 import sqlite3
+import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -75,6 +78,123 @@ def _pair_to_symbol(pair: str) -> str:
     return base_quote.replace("/", "").upper()
 
 
+def _sha256_file(path: Path) -> str | None:
+    try:
+        digest = hashlib.sha256()
+        with path.open("rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                digest.update(chunk)
+        return digest.hexdigest()
+    except OSError:
+        return None
+
+
+def _rel_to_repo(path: Path) -> str:
+    try:
+        return str(Path(path).resolve().relative_to(REPO_ROOT))
+    except ValueError:
+        return str(path)
+
+
+def _rows_checksum(rows: list[dict[str, Any]]) -> str:
+    """Deterministic digest of a dataset row list (ids, labels, targets, features)."""
+    h = hashlib.sha256()
+    for r in rows:
+        payload = {k: v for k, v in r.items() if k != "x"}
+        h.update(json.dumps(payload, sort_keys=True, default=str).encode())
+        h.update(np.asarray(r["x"], dtype=np.float64).tobytes())
+    return h.hexdigest()
+
+
+def _git_sha() -> str | None:
+    """HEAD sha, suffixed '-dirty' when the worktree has uncommitted changes."""
+    try:
+        sha = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=REPO_ROOT, capture_output=True, text=True, timeout=10,
+        )
+        if sha.returncode != 0:
+            return None
+        head = sha.stdout.strip()
+        dirty = subprocess.run(
+            ["git", "status", "--porcelain"],
+            cwd=REPO_ROOT, capture_output=True, text=True, timeout=10,
+        )
+        return head + ("-dirty" if dirty.returncode == 0 and dirty.stdout.strip() else "")
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+
+
+def build_provenance(
+    *,
+    db_specs: list[dict[str, Any]],
+    cache_path: Path,
+    candles_map: dict[str, list[list[float]]],
+    entry_rows: list[dict[str, Any]],
+    pos_rows: list[dict[str, Any]],
+    jev_cache_path: Path,
+    jev_stats: dict[str, Any],
+    tf_override: int | None,
+    entry_label_mode: str,
+    tp_barrier: float,
+    sl_barrier: float,
+    physics_path: Path,
+    physics_bias: float,
+    use_teacher: bool,
+) -> dict[str, Any]:
+    """Everything needed to reproduce (or audit) this exact artifact."""
+    import sklearn
+
+    resolved_physics = Path(
+        os.environ.get("TRADER_S1_PHYSICS_CONFIG") or (REPO_ROOT / "config" / "physics.yaml")
+    )
+    return {
+        "built_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "git_sha": _git_sha(),
+        "python_version": platform.python_version(),
+        "libraries": {"numpy": np.__version__, "sklearn": sklearn.__version__},
+        "timeframe": tf_override,
+        "round_trip_fee": ROUND_TRIP_FEE,
+        "corpus": [
+            {
+                "exchange": spec["exchange"],
+                "strategy": spec["strategy"],
+                "path": _rel_to_repo(spec["path"]),
+                "sha256": _sha256_file(Path(spec["path"])),
+            }
+            for spec in db_specs
+        ],
+        "ohlcv_cache": {
+            "path": _rel_to_repo(cache_path),
+            "sha256": _sha256_file(cache_path),
+            "keys": len(candles_map),
+            "bars": int(sum(len(v) for v in candles_map.values())),
+        },
+        "jev_cache": {
+            "path": _rel_to_repo(jev_cache_path),
+            "sha256": _sha256_file(jev_cache_path),
+            "teacher_model": jev_stats.get("teacher_model"),
+            "entry_labels": jev_stats.get("jev_entry_labeled"),
+            "position_labels": jev_stats.get("jev_position_labeled"),
+        },
+        "dataset": {
+            "entry_rows": len(entry_rows),
+            "position_rows": len(pos_rows),
+            "entry_rows_sha256": _rows_checksum(entry_rows),
+            "position_rows_sha256": _rows_checksum(pos_rows),
+            "entry_label_mode": entry_label_mode,
+            "tp_barrier": tp_barrier,
+            "sl_barrier": sl_barrier,
+        },
+        "physics": {
+            "path": _rel_to_repo(resolved_physics),
+            "sha256": _sha256_file(resolved_physics),
+            "directional_logit_bias": float(physics_bias),
+        },
+        "teacher_enabled": use_teacher,
+    }
+
+
 # The calibration corpus is restricted to the two strategies that produced the
 # *actual* 1m trades.  Both databases contain many unrelated strategies and
 # timeframes; using everything silently mixed 15m swing trades into the 1m
@@ -110,6 +230,33 @@ CORPUS_DB_SPECS: list[dict[str, Any]] = [
         # (config/default.yaml paper.taker_fee). Counterfactual ledger.
         "exchange": "backtest313f55",
         "path": REPO_ROOT / "data" / "ledgers" / "backtest313_trailing_fee55.sqlite",
+        "strategy": "Strategy313rl",
+    },
+    {
+        # Second Strategy313rl backtest export (2021-01 -> 2026-08, same 7
+        # Binance USDT perps, 15m), recorded natively at the LIVE cost
+        # 5.5 bps/side -- no fee counterfactual needed. ALL exit reasons kept:
+        # the strategy brackets every trade on the opposite signal (tight
+        # loss-lock stop reported as trailing_stop_loss vs a profit-gated
+        # take-profit reported as long/short-signal-on), so the trailing-only
+        # subset is the losing leg alone (21% WR, net -15.7k) and is not a
+        # usable calibration corpus. A trailing-only ledger of the same export
+        # exists at backtest313b_trailing.sqlite for the legacy convention.
+        "exchange": "backtest313b",
+        "path": REPO_ROOT / "data" / "ledgers" / "backtest313b_full.sqlite",
+        "strategy": "Strategy313rl",
+    },
+    {
+        # Third Strategy313rl export (2021-01 -> 2026-08, re-optimized signals,
+        # 7755 trades -- 3x denser), recorded natively at the LIVE cost 5.5
+        # bps/side. ALL exit reasons kept (same bracket structure: the
+        # trailing_stop_loss leg is the loss-lock side, long/short-signal-on
+        # the profit-gated take-profit). Its OHLCV windows use the paginated
+        # fetch (MAX_WINDOW_BARS); the pre-pagination 313b caches were moved
+        # aside (ohlcv_cache_strategy313rl*_archived.json) so the trade-id
+        # suffix fallback cannot serve stale windows to this corpus.
+        "exchange": "backtest313c",
+        "path": REPO_ROOT / "data" / "ledgers" / "backtest313c_full.sqlite",
         "strategy": "Strategy313rl",
     },
 ]
@@ -256,6 +403,83 @@ def load_sqlite_corpus(
     return trades, pairlocks
 
 
+def _fetch_klines_page(
+    exchange: str,
+    symbol: str,
+    tf_mins: int,
+    start_ms: int,
+    end_ms: int,
+) -> list[list[float]]:
+    """One kline request (≤200 bars) with rate-limit backoff. Ascending bars."""
+    interval_str = f"{tf_mins}m"
+    # Kline endpoints rate-limit per IP (Binance fapi 429/418). Burst fetches
+    # without backoff silently drop windows (the caller only keeps non-empty
+    # results), so retry 429/418 with the server's Retry-After and exponential
+    # fallback waits before giving up on a window.
+    for attempt in range(4):
+        try:
+            with httpx.Client(timeout=12.0) as client:
+                if exchange == "bybit":
+                    r = client.get(
+                        "https://api.bybit.com/v5/market/kline",
+                        params={
+                            "category": "linear",
+                            "symbol": symbol,
+                            "interval": str(tf_mins),
+                            "start": start_ms,
+                            "end": end_ms,
+                            "limit": 200,
+                        },
+                    )
+                    if r.status_code == 200:
+                        lst = (r.json().get("result") or {}).get("list") or []
+                        # Bybit returns newest-first: [startTime, open, high, low, close, volume, turnover]
+                        rows = [
+                            [float(x[0]), float(x[1]), float(x[2]), float(x[3]), float(x[4]), float(x[5])]
+                            for x in reversed(lst)
+                        ]
+                        if rows:
+                            return rows
+                # Binance futures (also fallback if symbol missing on bybit)
+                r = client.get(
+                    "https://fapi.binance.com/fapi/v1/klines",
+                    params={
+                        "symbol": symbol,
+                        "interval": interval_str,
+                        "startTime": start_ms,
+                        "endTime": end_ms,
+                        "limit": 200,
+                    },
+                )
+                if r.status_code == 200:
+                    return [
+                        [float(x[0]), float(x[1]), float(x[2]), float(x[3]), float(x[4]), float(x[5])]
+                        for x in r.json()
+                    ]
+                if r.status_code in (418, 429):
+                    try:
+                        retry_after = float(r.headers.get("Retry-After") or 0.0)
+                    except (TypeError, ValueError):
+                        retry_after = 0.0
+                    time.sleep(max(retry_after, min(60.0, 5.0 * (2 ** attempt))))
+                    continue
+                if 400 <= r.status_code < 500:
+                    break  # permanent client error (e.g. unknown symbol)
+                time.sleep(2.0 * (attempt + 1))
+        except Exception:
+            time.sleep(2.0 * (attempt + 1))
+    return []
+
+
+# Post-entry horizon bound for candle windows, paginated in 200-bar pages.
+# The previous hard cap (140 post-entry bars) silently truncated long-held
+# trades: 94-96% of the 1m dry-run trades (median hold ~23h) and 57% of the
+# 15m backtest corpus exceeded it, leaving the position head ZERO training
+# states beyond ~2.3h at 1m. 2000 bars ≈ 33h at 1m / 20 days at 15m; raise
+# if live holds exceed that (each +2000 bars ≈ 10 extra requests per trade).
+MAX_WINDOW_BARS = 2000
+
+
 def _fetch_klines_one(
     exchange: str,
     symbol: str,
@@ -263,49 +487,21 @@ def _fetch_klines_one(
     start_ms: int,
     end_ms: int,
 ) -> list[list[float]]:
-    interval_str = f"{tf_mins}m"
-    try:
-        with httpx.Client(timeout=12.0) as client:
-            if exchange == "bybit":
-                r = client.get(
-                    "https://api.bybit.com/v5/market/kline",
-                    params={
-                        "category": "linear",
-                        "symbol": symbol,
-                        "interval": str(tf_mins),
-                        "start": start_ms,
-                        "end": end_ms,
-                        "limit": 200,
-                    },
-                )
-                if r.status_code == 200:
-                    lst = (r.json().get("result") or {}).get("list") or []
-                    # Bybit returns newest-first: [startTime, open, high, low, close, volume, turnover]
-                    rows = [
-                        [float(x[0]), float(x[1]), float(x[2]), float(x[3]), float(x[4]), float(x[5])]
-                        for x in reversed(lst)
-                    ]
-                    if rows:
-                        return rows
-            # Binance futures (also fallback if symbol missing on bybit)
-            r = client.get(
-                "https://fapi.binance.com/fapi/v1/klines",
-                params={
-                    "symbol": symbol,
-                    "interval": interval_str,
-                    "startTime": start_ms,
-                    "endTime": end_ms,
-                    "limit": 200,
-                },
-            )
-            if r.status_code == 200:
-                return [
-                    [float(x[0]), float(x[1]), float(x[2]), float(x[3]), float(x[4]), float(x[5])]
-                    for x in r.json()
-                ]
-    except Exception:
-        pass
-    return []
+    """All candles in [start_ms, end_ms], paginating 200-bar requests."""
+    bars: list[list[float]] = []
+    cursor = start_ms
+    while cursor < end_ms and len(bars) < MAX_WINDOW_BARS:
+        page = _fetch_klines_page(exchange, symbol, tf_mins, cursor, end_ms)
+        if not page:
+            break
+        bars.extend(page)
+        if len(page) < 200:
+            break  # range exhausted (server returned fewer than the limit)
+        next_cursor = int(page[-1][0]) + 1
+        if next_cursor <= cursor:
+            break  # defensive: non-advancing cursor
+        cursor = next_cursor
+    return bars[:MAX_WINDOW_BARS]
 
 
 def fetch_or_load_candles(
@@ -313,12 +509,12 @@ def fetch_or_load_candles(
     cache_path: Path,
     tf_override: int | None = None,
 ) -> dict[str, list[list[float]]]:
+    resolved: dict[str, list[list[float]]] = {}
     if cache_path.exists():
         cached = json.loads(cache_path.read_text())
         # Resolve corpus uids against the cache. Uids embed the corpus label
         # ("backtest313_12"); the same underlying trades may be relabelled
         # ("backtest313f5_12"), so fall back to matching the trade-id suffix.
-        resolved: dict[str, list[list[float]]] = {}
         suffix_index: dict[str, str] = {}
         for key, window in cached.items():
             _, _, tail = key.partition("_")
@@ -340,19 +536,28 @@ def fetch_or_load_candles(
             return resolved
 
     print(f"[ohlcv] Fetching historical {tf_override or 'native'}m candle windows for {len(trades)} trades...")
-    out: dict[str, list[list[float]]] = {}
+    # Seed with windows already resolved from the cache and fetch only the
+    # missing ones, then write the MERGED dict back. Overwriting the file with
+    # only this run's successes destroyed prior partial progress (a later run
+    # that tripped rate limits re-wiped a 63%-complete cache to {}).
+    out: dict[str, list[list[float]]] = dict(resolved)
+    todo = [tr for tr in trades if tr["uid"] not in out]
+    if not todo:
+        return out
 
     def _job(tr: dict[str, Any]) -> tuple[str, list[list[float]]]:
         tf = tf_override if tf_override is not None else tr["timeframe"]
         bar_ms = tf * 60_000
         start_ms = tr["open_ms"] - 45 * bar_ms
-        # Cap post-entry fetch to 140 bars so 200-bar limit always includes the 45 pre-entry bars
-        end_ms = min(tr["close_ms"] + 6 * bar_ms, tr["open_ms"] + 140 * bar_ms)
+        # Full post-entry horizon, paginated (see MAX_WINDOW_BARS): the old
+        # 140-bar single-request cap left position-checkpoint states blind
+        # beyond ~2.3h at 1m / 35h at 15m on long-held trades.
+        end_ms = tr["close_ms"] + 6 * bar_ms
         kl = _fetch_klines_one(tr["exchange"], tr["symbol"], tf, start_ms, end_ms)
         return tr["uid"], kl
 
-    with ThreadPoolExecutor(max_workers=16) as pool:
-        futs = [pool.submit(_job, tr) for tr in trades]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futs = [pool.submit(_job, tr) for tr in todo]
         for f in as_completed(futs):
             uid, kl = f.result()
             if len(kl) >= 10:
@@ -919,9 +1124,10 @@ def main() -> None:
         f"(tf={args.timeframe}, timeframes={tf_counts})"
     )
 
+    ohlcv_cache_path = REPO_ROOT / "data" / f"ohlcv_cache_{cache_suffix}.json"
     candles_map = fetch_or_load_candles(
         trades,
-        REPO_ROOT / "data" / f"ohlcv_cache_{cache_suffix}.json",
+        ohlcv_cache_path,
         tf_override=tf_override,
     )
     entry_rows, pos_rows = build_datasets(
@@ -935,10 +1141,11 @@ def main() -> None:
     )
     print(f"[dataset] Built {len(entry_rows)} point-in-time Entry rows & {len(pos_rows)} Position rows")
 
+    jev_cache_path = REPO_ROOT / "data" / "distill" / f"jev_cache_{cache_suffix}.json"
     soft_e, soft_p, jev_stats = distill_with_jev(
         entry_rows,
         pos_rows,
-        REPO_ROOT / "data" / "distill" / f"jev_cache_{cache_suffix}.json",
+        jev_cache_path,
         use_teacher=not args.no_teacher,
     )
 
@@ -1103,6 +1310,29 @@ def main() -> None:
         "holdout_policy": "dominant_directional_side",
         "holdout_round_trip_cost": ROUND_TRIP_FEE,
         "elapsed_sec": round(time.perf_counter() - t_start, 2),
+        # Manifest provenance: exact training inputs (ledger/cache/label
+        # checksums, dataset digests, code state) so an artifact can be
+        # audited or reproduced. Flows into manifest metadata -> registry
+        # metrics via read_manifest.
+        "provenance": build_provenance(
+            db_specs=db_specs,
+            cache_path=ohlcv_cache_path,
+            candles_map=candles_map,
+            entry_rows=entry_rows,
+            pos_rows=pos_rows,
+            jev_cache_path=jev_cache_path,
+            jev_stats=jev_stats,
+            tf_override=tf_override,
+            entry_label_mode=args.entry_label,
+            tp_barrier=args.tp_barrier,
+            sl_barrier=args.sl_barrier,
+            physics_path=Path(
+                os.environ.get("TRADER_S1_PHYSICS_CONFIG")
+                or (REPO_ROOT / "config" / "physics.yaml")
+            ),
+            physics_bias=float(cfg.entry_directional_logit_bias),
+            use_teacher=not args.no_teacher,
+        ),
     }
     model.metadata = holdout_report
     out_dir = model.save(out_path)

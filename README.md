@@ -58,16 +58,51 @@ any order exists.
 ## Configuration
 
 **Precedence:** environment variables (`SYSTEM1_*`, `__` nests) → profile YAML
-(`config/development|production.yaml`) → `config/default.yaml` → code defaults.
-Physics/SL/TP/Kelly overrides live in `config/physics.yaml` and **hot-reload on
-file change** (no restart).
+(`config/development|production|hyperliquid.yaml`) → `config/default.yaml` →
+code defaults. Physics/SL/TP/Kelly overrides live in `config/physics.yaml` and
+**hot-reload on file change** (no restart).
 
 | File | Purpose |
 | --- | --- |
 | `config/default.yaml` | Everything: trading universe, stakes, risk limits, paper economics, DB path |
 | `config/physics.yaml` | Runtime-tunable first-principles SL/TP/Kelly + entry gates (hot-reloaded) |
 | `config/development.yaml` / `production.yaml` | Profile overlays on top of `default.yaml` |
-| `.env` | Secrets only (`SYSTEM1_EXCHANGE__API_KEY`, `SYSTEM1_EXCHANGE__API_SECRET`, `TYPESAFE_API_KEY`) — never committed |
+| `config/hyperliquid.yaml` | Hyperliquid profile (wallet credentials, vault routing) — activate with `SYSTEM1_ENVIRONMENT=hyperliquid` |
+| `.env` | Secrets only (`SYSTEM1_EXCHANGE__API_KEY`, `SYSTEM1_EXCHANGE__API_SECRET`, `SYSTEM1_EXCHANGE__WALLET_ADDRESS`, `SYSTEM1_EXCHANGE__PRIVATE_KEY`, `TYPESAFE_API_KEY`) — never committed |
+
+### Exchange connections
+
+Bybit is the default (`exchange.name: bybit`, `apiKey`/`apiSecret` from env).
+Hyperliquid is supported as a profile — it does not use API keys at all: ccxt
+signs every request with an EVM wallet, so the credential pair is
+`wallet_address` + `private_key`, and vault trading routes through
+`ccxt_config.options.vaultAddress`:
+
+```yaml
+exchange:
+  name: hyperliquid
+  testnet: false
+  wallet_address: ""    # or SYSTEM1_EXCHANGE__WALLET_ADDRESS
+  private_key: ""       # or SYSTEM1_EXCHANGE__PRIVATE_KEY — never commit it
+  ccxt_config:
+    options:
+      # Vault trading: the vault's EVM address (0x...). The UI copies it as
+      # "HL:0x..." — that prefix is accepted and stripped before signing.
+      vaultAddress: "0x0000000000000000000000000000000000000000"
+    enableRateLimit: true
+    # rateLimit is ccxt's pause between requests in MILLISECONDS; the ccxt
+    # hyperliquid default (50 = 20 req/s) is right — large values slow
+    # every call (market metadata loading turns into minutes).
+```
+
+```bash
+SYSTEM1_ENVIRONMENT=hyperliquid make trade-start
+```
+
+Freqtrade-style camelCase keys (`walletAddress`, `privatekey`) are accepted as
+aliases. Hyperliquid perps are USDC-margined, so the default `BTC/USDC:USDC`
+symbol universe carries over; the order validator rejects any configured
+market the venue does not list.
 
 **Key knobs (as currently configured):**
 

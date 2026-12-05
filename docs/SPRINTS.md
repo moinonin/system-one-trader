@@ -105,7 +105,7 @@ Package layout (created progressively across sprints):
 src/system1/
 |-- cli/            # typer app + one module per command group
 |-- core/           # events, enums, types, exceptions, settings, logging
-|-- exchange/       # base.py (adapter ABC), bybit.py, websocket.py, ccxt_client.py, reconciler.py
+|-- exchange/       # base.py (adapter ABC), bybit.py, hyperliquid.py, factory.py, websocket.py, ccxt_client.py, reconciler.py
 |-- market_data/    # downloader.py, streams.py, candles.py, resampling.py, storage.py
 |-- features/       # builder.py, schema.py, validation.py, historical.py
 |-- models/         # base.py (protocol), system1.py, inference.py, registry.py, artifacts.py, trader_s1_adapter.py

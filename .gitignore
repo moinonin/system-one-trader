@@ -18,10 +18,19 @@ data/market/
 data/ledgers/
 # Derived comparison reports + generated physics overrides (regenerated per run)
 data/model_comparison*.json
-data/physics_bias0.yaml
+data/physics_bias0*.yaml
+# Calibration run logs
+data/*.log
 # Experimental calibration artifacts (superseded by each re-export; regenerate
-# with scripts/build_and_calibrate_s1.py — see skill references/calibration.md)
-models/trader_s1_trailing_*/
+# with scripts/build_and_calibrate_s1.py — see skill references/calibration.md).
+# Retired artifacts live in data/archives/models/ (ignored via data/archives/).
+# All generated artifacts stay untracked; only the three SHIPPED models below
+# (trader_s1_15m, trader_s1_1m, trader_s1_v1 — needed by `s1 trade start`)
+# are tracked, so they are re-included explicitly.
+models/trader_s1_*/
+!models/trader_s1_15m/
+!models/trader_s1_1m/
+!models/trader_s1_v1/
 
 # SQLite WAL sidecars for tracked corpus ledgers (recreated on read)
 docs/tradesv3*.sqlite-wal

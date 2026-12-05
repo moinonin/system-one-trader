@@ -7,11 +7,12 @@ never rendered raw.
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 from typing import Any, Literal
 
 import yaml
-from pydantic import BaseModel, Field, SecretStr, model_validator
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REDACTED = "REDACTED"
@@ -25,11 +26,41 @@ class ApplicationSettings(BaseModel):
 
 
 class ExchangeSettings(BaseModel):
+    # populate_by_name lets YAML/env use snake_case while accepting the
+    # camelCase aliases Freqtrade-style configs use (walletAddress/privateKey).
+    model_config = ConfigDict(populate_by_name=True)
+
     name: str = "bybit"
     market_type: Literal["linear", "spot"] = "linear"
     testnet: bool = True
     api_key: SecretStr | None = None
     api_secret: SecretStr | None = None
+    # Hyperliquid signs with an EVM wallet instead of apiKey/secret (ccxt
+    # hyperliquid requiredCredentials: walletAddress + privateKey). Vault
+    # routing is passed through ccxt_config.options.vaultAddress ("HL:<id>").
+    wallet_address: SecretStr | None = Field(
+        default=None,
+        validation_alias=AliasChoices("wallet_address", "walletAddress"),
+    )
+    private_key: SecretStr | None = Field(
+        default=None,
+        validation_alias=AliasChoices("private_key", "privateKey", "privatekey"),
+    )
+    # Raw passthrough merged over the client's built-in ccxt config (deep
+    # merged, values here win): options.vaultAddress, enableRateLimit,
+    # rateLimit, etc. Secrets in here are redacted by redacted_config().
+    ccxt_config: dict[str, Any] = Field(default_factory=dict)
+
+    @property
+    def live_credentials_present(self) -> bool:
+        """Whether the credential pair for the configured exchange is set.
+
+        Hyperliquid (ccxt) signs with walletAddress + privateKey and ignores
+        apiKey/secret; every other exchange uses the apiKey/apiSecret pair.
+        """
+        if self.name.strip().lower() == "hyperliquid":
+            return bool(self.wallet_address and self.private_key)
+        return bool(self.api_key and self.api_secret)
 
 
 class TradingSettings(BaseModel):
@@ -197,11 +228,30 @@ def load_settings(profile: str | None = None) -> Settings:
     return Settings(**payload)
 
 
+# Keys inside exchange.ccxt_config whose values must never survive a config
+# dump (matched case-insensitively after stripping non-alphanumerics).
+_CCXT_SECRET_KEY_RE = re.compile(
+    r"^(apikey|apisecret|privatekey|private_?key|secret|key|password|token|mnemonic|seed)$"
+)
+
+
+def _redact_sensitive(mapping: dict[str, Any]) -> dict[str, Any]:
+    for key, value in mapping.items():
+        normalized = re.sub(r"[^a-z0-9]", "", str(key).lower())
+        if _CCXT_SECRET_KEY_RE.match(normalized) and value is not None:
+            mapping[key] = REDACTED
+        elif isinstance(value, dict):
+            _redact_sensitive(value)
+    return mapping
+
+
 def redacted_config(settings: Settings) -> dict[str, Any]:
     """Return a JSON-safe config dump with secrets replaced by ``REDACTED``."""
     data = settings.model_dump(mode="json")
     exchange = data.setdefault("exchange", {})
-    for key in ("api_key", "api_secret"):
+    for key in ("api_key", "api_secret", "private_key"):
         if exchange.get(key) is not None:
             exchange[key] = REDACTED
+    if isinstance(exchange.get("ccxt_config"), dict):
+        exchange["ccxt_config"] = _redact_sensitive(exchange["ccxt_config"])
     return data

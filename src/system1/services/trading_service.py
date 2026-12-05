@@ -79,10 +79,18 @@ class TradingService:
             if adapter is None:
                 return {"status": "rejected", "error": "Exchange adapter required for live mode"}
             
-            # Check credentials
+            # Check credentials (hyperliquid signs with wallet credentials)
             settings = load_settings()
-            if not settings.exchange.api_key or not settings.exchange.api_secret:
-                return {"status": "rejected", "error": "Live mode requires exchange API credentials (SYSTEM1_EXCHANGE__API_KEY and SYSTEM1_EXCHANGE__API_SECRET)"}
+            if not settings.exchange.live_credentials_present:
+                return {
+                    "status": "rejected",
+                    "error": (
+                        "Live mode requires exchange API credentials "
+                        "(SYSTEM1_EXCHANGE__API_KEY and SYSTEM1_EXCHANGE__API_SECRET, or "
+                        "SYSTEM1_EXCHANGE__WALLET_ADDRESS and SYSTEM1_EXCHANGE__PRIVATE_KEY "
+                        "for hyperliquid)"
+                    ),
+                }
             
             # Check risk profile is configured
             if not settings.risk.enable_kill_switch:

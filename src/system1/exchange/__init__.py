@@ -8,6 +8,8 @@ from system1.exchange.base import (
 )
 from system1.exchange.bybit import BybitAdapter
 from system1.exchange.ccxt_client import CCXTClient, build_ccxt_client, normalize_symbol
+from system1.exchange.factory import ADAPTERS, build_adapter
+from system1.exchange.hyperliquid import HyperliquidAdapter
 from system1.exchange.errors import (
     ExchangeAuthenticationError,
     ExchangeConnectionError,
@@ -20,6 +22,7 @@ from system1.exchange.reconciler import Discrepancy, Reconciler, ReconciliationR
 from system1.exchange.websocket import BybitWebSocketClient, StreamStats
 
 __all__ = [
+    "ADAPTERS",
     "BalanceEntry",
     "BybitAdapter",
     "BybitWebSocketClient",
@@ -29,6 +32,7 @@ __all__ = [
     "ExchangeAuthenticationError",
     "ExchangeConnectionError",
     "ExchangeRateLimitError",
+    "HyperliquidAdapter",
     "ExchangeUnsupportedOperation",
     "MarketInfo",
     "OrderInfo",
@@ -37,6 +41,7 @@ __all__ = [
     "Reconciler",
     "ReconciliationReport",
     "StreamStats",
+    "build_adapter",
     "build_ccxt_client",
     "map_ccxt_error",
     "normalize_symbol",

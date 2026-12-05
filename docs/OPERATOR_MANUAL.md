@@ -195,6 +195,56 @@ for at least a day of paper trading.
 Keep the two thresholds consistent; the model gate decides what the model
 suggests, the risk gate decides what the system accepts.
 
+### 5.6 Connect to Hyperliquid
+
+Hyperliquid does not use an API key and secret. Every request is signed with
+an EVM wallet: a wallet address and the matching private key. If you trade
+on behalf of a vault, the private key belongs to the agent wallet you
+registered with the vault, and the vault address tells the exchange which
+vault holds the position.
+
+The file `config/hyperliquid.yaml` holds this setup. Put the secrets in your
+environment, not in the file:
+
+```bash
+export SYSTEM1_EXCHANGE__WALLET_ADDRESS=0x...
+export SYSTEM1_EXCHANGE__PRIVATE_KEY=***
+```
+
+You may also write `wallet_address` and `private_key` directly into
+`config/hyperliquid.yaml` — keep that copy out of git if you do. The
+camelCase spellings (`walletAddress`, `privatekey`) are accepted too.
+
+Start the loop with the Hyperliquid profile:
+
+```bash
+SYSTEM1_ENVIRONMENT=hyperliquid make trade-start
+```
+
+To trade on behalf of a vault, open `config/hyperliquid.yaml`, uncomment the
+`vaultAddress` line under `ccxt_config.options`, and set it to the vault's
+address. The Hyperliquid interface shows vault addresses as `HL:0x...` — both
+that form and the bare `0x...` address are accepted (the `HL:` prefix is
+stripped before signing). Without a vault address, the wallet trades for
+itself.
+
+What to know:
+
+- `testnet: true` switches to the Hyperliquid test network. Testnet needs
+  its own wallet, its own private key, and test funds.
+- `rateLimit` in `ccxt_config` is the pause between requests in
+  milliseconds. The built-in default (50) matches the exchange's public
+  limit of 20 requests per second. A large value makes everything slow —
+  loading the market list can take minutes.
+- The default market list (`BTC/USDC:USDC` and friends) is USDC-quoted, and
+  Hyperliquid quotes its perps in USDC too, so the same names work. A market
+  the exchange does not list is rejected before any order.
+- API keys do nothing on Hyperliquid. Live mode asks for the wallet address
+  and private key instead of `SYSTEM1_EXCHANGE__API_KEY`/`API_SECRET`.
+- A `vaultAddress` must be an address, not a vault name. A name (something
+  that is not a `0x` address after the optional `HL:` prefix) is rejected at
+  startup instead of failing mid-order.
+
 ---
 
 ## 6. Backtest before you trust
@@ -560,7 +610,8 @@ own label rule.
    trades constantly.
 3. Live mode needs three approvals: the config flag, `--confirm-live`, and
    the confirmation phrase. Paper mode is the default.
-4. Use exchange keys without withdrawal permission.
+4. Use exchange keys without withdrawal permission. On Hyperliquid, sign with
+   an agent (API) wallet key — not the master wallet's private key.
 5. The kill switch (`s1 risk halt`) stops all new entries at once. Use it
    when you need to stop.
 6. After any configuration change, run paper mode before live mode.

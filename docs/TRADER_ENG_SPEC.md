@@ -470,6 +470,14 @@ Dry-run must be the default mode.
 
 Implement Bybit as the initial exchange.
 
+Hyperliquid is the second implemented adapter (`exchange/hyperliquid.py`,
+selected by `exchange/factory.py::build_adapter` from `exchange.name`). It
+shares the CCXT method surface with the Bybit adapter but signs with EVM
+wallet credentials — `exchange.wallet_address` + `exchange.private_key`
+(`apiKey`/`secret` are unused) — and routes vault trading through
+`exchange.ccxt_config.options.vaultAddress`. Profile:
+`config/hyperliquid.yaml` (`SYSTEM1_ENVIRONMENT=hyperliquid`).
+
 Use:
 
 - Official Bybit WebSocket connectivity for streaming.

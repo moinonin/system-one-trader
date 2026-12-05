@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import random
+import re
 from typing import Any
 
 from system1.core.exceptions import ConfigurationError
@@ -31,6 +32,71 @@ def exchange_market_id(symbol: str) -> str:
     return symbol.replace("/", "").split(":")[0]
 
 
+def _deep_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
+    """Merge ``override`` into ``base`` (nested dicts merged, values win)."""
+    merged = dict(base)
+    for key, value in override.items():
+        if isinstance(value, dict) and isinstance(merged.get(key), dict):
+            merged[key] = _deep_merge(merged[key], value)
+        else:
+            merged[key] = value
+    return merged
+
+
+def _strip_none(mapping: dict[str, Any]) -> dict[str, Any]:
+    """Drop null values (YAML empty keys, e.g. an all-commented ``options:``).
+
+    A bare ``options:`` in YAML parses as ``None``; passing it through would
+    replace the client's built-in options dict and crash ccxt.
+    """
+    out: dict[str, Any] = {}
+    for key, value in mapping.items():
+        if value is None:
+            continue
+        out[key] = _strip_none(value) if isinstance(value, dict) else value
+    return out
+
+
+_HEX_ADDRESS_RE = re.compile(r"^(0x)?[0-9a-fA-F]{40}$")
+
+
+def _hyperliquid_vault_address(ccxt_config: dict[str, Any]) -> str | None:
+    """Normalise ``options.vaultAddress`` to the hex form ccxt can sign with.
+
+    ccxt folds ``options.vaultAddress`` into the signed action hash as raw
+    hex, so it must be the vault's EVM address. The Hyperliquid UI displays
+    vault addresses as ``HL:0x...`` — that prefix is stripped here. A value
+    that is not a hex address (e.g. a vault NAME) would crash the first
+    signed call with a base-16 decoding error, so it is rejected up front.
+    """
+    options = ccxt_config.get("options")
+    vault = options.get("vaultAddress") if isinstance(options, dict) else None
+    if not vault:
+        return None
+    cleaned = str(vault).strip()
+    if cleaned[:3].upper() == "HL:":
+        cleaned = cleaned[3:].strip()
+    if not _HEX_ADDRESS_RE.match(cleaned):
+        raise ConfigurationError(
+            f"exchange.ccxt_config.options.vaultAddress {vault!r} is not an EVM "
+            "address: use the vault's 0x-address (vault NAMES are not supported "
+            "by the installed ccxt)"
+        )
+    return cleaned
+
+
+def _normalized_ccxt_config(exchange_name: str, ccxt_config: dict[str, Any]) -> dict[str, Any]:
+    """User passthrough with nulls dropped and hyperliquid vault normalised."""
+    cfg = _strip_none(ccxt_config)
+    if exchange_name.strip().lower() == "hyperliquid":
+        vault = _hyperliquid_vault_address(cfg)
+        if vault is not None:
+            options = dict(cfg.get("options") or {})
+            options["vaultAddress"] = vault
+            cfg = {**cfg, "options": options}
+    return cfg
+
+
 class CCXTClient:
     def __init__(
         self,
@@ -39,6 +105,9 @@ class CCXTClient:
         market_type: str = "linear",
         api_key: str | None = None,
         api_secret: str | None = None,
+        wallet_address: str | None = None,
+        private_key: str | None = None,
+        ccxt_config: dict[str, Any] | None = None,
         testnet: bool = True,
         timeout_ms: int = 20_000,
         max_retries: int = 3,
@@ -47,10 +116,37 @@ class CCXTClient:
         self.market_type = market_type
         self.api_key = api_key
         self.api_secret = api_secret
+        # Hyperliquid-style credentials (ccxt signs with the EVM wallet).
+        self.wallet_address = wallet_address
+        self.private_key = private_key
+        # User passthrough (e.g. options.vaultAddress, rateLimit); merged over
+        # the built-in config in exchange_config().
+        self.ccxt_config = dict(ccxt_config) if ccxt_config else {}
         self.testnet = testnet
         self.timeout_ms = timeout_ms
         self.max_retries = max_retries
         self._exchange: Any = None
+
+    def exchange_config(self) -> dict[str, Any]:
+        """Constructor config for the ccxt exchange class.
+
+        Built-in defaults, then wallet credentials, then the user's
+        ``ccxt_config`` deep-merged on top (its values win).
+        """
+        config: dict[str, Any] = {
+            "apiKey": self.api_key or "",
+            "secret": self.api_secret or "",
+            "enableRateLimit": True,
+            "timeout": self.timeout_ms,
+            "options": {"defaultType": self.market_type, "adjustForTimeDifference": True},
+        }
+        if self.wallet_address:
+            config["walletAddress"] = self.wallet_address
+        if self.private_key:
+            config["privateKey"] = self.private_key
+        return _deep_merge(
+            config, _normalized_ccxt_config(self.exchange_name, self.ccxt_config)
+        )
 
     @property
     def connected(self) -> bool:
@@ -66,15 +162,7 @@ class CCXTClient:
         if not hasattr(ccxt_async, self.exchange_name):
             raise ConfigurationError(f"unsupported exchange {self.exchange_name!r}")
         cls = getattr(ccxt_async, self.exchange_name)
-        self._exchange = cls(
-            {
-                "apiKey": self.api_key or "",
-                "secret": self.api_secret or "",
-                "enableRateLimit": True,
-                "timeout": self.timeout_ms,
-                "options": {"defaultType": self.market_type, "adjustForTimeDifference": True},
-            }
-        )
+        self._exchange = cls(self.exchange_config())
         if self.testnet and hasattr(self._exchange, "set_sandbox_mode"):
             self._exchange.set_sandbox_mode(True)
         try:
@@ -224,11 +312,22 @@ async def build_ccxt_client(**overrides: Any) -> CCXTClient:
         if settings.exchange.api_secret
         else None
     )
+    wallet_address = (
+        settings.exchange.wallet_address.get_secret_value()
+        if settings.exchange.wallet_address
+        else None
+    )
+    private_key = (
+        settings.exchange.private_key.get_secret_value() if settings.exchange.private_key else None
+    )
     values = {
         "exchange_name": settings.exchange.name,
         "market_type": settings.exchange.market_type,
         "api_key": api_key,
         "api_secret": api_secret,
+        "wallet_address": wallet_address,
+        "private_key": private_key,
+        "ccxt_config": dict(settings.exchange.ccxt_config),
         "testnet": settings.exchange.testnet,
     }
     values.update(overrides)
