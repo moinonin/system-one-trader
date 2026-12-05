@@ -215,11 +215,18 @@ You may also write `wallet_address` and `private_key` directly into
 `config/hyperliquid.yaml` — keep that copy out of git if you do. The
 camelCase spellings (`walletAddress`, `privatekey`) are accepted too.
 
-Start the loop with the Hyperliquid profile:
+Start the loop with the Hyperliquid profile. The repository `Makefile` now
+defaults to it (`ENVIRONMENT ?= hyperliquid`):
 
 ```bash
-SYSTEM1_ENVIRONMENT=hyperliquid make trade-start
+make trade-start
+# switch back to the Bybit/development profile:
+make trade-start ENVIRONMENT=development
 ```
+
+The direct CLI equivalent is `SYSTEM1_ENVIRONMENT=hyperliquid s1 trade start`.
+Paper mode needs no wallet credentials: it uses Hyperliquid's public mainnet
+feed.
 
 To trade on behalf of a vault, open `config/hyperliquid.yaml`, uncomment the
 `vaultAddress` line under `ccxt_config.options`, and set it to the vault's
@@ -244,6 +251,17 @@ What to know:
 - A `vaultAddress` must be an address, not a vault name. A name (something
   that is not a `0x` address after the optional `HL:` prefix) is rejected at
   startup instead of failing mid-order.
+
+---
+
+### 5.7 Online calibration
+
+The loop scores every closed trade and emits a recalibration request when
+entry calibration or GRG structural health degrades. It never retrains or
+changes parameters by itself.
+
+Triggers, thresholds, request format, and the operator runbook:
+[docs/ONLINE_CALIBRATION.md](ONLINE_CALIBRATION.md).
 
 ---
 

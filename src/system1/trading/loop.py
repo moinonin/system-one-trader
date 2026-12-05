@@ -2,13 +2,17 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import os
 import time
 import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from decimal import Decimal
+from pathlib import Path
 from typing import Any
+
+from sqlalchemy import select
 
 from system1.core.events import (
     DecisionGenerated,
@@ -27,7 +31,16 @@ from system1.market_data.timeframes import timeframe_to_ms
 from system1.models.base import System1Model
 from system1.models.contracts import PositionDecision
 from system1.models.inference import InferenceEngine
+from system1.monitoring import (
+    AutoCalibrator,
+    CalibrationObservation,
+    CalibrationOverlay,
+    OnlineCalibrationMonitor,
+    load_overlay,
+)
 from system1.persistence.database import Database, build_database
+from system1.persistence.models import System1Decision, TradeEvent
+from system1.persistence.repositories.analytics_repository import EquityRepository
 from system1.persistence.repositories.config_repository import ConfigRepository
 from system1.persistence.repositories.decision_repository import DecisionRepository
 from system1.persistence.repositories.order_repository import OrderRepository
@@ -92,6 +105,39 @@ class TradingConfig:
     inference_timeout_ms: int = 1000
     # Grace period before the Position Head can close/reduce a fresh position.
     min_hold_minutes: float = 15.0
+    # The archived Position Head was trained only on 35% / 70% checkpoints
+    # (mean elapsed ~733 min), so it had to be silenced before 60 minutes.
+    # The 2026-12-05 recalibration added checkpoints on the first 3 closed
+    # bars, so the current artifact is in-distribution from the first bar.
+    # Keep this at 15 (one bar); if you restore the archived artifact from
+    # data/archives/models/, raise it back to 60.
+    min_position_eval_minutes: float = 15.0
+    # Require N consecutive bar-level EXIT decisions before closing. A single
+    # OOD EXIT cannot churn a fresh position.
+    position_exit_confirmations: int = 2
+    # Portfolio concentration guard: cap how many symbols may open on the same
+    # closed bar for one timeframe. Without it every pair can enter in the same
+    # second (nine correlated longs opened within eight seconds at 01:00 on
+    # 2026-12-05, all losing).
+    max_entries_per_bar: int = 3
+    # Online calibration / GRG early-warning persistence.
+    calibration_state_path: str = "data/calibration/online_calibration.json"
+    calibration_request_path: str = "data/calibration/recalibration_request.json"
+    # Automatic recalibration: fit a live calibration overlay from closed-trade
+    # outcomes, and optionally rebuild the deployed artifact.  The overlay is
+    # the self-healing part (it uses the live outcomes); the artifact rebuild
+    # is opt-in because it trains on the recorded corpus, not the live stream.
+    auto_calibration_enabled: bool = True
+    auto_calibration_overlay_path: str = "data/calibration/active_overlay.json"
+    auto_calibration_audit_path: str = "data/calibration/auto_calibration.json"
+    auto_calibration_overlay_ttl_s: float = 86_400.0
+    auto_calibration_cooldown_s: float = 3_600.0
+    auto_rebuild_artifact: bool = False
+    auto_rebuild_cooldown_s: float = 21_600.0
+    auto_rebuild_min_new_observations: int = 6
+    auto_rebuild_timeout_s: float = 1_800.0
+    auto_rebuild_model_dir: str = "models/trader_s1_15m"
+    auto_rebuild_command: tuple[str, ...] = field(default_factory=tuple)
     reduce_fraction: Decimal = Decimal("0.5")
     increase_fraction: Decimal = Decimal("0.5")
 
@@ -153,6 +199,42 @@ class PaperTradingLoop:
         self._latest_pos_decisions: dict[str, dict[str, Any]] = {}
         self._trade_extrema: dict[str, tuple[float, float]] = {}
         self._last_traded_candle: dict[tuple[str, str], int] = {}
+        # Entry inference is bar-driven too.  Evaluating on every 5s poll wrote
+        # >200k duplicate decisions in 1.5 days and re-ran the model on an
+        # unchanged closed bar.
+        self._last_evaluated_candle: dict[tuple[str, str], int] = {}
+        # Per (timeframe, closed-bar) entry count for the concentration guard.
+        self._entries_this_bar: dict[tuple[str, int], int] = {}
+        # Consecutive bar-level EXIT decisions per trade (exit hysteresis).
+        self._exit_streak: dict[str, int] = {}
+        # Online calibration monitor (GRG early warning over realised trades).
+        self.calibration_monitor = OnlineCalibrationMonitor.load(
+            self.config.calibration_state_path
+        )
+        self.calibration_status = self.calibration_monitor.evaluate()
+        # Live calibration overlay: a Platt map plus conservative sizing fitted
+        # to closed-trade outcomes.  It survives restarts and expires on its
+        # own so a bad window cannot lock entries out forever.
+        self.calibration_overlay: CalibrationOverlay = (
+            load_overlay(self.config.auto_calibration_overlay_path)
+            if self.config.auto_calibration_enabled
+            else CalibrationOverlay()
+        )
+        model_dir = getattr(model, "model_dir", None) or self.config.auto_rebuild_model_dir
+        self.auto_calibrator = AutoCalibrator(
+            overlay_path=self.config.auto_calibration_overlay_path,
+            audit_path=self.config.auto_calibration_audit_path,
+            model_dir=model_dir,
+            build_command=list(self.config.auto_rebuild_command) or None,
+            rebuild_enabled=self.config.auto_rebuild_artifact,
+            overlay_ttl_s=self.config.auto_calibration_overlay_ttl_s,
+            overlay_cooldown_s=self.config.auto_calibration_cooldown_s,
+            rebuild_cooldown_s=self.config.auto_rebuild_cooldown_s,
+            rebuild_min_new_observations=self.config.auto_rebuild_min_new_observations,
+            rebuild_timeout_s=self.config.auto_rebuild_timeout_s,
+        )
+        self.last_auto_calibration: dict[str, Any] | None = None
+        self._calibration_tasks: set[asyncio.Task] = set()
         # Bars on which a position was closed.  A close and a fresh entry on
         # the same closed bar would churn trades inside one bar and bypass the
         # minimum-hold window, so the entry path skips those bars.
@@ -276,9 +358,27 @@ class PaperTradingLoop:
                 # with a new entry on the same bar.
                 self.skipped_bars += 1
                 return
+            bar_key = (symbol, timeframe)
+            if self._last_evaluated_candle.get(bar_key) == candle_ts:
+                # Already ran entry inference on this closed bar.
+                self.skipped_bars += 1
+                return
+            guard_key = (timeframe, candle_ts)
+            if self._entries_this_bar.get(guard_key, 0) >= self.config.max_entries_per_bar:
+                # Portfolio concentration guard: the bar's entry budget is
+                # already spent, so skip inference for the remaining symbols.
+                self.skipped_bars += 1
+                return
             await self._evaluate_entry(
                 session, symbol, timeframe, closed, mark_price, candle_ts
             )
+            signal_status = str(
+                self._latest_signals.get(bar_key, {}).get("status", "")
+            )
+            if not signal_status.startswith("PAIRLOCKED") and signal_status != "KILL_SWITCH_ACTIVE":
+                # Operator locks/halts are not market bars: re-check them on
+                # the next poll so clearing the lock can resume trading.
+                self._last_evaluated_candle[bar_key] = candle_ts
         self.last_heartbeat = _utcnow().isoformat()
 
     def _account_snapshot(self, trades_repo: TradeRepository, symbol: str) -> dict[str, Any]:
@@ -332,10 +432,46 @@ class PaperTradingLoop:
             "realized": realized,
             "daily_pnl": daily_pnl,
             "drawdown_pct": drawdown,
-            "consecutive_losses": consecutive_losses(all_trades),
+            "consecutive_losses": consecutive_losses(
+                all_trades,
+                cooldown_minutes=self.risk_limits.max_consecutive_loss_cooldown_minutes,
+            ),
             "pair_exposure": pair_exposure(open_trades, symbol),
             "open_positions": len(open_trades),
         }
+
+    def _apply_calibration_overlay(self, decision):
+        """Apply the live calibration map and conservative sizing policy.
+
+        The overlay only rewrites the probability the model reported and, when
+        a drifted window demands it, the stake / minimum profitable
+        probability.  It never invents a direction and it expires on its own.
+        """
+        overlay = self.calibration_overlay
+        if overlay is None or not overlay.is_active():
+            return decision
+        calibrated = overlay.calibrate_probability(decision.probability_profitable)
+        updates: dict[str, Any] = {
+            "probability_profitable": round(calibrated, 6),
+        }
+        action = str(decision.action)
+        if action in {"GO_LONG", "GO_SHORT"}:
+            updates["expected_return"] = round(
+                overlay.calibrate_expected_return(decision.expected_return), 8
+            )
+            updates["recommended_stake"] = round(
+                float(decision.recommended_stake) * overlay.stake_multiplier, 2
+            )
+            if calibrated < overlay.entry_prob_floor:
+                updates["action"] = "DO_NOTHING"
+                updates["expected_return"] = 0.0
+                updates["recommended_stake"] = 0.0
+                updates["reason_codes"] = list(
+                    dict.fromkeys(
+                        [*decision.reason_codes, "ONLINE_CALIBRATION_FLOOR"]
+                    )
+                )[:6]
+        return decision.model_copy(update=updates)
 
     async def _evaluate_entry(
         self,
@@ -362,6 +498,7 @@ class PaperTradingLoop:
             base_stake=float(self.config.stake),
             default_leverage=float(self.config.leverage),
         )
+        decision = self._apply_calibration_overlay(decision)
         self.decisions += 1
         DecisionRepository(session).save(self._decision_record(decision, "entry"))
         await self.bus.publish(DecisionGenerated(decision_id=decision.decision_id))
@@ -576,6 +713,8 @@ class PaperTradingLoop:
         # following closed bar.
         self._last_position_candle[trade_id] = candle_ts
         self.opened += 1
+        guard_key = (timeframe, candle_ts)
+        self._entries_this_bar[guard_key] = self._entries_this_bar.get(guard_key, 0) + 1
         sig_state["status"] = f"OPENED({trade_id[:8]})"
         logger.info(
             "position_opened",
@@ -676,6 +815,14 @@ class PaperTradingLoop:
             trade.unrealized_profit = unrealized
             self._last_position_candle[trade.id] = candle_ts
             self._mark_position_status(trade, "WAIT_GRACE", unrealized_pct)
+            return
+        if elapsed_minutes < self.config.min_position_eval_minutes:
+            # The shipped Position Head never saw checkpoints this early
+            # (training elapsed mean ~733 min). Keep it silent and let SL/TP
+            # own the early hold instead of emitting an OOD EXIT.
+            trade.unrealized_profit = unrealized
+            self._last_position_candle[trade.id] = candle_ts
+            self._mark_position_status(trade, "WAIT_MIN_ELAPSED", unrealized_pct)
             return
 
         # Position context must match entry context exactly, otherwise the
@@ -802,6 +949,15 @@ class PaperTradingLoop:
                 )
 
         if decision.action == "EXIT":
+            streak = self._exit_streak.get(trade.id, 0) + 1
+            self._exit_streak[trade.id] = streak
+            required = max(1, int(self.config.position_exit_confirmations))
+            if streak < required:
+                trade.unrealized_profit = unrealized
+                self._mark_position_status(
+                    trade, f"WAIT_EXIT_CONFIRM({streak}/{required})", unrealized_pct
+                )
+                return
             await self._close_position(
                 session,
                 trade,
@@ -811,6 +967,7 @@ class PaperTradingLoop:
                 candle_ts=candle_ts,
             )
             return
+        self._exit_streak.pop(trade.id, None)
         if decision.action == "REDUCE_POSITION":
             await self._close_position(
                 session,
@@ -848,6 +1005,142 @@ class PaperTradingLoop:
             self._latest_signals[sig_key]["status"] = (
                 f"OPEN({trade.id[:8]} {status} {unrealized_pct*100:+.2f}%)"
             )
+
+    def _record_calibration_observation(
+        self, session, trade, net: Decimal
+    ) -> None:
+        """Feed one closed trade to the online calibration monitor.
+
+        Predictions come from the entry decision that opened the trade.  When
+        the decision row is missing (legacy trades) the observation still
+        contributes to PnL/GRG metrics but not to the ECE (prediction-based)
+        terms.
+        """
+        opened = session.scalar(
+            select(TradeEvent)
+            .where(TradeEvent.trade_id == trade.id, TradeEvent.event_type == "opened")
+            .order_by(TradeEvent.id)
+            .limit(1)
+        )
+        decision = None
+        if opened is not None:
+            decision_id = (opened.payload or {}).get("decision_id")
+            if decision_id:
+                decision = session.get(System1Decision, decision_id)
+        stake = float(trade.stake_amount or 0.0)
+        realized_return = (float(net) / stake) if stake > 0 else 0.0
+        observation = CalibrationObservation(
+            trade_id=str(trade.id),
+            symbol=str(trade.symbol),
+            side=str(trade.side),
+            realized_return=realized_return,
+            realized_pnl=float(net),
+            stake=stake,
+            timestamp_ms=int(_utcnow().timestamp() * 1000),
+            predicted_prob_profitable=(
+                float(decision.probability_profitable) if decision is not None else None
+            ),
+            predicted_expected_return=(
+                float(decision.expected_return) if decision is not None else None
+            ),
+        )
+        status = self.calibration_monitor.push(observation)
+        self.calibration_status = status
+        now_ms = observation.timestamp_ms
+        self.calibration_monitor.save(self.config.calibration_state_path)
+        try:
+            ConfigRepository(session).set("calibration.online", status.to_dict())
+        except Exception:  # pragma: no cover - never let telemetry break trading
+            logger.warning("online_calibration_status_persist_failed")
+        if status.recalibration_required and self.calibration_monitor.should_emit_request(now_ms):
+            request = self.calibration_monitor.build_request(now_ms)
+            path = self.config.calibration_request_path
+            try:
+                out = Path(path)
+                out.parent.mkdir(parents=True, exist_ok=True)
+                out.write_text(
+                    json.dumps(request.to_dict(), indent=2, sort_keys=True),
+                    encoding="utf-8",
+                )
+            except OSError:  # pragma: no cover - disk guard
+                logger.warning("online_calibration_request_write_failed", path=path)
+            logger.warning(
+                "online_calibration_recalibration_requested",
+                reasons=status.reasons,
+                proposals=status.proposals,
+                n_observations=status.n_observations,
+                ece=status.expected_calibration_error,
+                ewi=status.ewi,
+            )
+        self._run_auto_calibration(session, status, now_ms)
+
+    def _run_auto_calibration(self, session, status, now_ms: int) -> None:
+        """Fit the live overlay and schedule an artifact rebuild when due.
+
+        Fitting is cheap and synchronous.  The rebuild shells out to the
+        calibration script, so it runs in a background task and the trading
+        loop keeps polling candles while it works.
+        """
+        if not self.config.auto_calibration_enabled:
+            return
+        try:
+            result = self.auto_calibrator.maybe_calibrate(
+                status=status,
+                observations=self.calibration_monitor.observations,
+                now_ms=now_ms,
+            )
+        except Exception:  # pragma: no cover - never let telemetry break trading
+            logger.exception("online_calibration_overlay_fit_failed")
+            return
+        if not result.triggered:
+            return
+        self.calibration_overlay = result.overlay
+        try:
+            ConfigRepository(session).set(
+                "calibration.auto", result.overlay.to_dict()
+            )
+        except Exception:  # pragma: no cover - persistence is best-effort
+            logger.warning("online_calibration_overlay_persist_failed")
+        if result.rebuild_scheduled:
+            self._schedule_auto_rebuild(status.n_observations, now_ms)
+
+    def _schedule_auto_rebuild(self, n_observations: int, now_ms: int) -> None:
+        try:
+            loop = asyncio.get_running_loop()
+        except RuntimeError:  # pragma: no cover - synchronous unit-test path
+            return
+        task = loop.create_task(self._auto_rebuild(n_observations, now_ms))
+        self._calibration_tasks.add(task)
+        task.add_done_callback(self._calibration_tasks.discard)
+
+    async def _auto_rebuild(self, n_observations: int, now_ms: int) -> None:
+        result = await asyncio.to_thread(
+            self.auto_calibrator.run_rebuild,
+            now_ms,
+            n_observations=n_observations,
+        )
+        if result.get("status") == "success":
+            result["model_reloaded"] = self._reload_model_artifact()
+        self.last_auto_calibration = result
+        logger.warning(
+            "online_calibration_auto_rebuild_finished",
+            status=result.get("status"),
+            restored=result.get("restored"),
+            model_reloaded=result.get("model_reloaded"),
+        )
+
+    def _reload_model_artifact(self) -> bool:
+        """Hot-swap the running model after a successful recalibration."""
+        model = self.inference.model
+        reload_fn = getattr(model, "reload", None)
+        if not callable(reload_fn):
+            return False
+        try:
+            reload_fn()
+            return True
+        except Exception:  # pragma: no cover - keep serving the last good model
+            logger.exception("online_calibration_model_reload_failed")
+            return False
 
     async def _close_position(
         self,
@@ -940,6 +1233,16 @@ class PaperTradingLoop:
             self._latest_pos_decisions.pop(trade.id, None)
             self._last_position_candle.pop(trade.id, None)
             self._trade_entry_execution.pop(trade.id, None)
+            self._exit_streak.pop(trade.id, None)
+            self._record_calibration_observation(session, trade, net)
+            snapshot = self._account_snapshot(trades_repo, trade.symbol)
+            EquityRepository(session).snapshot(
+                equity=snapshot["equity"],
+                balance=snapshot["balance"],
+                exposure=snapshot["exposure"],
+                unrealized_pnl=snapshot["unrealized"],
+                realized_pnl=snapshot["realized"],
+            )
             if candle_ts is not None:
                 # Mark the bar as "closed a position here" so the entry path
                 # does not reopen on the same closed bar.
@@ -1301,6 +1604,9 @@ class PaperTradingLoop:
             "opened": self.opened,
             "closed": self.closed,
             "errors": self.errors,
+            "calibration": self.calibration_status.to_dict(),
+            "calibration_overlay": self.calibration_overlay.to_dict(),
+            "auto_calibration": self.last_auto_calibration,
         }
 
 

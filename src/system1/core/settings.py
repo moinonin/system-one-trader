@@ -70,6 +70,12 @@ class TradingSettings(BaseModel):
     default_stake: float = Field(default=100.0, gt=0)
     max_open_positions: int = Field(default=3, ge=0)
     default_timeframe: str = "15m"
+    # Portfolio concentration guard: max symbols that may open on one closed bar.
+    max_entries_per_bar: int = Field(default=3, ge=1)
+    # Earliest elapsed time (minutes) at which the Position Head may run.
+    min_position_eval_minutes: float = Field(default=15.0, ge=0.0)
+    # Consecutive bar-level EXIT decisions required before closing.
+    position_exit_confirmations: int = Field(default=2, ge=1)
     # USDC-margined linear-perpetual universe.  Override with
     # SYSTEM1_TRADING__SYMBOLS='["BTC/USDC:USDC"]' or --symbols.
     symbols: list[str] = Field(
@@ -135,6 +141,20 @@ class System1Settings(BaseModel):
     inference_timeout_ms: int = Field(default=1000, gt=0)
 
 
+class CalibrationSettings(BaseModel):
+    """Automatic online recalibration controls."""
+
+    enabled: bool = True
+    overlay_ttl_minutes: int = Field(default=1_440, ge=1)
+    overlay_cooldown_minutes: int = Field(default=60, ge=1)
+    # Rebuild the deployed artifact from the recorded calibration corpus.
+    # Off by default in code; config/default.yaml turns it on for `make`.
+    rebuild_artifact: bool = False
+    rebuild_cooldown_minutes: int = Field(default=360, ge=1)
+    rebuild_min_new_observations: int = Field(default=6, ge=1)
+    rebuild_timeout_seconds: int = Field(default=1_800, ge=60)
+
+
 class RiskSettings(BaseModel):
     """Every control required by Spec §5."""
 
@@ -145,6 +165,10 @@ class RiskSettings(BaseModel):
     max_daily_loss_pct: float = Field(default=2.0, ge=0.0)
     max_drawdown_pct: float = Field(default=10.0, ge=0.0)
     max_consecutive_losses: int = Field(default=5, ge=0)
+    # A streak older than this many minutes is treated as stale and resets to
+    # zero.  Without it, ``max_consecutive_losses`` blocks every future entry
+    # forever once reached (the streak can never reset on its own).
+    max_consecutive_loss_cooldown_minutes: int = Field(default=240, ge=0)
     max_exposure_per_pair_pct: float = Field(default=10.0, ge=0)
     min_confidence: float = Field(default=0.48, ge=0.0, le=1.0)
     min_expected_return: float = Field(default=0.0)
@@ -182,6 +206,7 @@ class Settings(BaseSettings):
     exchange: ExchangeSettings = Field(default_factory=ExchangeSettings)
     trading: TradingSettings = Field(default_factory=TradingSettings)
     system1: System1Settings = Field(default_factory=System1Settings)
+    calibration: CalibrationSettings = Field(default_factory=CalibrationSettings)
     risk: RiskSettings = Field(default_factory=RiskSettings)
     paper: PaperSettings = Field(default_factory=PaperSettings)
     database: DatabaseSettings = Field(default_factory=DatabaseSettings)

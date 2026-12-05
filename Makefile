@@ -3,7 +3,10 @@
 #   make trade-start SYMBOLS="BTC/USDT:USDT,ETH/USDT:USDT" STAKE=200 REPORT_INTERVAL=15
 
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,$(if $(wildcard venv/bin/python),venv/bin/python,python3))
-S1 := PYTHONPATH=src $(PYTHON) -u -m system1
+# Environment profile (config/<name>.yaml). This repo now defaults to the
+# Hyperliquid exchange profile; switch back with `make ... ENVIRONMENT=development`.
+ENVIRONMENT ?= hyperliquid
+S1 := SYSTEM1_ENVIRONMENT=$(ENVIRONMENT) PYTHONPATH=src $(PYTHON) -u -m system1
 
 MODE ?= paper
 TESTNET ?= false
@@ -29,6 +32,7 @@ MODEL_ARTIFACT ?= models/trader_s1_15m
 
 help:
 	@echo "System 1 Trader targets (S1=$(S1)):"
+	@echo "  Environment: $(ENVIRONMENT) (override with ENVIRONMENT=development|production|hyperliquid)"
 	@echo "  make trade-start      Start paper/live trading loop (SYMBOLS/TIMEFRAMES default to config/default.yaml; STAKE, LEVERAGE, POLL_INTERVAL, REPORT_INTERVAL override)"
 	@echo "  make trade-status     Show trading loop heartbeat & counters"
 	@echo "  make trade-list       List all recorded trades (FORMAT=table|json|csv)"

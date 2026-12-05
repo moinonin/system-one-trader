@@ -111,6 +111,9 @@ def _make_loop(database: Database, risk_limits: RiskLimits) -> PaperTradingLoop:
             exchange="bybit",
             # Disable the grace window so tick 2 runs the Position Head.
             min_hold_minutes=0.0,
+            # These tests exercise the bar cadence, not the trained-horizon gate.
+            min_position_eval_minutes=0.0,
+            position_exit_confirmations=1,
         ),
         risk_limits=risk_limits,
         database=database,

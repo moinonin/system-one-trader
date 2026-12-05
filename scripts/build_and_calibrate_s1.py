@@ -844,8 +844,22 @@ def build_datasets(
         # Position-management checkpoints inside the open trade (strictly closed bars!)
         during_kl = [c for c in kl if tr["open_ms"] < c[0] + bar_ms <= tr["close_ms"]]
         if len(during_kl) >= 3:
-            for frac in (0.35, 0.70):
-                cp_idx = min(len(during_kl) - 1, max(0, int(len(during_kl) * frac)))
+            # Early checkpoints matter: the deployed artifact only sampled 35% /
+            # 70% of the hold, so at 15m bars it never saw the 1-4 bar horizon
+            # where the live loop actually makes exit decisions. Include the
+            # first three closed bars (bounded by the trade) plus the legacy
+            # fractions so the Position Head is in-distribution early on.
+            n_during = len(during_kl)
+            cp_indices = sorted(
+                {
+                    0,
+                    1,
+                    min(2, n_during - 1),
+                    min(n_during - 1, max(0, int(n_during * 0.35))),
+                    min(n_during - 1, max(0, int(n_during * 0.70))),
+                }
+            )
+            for cp_idx in cp_indices:
                 cp_bar = during_kl[cp_idx]
                 cp_close_ts = int(cp_bar[0] + bar_ms)
                 upto_kl = [c for c in kl if c[0] + bar_ms <= cp_close_ts]
@@ -900,7 +914,7 @@ def build_datasets(
 
                 pos_rows.append(
                     {
-                        "id": f"{tr['uid']}_cp_{int(frac*100)}",
+                        "id": f"{tr['uid']}_cp_{cp_idx}",
                         "timestamp_ms": cp_close_ts,
                         "pair": tr["pair"],
                         "x": p_vec.tolist(),

@@ -120,6 +120,27 @@ class TradingService:
                 poll_interval_seconds=float(poll_interval_seconds),
                 report_interval_seconds=float(report_interval_seconds),
                 inference_timeout_ms=int(settings.system1.inference_timeout_ms),
+                max_entries_per_bar=int(settings.trading.max_entries_per_bar),
+                min_position_eval_minutes=float(settings.trading.min_position_eval_minutes),
+                position_exit_confirmations=int(settings.trading.position_exit_confirmations),
+                auto_calibration_enabled=bool(settings.calibration.enabled),
+                auto_calibration_overlay_ttl_s=float(
+                    settings.calibration.overlay_ttl_minutes * 60
+                ),
+                auto_calibration_cooldown_s=float(
+                    settings.calibration.overlay_cooldown_minutes * 60
+                ),
+                auto_rebuild_artifact=bool(settings.calibration.rebuild_artifact),
+                auto_rebuild_cooldown_s=float(
+                    settings.calibration.rebuild_cooldown_minutes * 60
+                ),
+                auto_rebuild_min_new_observations=int(
+                    settings.calibration.rebuild_min_new_observations
+                ),
+                auto_rebuild_timeout_s=float(
+                    settings.calibration.rebuild_timeout_seconds
+                ),
+                auto_rebuild_model_dir=f"models/{settings.system1.model}",
             )
             self._loop = PaperTradingLoop(
                 model=model,

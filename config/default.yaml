@@ -22,6 +22,15 @@ trading:
   default_stake: 3807.69
   max_open_positions: 26
   default_timeframe: 15m
+  # Portfolio concentration guard: at most this many symbols may open on the
+  # same closed bar. Prevents 11 correlated longs entering in one second.
+  max_entries_per_bar: 3
+  # The current artifact includes early checkpoints (first 3 closed bars), so
+  # the Position Head may run from the first bar. Raise to 60 if you restore
+  # the archived pre-2026-12-05 artifact.
+  min_position_eval_minutes: 15
+  # Bar-level EXIT decisions required before the head may close a position.
+  position_exit_confirmations: 2
   # USDC-margined linear-perpetual universe (Bybit).  Edit here or override
   # inline: make trade-start SYMBOLS="BTC/USDC:USDC,ETH/USDC:USDC"
   symbols:
@@ -66,6 +75,23 @@ system1:
   # budget used by the backtest path.
   inference_timeout_ms: 1000
 
+calibration:
+  # Automatic online recalibration. Once the rolling window has >= 12 closed
+  # trades and the monitor flags drift, the loop fits a Platt calibration map
+  # + conservative stake/probability policy from those live outcomes. No
+  # operator action is required.
+  enabled: true
+  overlay_ttl_minutes: 1440
+  overlay_cooldown_minutes: 60
+  # Also rebuild the deployed artifact with scripts/build_and_calibrate_s1.py.
+  # This trains on the recorded corpus (not the live stream), so the overlay
+  # above is the part that adapts to live outcomes. The rebuild is throttled
+  # and restores the previous artifact if it fails.
+  rebuild_artifact: true
+  rebuild_cooldown_minutes: 360
+  rebuild_min_new_observations: 6
+  rebuild_timeout_seconds: 1800
+
 risk:
   # One slot per configured pair (26); must match trading.max_open_positions.
   max_open_positions: 26
@@ -79,6 +105,10 @@ risk:
   max_daily_loss_pct: 2.0
   max_drawdown_pct: 10.0
   max_consecutive_losses: 5
+  # Self-healing cool-down: once the streak limit is hit, entries resume only
+  # after the most recent loss is older than this window. 0 keeps the legacy
+  # deadlocking behaviour (streak resets only on a win).
+  max_consecutive_loss_cooldown_minutes: 240
   max_exposure_per_pair_pct: 10.0
   # Risk-engine gate: the minimum confidence an existing entry signal must
   # carry to be approved for execution.  Lower it to allow lower-confidence

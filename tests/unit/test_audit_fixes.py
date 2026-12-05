@@ -109,6 +109,12 @@ def _loop(tmp_path: Path, model: System1Model, *, min_hold_minutes: float) -> Pa
             leverage=Decimal("2"),
             exchange="bybit",
             min_hold_minutes=min_hold_minutes,
+            # The audit regression tests target the bar cadence, not the
+            # trained-horizon gate or exit hysteresis.
+            min_position_eval_minutes=0.0,
+            position_exit_confirmations=1,
+            calibration_state_path=str(tmp_path / "calibration.json"),
+            calibration_request_path=str(tmp_path / "calibration_request.json"),
         ),
         risk_limits=RiskLimits(min_confidence=0.4),
         database=db,

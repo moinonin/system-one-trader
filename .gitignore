@@ -21,6 +21,8 @@ data/model_comparison*.json
 data/physics_bias0*.yaml
 # Calibration run logs
 data/*.log
+# Online-calibration monitor state and recalibration requests
+data/calibration/
 # Experimental calibration artifacts (superseded by each re-export; regenerate
 # with scripts/build_and_calibrate_s1.py — see skill references/calibration.md).
 # Retired artifacts live in data/archives/models/ (ignored via data/archives/).

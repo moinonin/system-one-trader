@@ -54,7 +54,11 @@ entry:
   # training imbalance (64 GO_LONG vs 167 GO_SHORT hard labels; 0.143 vs 0.236 soft):
   # adds +delta/2 to GO_LONG logit and -delta/2 to GO_SHORT logit while keeping
   # DO_NOTHING unchanged.
-  directional_logit_bias: 0.563
+  # REMOVED (0.0) after the live audit: the +0.563 prior was fitted to a
+  # bear-market label imbalance, but live produced 1,016 GO_LONG vs 19 GO_SHORT
+  # signals and longs lost -210.47 vs shorts +26.64. Direction must come from
+  # the calibrated head, not a stale regime prior.
+  directional_logit_bias: 0.0
   # Direction-symmetric first-principles expected return law (rosolver_calibrate,
   # Huber M-estimator, n=718, R^2=0.4055, cond=1.251):
   #   E[R] = exp_ret_c_tp * p_prof * G_tp - exp_ret_c_sl * (1 - p_prof) * S_sl - f_rt

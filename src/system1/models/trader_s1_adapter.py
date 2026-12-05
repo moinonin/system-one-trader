@@ -44,6 +44,15 @@ class TraderS1Adapter(System1Model):
     def loaded(self) -> bool:
         return self._model is not None
 
+    def reload(self) -> "TraderS1Adapter":
+        """Reload the artifact in place after an automatic recalibration.
+
+        The old model object is only dropped after the new one loads, so a
+        corrupt or partial artifact leaves the running trader on the last good
+        model instead of raising through the inference path.
+        """
+        return self.load()
+
     def evaluate_entry(
         self,
         *,

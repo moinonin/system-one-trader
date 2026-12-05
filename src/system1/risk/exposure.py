@@ -1,6 +1,7 @@
 """Exposure, equity, and drawdown computations from persisted state."""
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from typing import Sequence
 
@@ -55,9 +56,42 @@ def current_drawdown(equity: Decimal, peak_equity: Decimal) -> Decimal:
     return (peak_equity - equity) / peak_equity * Decimal("100")
 
 
-def consecutive_losses(trades: Sequence[Trade]) -> int:
+def consecutive_losses(
+    trades: Sequence[Trade],
+    *,
+    now: datetime | None = None,
+    cooldown_minutes: float | None = None,
+) -> int:
+    """Return the count of consecutive losing trades ending at the latest close.
+
+    ``cooldown_minutes`` makes the streak self-healing.  Without it the streak
+    is computed over the *entire* trade history and can only reset on a win,
+    which deadlocks a live loop forever once the limit is reached (the streak
+    can never reset because every new entry is vetoed).  With a cooldown, a
+    streak whose most recent loss is older than ``cooldown_minutes`` is
+    considered stale and returns 0, so trading resumes after a cool-down
+    window instead of requiring an operator restart.
+    """
     closed = [t for t in trades if not t.is_open]
     closed.sort(key=lambda t: t.close_date or t.open_date or utcnow())
+    if not closed:
+        return 0
+
+    if cooldown_minutes is not None and cooldown_minutes > 0:
+        current = now or datetime.now(timezone.utc)
+        if current.tzinfo is None:
+            current = current.replace(tzinfo=timezone.utc)
+        else:
+            current = current.astimezone(timezone.utc)
+        last_close = closed[-1].close_date or closed[-1].open_date
+        if last_close is not None:
+            if last_close.tzinfo is None:
+                last_close = last_close.replace(tzinfo=timezone.utc)
+            else:
+                last_close = last_close.astimezone(timezone.utc)
+            if current - last_close >= timedelta(minutes=float(cooldown_minutes)):
+                return 0
+
     streak = 0
     for trade in closed:
         if (trade.realized_profit or Decimal("0")) <= 0:

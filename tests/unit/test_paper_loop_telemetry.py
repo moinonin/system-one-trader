@@ -118,6 +118,9 @@ def test_loop_opens_calibrated_signal_and_renders_periodic_report(tmp_path: Path
             # disable the grace so the telemetry test can observe a real
             # Position Head decision on the next closed bar.
             min_hold_minutes=0.0,
+            # These tests exercise telemetry, not the trained-horizon gate.
+            min_position_eval_minutes=0.0,
+            position_exit_confirmations=1,
         ),
         risk_limits=RiskLimits(),
         database=db,

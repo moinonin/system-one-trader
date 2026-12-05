@@ -15,6 +15,10 @@ class RiskLimits(BaseModel):
     max_daily_loss_pct: float = Field(default=2.0, ge=0.0)
     max_drawdown_pct: float = Field(default=10.0, ge=0.0)
     max_consecutive_losses: int = Field(default=5, ge=0)
+    # After the streak limit is reached, entries stay blocked until the most
+    # recent loss is older than this cool-down.  A zero value keeps the legacy
+    # behaviour (the streak can only reset on a win, which deadlocks the loop).
+    max_consecutive_loss_cooldown_minutes: int = Field(default=240, ge=0)
     max_exposure_per_pair_pct: float = Field(default=10.0, ge=0)
     min_confidence: float = Field(default=0.48, ge=0.0, le=1.0)
     min_expected_return: float = Field(default=0.0)

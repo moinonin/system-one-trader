@@ -68,15 +68,19 @@ code defaults. Physics/SL/TP/Kelly overrides live in `config/physics.yaml` and
 | `config/physics.yaml` | Runtime-tunable first-principles SL/TP/Kelly + entry gates (hot-reloaded) |
 | `config/development.yaml` / `production.yaml` | Profile overlays on top of `default.yaml` |
 | `config/hyperliquid.yaml` | Hyperliquid profile (wallet credentials, vault routing) — activate with `SYSTEM1_ENVIRONMENT=hyperliquid` |
+| [docs/ONLINE_CALIBRATION.md](docs/ONLINE_CALIBRATION.md) | Online calibration triggers, GRG early-warning thresholds, request format, operator runbook |
 | `.env` | Secrets only (`SYSTEM1_EXCHANGE__API_KEY`, `SYSTEM1_EXCHANGE__API_SECRET`, `SYSTEM1_EXCHANGE__WALLET_ADDRESS`, `SYSTEM1_EXCHANGE__PRIVATE_KEY`, `TYPESAFE_API_KEY`) — never committed |
 
 ### Exchange connections
 
-Bybit is the default (`exchange.name: bybit`, `apiKey`/`apiSecret` from env).
-Hyperliquid is supported as a profile — it does not use API keys at all: ccxt
-signs every request with an EVM wallet, so the credential pair is
-`wallet_address` + `private_key`, and vault trading routes through
-`ccxt_config.options.vaultAddress`:
+Bybit is the `config/default.yaml` default (`exchange.name: bybit`,
+`apiKey`/`apiSecret` from env). This repository's `Makefile` now defaults the
+**profile** to Hyperliquid (`ENVIRONMENT ?= hyperliquid`); use
+`ENVIRONMENT=development` to go back to the Bybit/development profile.
+
+Hyperliquid does not use API keys at all: ccxt signs every request with an EVM
+wallet, so the credential pair is `wallet_address` + `private_key`, and vault
+trading routes through `ccxt_config.options.vaultAddress`:
 
 ```yaml
 exchange:
@@ -96,8 +100,12 @@ exchange:
 ```
 
 ```bash
-SYSTEM1_ENVIRONMENT=hyperliquid make trade-start
+make trade-start                      # Makefile default: Hyperliquid profile
+make trade-start ENVIRONMENT=development   # switch back to Bybit/development
 ```
+
+Credentials are only required for live mode. Paper mode needs no wallet key:
+it reads Hyperliquid's public mainnet feed.
 
 Freqtrade-style camelCase keys (`walletAddress`, `privatekey`) are accepted as
 aliases. Hyperliquid perps are USDC-margined, so the default `BTC/USDC:USDC`
