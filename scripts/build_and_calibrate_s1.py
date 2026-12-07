@@ -259,6 +259,24 @@ CORPUS_DB_SPECS: list[dict[str, Any]] = [
         "path": REPO_ROOT / "data" / "ledgers" / "backtest313c_full.sqlite",
         "strategy": "Strategy313rl",
     },
+    {
+        # Strategy312rl backtest export backtest-result-2026-12-05_09-31-08
+        # (2021-01 -> 2026-08, 7 Binance USDT perps, 15m, 14,498 trades), native
+        # 5.5 bps/side. ALL exit reasons kept. Same strategy family as the live
+        # `binance` corpus. Reconstructed by scripts/reconstruct_ft_backtest.py
+        # (--strategy Strategy312rl --exchange backtest312 --fee 0.00055
+        # --timeframe 15m) and reconciled with `s1 backtest reconcile`.
+        "exchange": "backtest312",
+        "path": REPO_ROOT / "data" / "ledgers" / "backtest312_full.sqlite",
+        "strategy": "Strategy312rl",
+    },
+    {
+        # Updated Binance dry-run ledger (2026-10-29 -> 2026-12-06, 678 closed
+        # Strategy312rl trades), used standalone for trader_s1_15m rebuild.
+        "exchange": "binance_dryrun",
+        "path": REPO_ROOT / "data" / "archives" / "tradesv3binance.sqlite",
+        "strategy": "Strategy312rl",
+    },
 ]
 
 
@@ -296,9 +314,9 @@ def parse_corpus_selection(value: str | None) -> set[str] | None:
 
 
 def corpus_cache_tag(specs: list[dict[str, Any]] | None = None) -> str:
-    """Filesystem-safe tag identifying the exact corpus definition (per-strategy)."""
+    """Filesystem-safe tag identifying the exact corpus definition (per-exchange & strategy)."""
     selected = specs if specs is not None else CORPUS_DB_SPECS
-    parts = [str(s["strategy"]).lower() for s in selected]
+    parts = [f"{s['exchange']}_{s['strategy']}".lower() for s in selected]
     tag = "_".join(re.sub(r"[^a-z0-9]+", "", p) for p in parts)
     return tag or "corpus"
 
@@ -504,6 +522,13 @@ def _fetch_klines_one(
     return bars[:MAX_WINDOW_BARS]
 
 
+def _window_covers_trade(window: list[list[float]], open_ms: int) -> bool:
+    """Verify a cached candle window actually covers this trade's entry timestamp."""
+    if not window or len(window) < 10:
+        return False
+    return float(window[0][0]) <= float(open_ms) <= float(window[-1][0])
+
+
 def fetch_or_load_candles(
     trades: list[dict[str, Any]],
     cache_path: Path,
@@ -514,19 +539,20 @@ def fetch_or_load_candles(
         cached = json.loads(cache_path.read_text())
         # Resolve corpus uids against the cache. Uids embed the corpus label
         # ("backtest313_12"); the same underlying trades may be relabelled
-        # ("backtest313f5_12"), so fall back to matching the trade-id suffix.
+        # ("backtest313f5_12"), so fall back to matching the trade-id suffix
+        # ONLY when the cached window actually covers the trade's open_ms.
         suffix_index: dict[str, str] = {}
         for key, window in cached.items():
             _, _, tail = key.partition("_")
             suffix_index.setdefault(tail, key)
         for tr in trades:
             uid = tr["uid"]
-            if uid in cached:
+            if uid in cached and _window_covers_trade(cached[uid], tr["open_ms"]):
                 resolved[uid] = cached[uid]
                 continue
             _, _, tail = uid.partition("_")
             alt = suffix_index.get(tail)
-            if alt is not None:
+            if alt is not None and _window_covers_trade(cached[alt], tr["open_ms"]):
                 resolved[uid] = cached[alt]
         if len(resolved) >= int(0.8 * len(trades)):
             print(

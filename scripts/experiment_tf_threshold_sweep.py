@@ -195,9 +195,9 @@ def _summarize_rets(
     std_ret = float(np.std(taken_rets)) if n_taken > 1 else 0.0
     sharpe_like = (float(np.mean(taken_rets)) / (std_ret + 1e-4) * np.sqrt(n_taken)) if n_taken else 0.0
 
-    # Evaluate DualObjectiveSGOHyperOptLoss on USDT profit stream
+    # Evaluate DualObjectiveSGOHyperOptLoss on USDT profit stream (fixed K=10)
     profits_usdt = [r * STAKE_USDT for r in taken_rets]
-    grg_res = evaluate_dual_objective_loss(profits_usdt, chunk_size=10, adaptive_chunk=True)
+    grg_res = evaluate_dual_objective_loss(profits_usdt, chunk_size=10)
 
     return {
         "conf_thr": c_thr,

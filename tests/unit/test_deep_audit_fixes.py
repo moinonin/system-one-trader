@@ -382,6 +382,36 @@ def test_fit_overlay_shrinks_overconfident_probabilities() -> None:
     assert overlay.is_active(now_ms=1_700_100_000_001)
 
 
+def test_fit_overlay_clamps_unreachable_probability_floor() -> None:
+    """A floor above the entry head's maximum blocks every trade forever."""
+    from system1.monitoring.auto_calibration import fit_calibration_overlay
+
+    monitor = OnlineCalibrationMonitor(window_size=40, min_samples=12)
+    observations = []
+    # A perfect-but-overconfident window: win_rate 1.0 would pick floor 0.45,
+    # but this model's entry head caps probability_profitable at 0.3867.
+    for i in range(20):
+        obs = _calibration_obs(i, predicted=0.30, won=True)
+        observations.append(obs)
+        status = monitor.push(obs)
+
+    assert status.recalibration_required
+
+    clamped = fit_calibration_overlay(
+        observations,
+        status,
+        now_ms=1_700_100_000_000,
+        entry_prob_ceiling=0.3867,
+    )
+    unclamped = fit_calibration_overlay(
+        observations, status, now_ms=1_700_100_000_000
+    )
+
+    assert unclamped.entry_prob_floor == pytest.approx(0.45)
+    assert clamped.entry_prob_floor < 0.3867
+    assert clamped.entry_prob_floor == pytest.approx(0.3867 * 0.98)
+
+
 def test_auto_calibrator_waits_for_twelve_trades_and_cools_down(tmp_path: Path) -> None:
     from system1.monitoring.auto_calibration import AutoCalibrator
 
@@ -483,6 +513,48 @@ def test_loop_applies_calibration_overlay_floor(tmp_path: Path) -> None:
     assert loop.decisions == 1
 
 
+def test_loop_clamps_unreachable_overlay_floor_at_runtime(tmp_path: Path) -> None:
+    """An old on-disk overlay above the head cap must not deadlock the loop."""
+    import json
+
+    from system1.monitoring.auto_calibration import CalibrationOverlay
+
+    overlay_path = tmp_path / "overlay.json"
+    overlay_path.write_text(
+        json.dumps(
+            CalibrationOverlay(
+                platt_a=1.0,
+                platt_b=0.0,
+                expected_return_scale=1.0,
+                stake_multiplier=1.0,
+                entry_prob_floor=0.80,
+                fitted_at_ms=1,
+                expires_at_ms=9_999_999_999_999,
+                n_samples=20,
+                reasons=("CALIBRATION_ECE_DRIFT",),
+            ).to_dict()
+        ),
+        encoding="utf-8",
+    )
+    model = _LongThenExitModel()
+    model.metadata = {"entry_prof_iso_max": 0.60}  # type: ignore[attr-defined]
+    loop = _loop(
+        tmp_path,
+        model,
+        auto_calibration_overlay_path=str(overlay_path),
+        auto_rebuild_artifact=False,
+    )
+
+    import asyncio
+
+    asyncio.run(loop.process_candles(SYMBOL, "15m", _candles()))
+
+    # Floor 0.80 is impossible for a head capped at 0.60. The clamp lowers the
+    # effective floor to 0.588, so the 0.60 entry is allowed instead of
+    # deadlocked.
+    assert loop.opened == 1
+
+
 def test_loop_scales_stake_with_calibration_overlay(tmp_path: Path) -> None:
     import json
 
@@ -523,4 +595,57 @@ def test_loop_scales_stake_with_calibration_overlay(tmp_path: Path) -> None:
 
         trade = TradeRepository(session).get_open(SYMBOL)[0]
         assert float(trade.stake_amount) == pytest.approx(50.0)
+
+
+def test_mixed_naive_and_aware_datetimes_do_not_crash_snapshot_or_exposure(tmp_path: Path) -> None:
+    """SQLite returns naive datetimes while utcnow() returns aware ones."""
+    from system1.risk.exposure import daily_loss
+
+    naive_dt = datetime(2026, 12, 5, 8, 45, 0)
+    aware_dt = datetime(2026, 12, 5, 9, 0, 0, tzinfo=timezone.utc)
+    trades = [
+        _closed_trade(-10.0, naive_dt),
+        _closed_trade(-5.0, aware_dt),
+    ]
+    assert daily_loss(trades, "2026-12-05") == pytest.approx(15.0)
+    assert consecutive_losses(trades, now=aware_dt, cooldown_minutes=600) == 2
+
+    model = _DoNothingModel()
+    loop = _loop(tmp_path, model)
+    with loop.database.session() as session:
+        from system1.persistence.repositories.trade_repository import TradeRepository
+
+        repo = TradeRepository(session)
+        t1 = repo.create(
+            trade_id="t-naive",
+            exchange="bybit",
+            symbol=SYMBOL,
+            timeframe="15m",
+            side="long",
+            entry_price=Decimal("100.0"),
+            quantity=Decimal("1.0"),
+            stake_amount=Decimal("100.0"),
+            open_date=naive_dt,
+        )
+        t1.is_open = False
+        t1.close_date = naive_dt
+        t1.realized_profit = Decimal("-10.0")
+        t2 = repo.create(
+            trade_id="t-aware",
+            exchange="bybit",
+            symbol=SYMBOL2,
+            timeframe="15m",
+            side="long",
+            entry_price=Decimal("100.0"),
+            quantity=Decimal("1.0"),
+            stake_amount=Decimal("100.0"),
+            open_date=aware_dt,
+        )
+        t2.is_open = False
+        t2.close_date = aware_dt
+        t2.realized_profit = Decimal("-5.0")
+        session.flush()
+        snap = loop._account_snapshot(repo, SYMBOL)
+        assert float(snap["realized"]) == pytest.approx(-15.0)
+
 

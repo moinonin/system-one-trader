@@ -6,7 +6,7 @@ import json
 import os
 import time
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from decimal import Decimal
 from pathlib import Path
@@ -36,6 +36,7 @@ from system1.monitoring import (
     CalibrationObservation,
     CalibrationOverlay,
     OnlineCalibrationMonitor,
+    clamp_entry_prob_floor,
     load_overlay,
 )
 from system1.persistence.database import Database, build_database
@@ -63,6 +64,15 @@ def _utcnow() -> datetime:
     return datetime.now(timezone.utc)
 
 
+def _utc_dt(dt: datetime | None) -> datetime:
+    """Normalize SQLite naive datetimes and aware datetimes to UTC."""
+    if dt is None:
+        return datetime.min.replace(tzinfo=timezone.utc)
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
 def _decimal(value: Any) -> Decimal:
     return Decimal(str(value))
 
@@ -78,8 +88,29 @@ def _timeframe_to_minutes(timeframe: str) -> float:
     return 15.0
 
 
+def _entry_probability_ceiling(model: System1Model) -> float | None:
+    """Highest ``probability_profitable`` the loaded entry head can emit.
+
+    The artifact records this as ``entry_prof_iso_max`` in its metadata.  The
+    calibration overlay uses it to keep its probability floor attainable; a
+    floor above this value would silently block every entry.
+    """
+    for candidate in (model, getattr(model, "_model", None)):
+        metadata = getattr(candidate, "metadata", None)
+        if not isinstance(metadata, dict):
+            continue
+        value = metadata.get("entry_prof_iso_max")
+        try:
+            ceiling = float(value)  # type: ignore[arg-type]
+        except (TypeError, ValueError):
+            continue
+        if 0.0 < ceiling <= 1.0:
+            return ceiling
+    return None
+
+
 def _age_str(open_date: datetime) -> str:
-    dt = open_date if open_date.tzinfo is not None else open_date.replace(tzinfo=timezone.utc)
+    dt = _utc_dt(open_date)
     mins = max(0, int((_utcnow() - dt).total_seconds() // 60))
     if mins < 60:
         return f"{mins}m"
@@ -215,11 +246,23 @@ class PaperTradingLoop:
         # Live calibration overlay: a Platt map plus conservative sizing fitted
         # to closed-trade outcomes.  It survives restarts and expires on its
         # own so a bad window cannot lock entries out forever.
+        self.entry_prob_ceiling = _entry_probability_ceiling(model)
         self.calibration_overlay: CalibrationOverlay = (
             load_overlay(self.config.auto_calibration_overlay_path)
             if self.config.auto_calibration_enabled
             else CalibrationOverlay()
         )
+        if self.calibration_overlay.is_active() and self.entry_prob_ceiling is not None:
+            # Repair an already-persisted floor that is unreachable for this
+            # head (the 2026-12-06 0.45-vs-0.3867 deadlock) so a restart takes
+            # effect immediately instead of waiting for the overlay to expire.
+            self.calibration_overlay = replace(
+                self.calibration_overlay,
+                entry_prob_floor=clamp_entry_prob_floor(
+                    self.calibration_overlay.entry_prob_floor,
+                    self.entry_prob_ceiling,
+                ),
+            )
         model_dir = getattr(model, "model_dir", None) or self.config.auto_rebuild_model_dir
         self.auto_calibrator = AutoCalibrator(
             overlay_path=self.config.auto_calibration_overlay_path,
@@ -232,6 +275,7 @@ class PaperTradingLoop:
             rebuild_cooldown_s=self.config.auto_rebuild_cooldown_s,
             rebuild_min_new_observations=self.config.auto_rebuild_min_new_observations,
             rebuild_timeout_s=self.config.auto_rebuild_timeout_s,
+            entry_prob_ceiling=self.entry_prob_ceiling,
         )
         self.last_auto_calibration: dict[str, Any] | None = None
         self._calibration_tasks: set[asyncio.Task] = set()
@@ -406,12 +450,7 @@ class PaperTradingLoop:
                 for t in all_trades
                 if not t.is_open
                 and t.close_date is not None
-                and (
-                    t.close_date.replace(tzinfo=timezone.utc)
-                    if t.close_date.tzinfo is None
-                    else t.close_date.astimezone(timezone.utc)
-                ).date()
-                == today
+                and _utc_dt(t.close_date).date() == today
             ),
             Decimal("0"),
         )
@@ -419,7 +458,7 @@ class PaperTradingLoop:
         peak = running
         for trade in sorted(
             (t for t in all_trades if not t.is_open),
-            key=lambda t: t.close_date or t.open_date,
+            key=lambda t: _utc_dt(t.close_date or t.open_date),
         ):
             running += trade.realized_profit or Decimal("0")
             peak = max(peak, running)
@@ -462,7 +501,10 @@ class PaperTradingLoop:
             updates["recommended_stake"] = round(
                 float(decision.recommended_stake) * overlay.stake_multiplier, 2
             )
-            if calibrated < overlay.entry_prob_floor:
+            calibration_floor = clamp_entry_prob_floor(
+                overlay.entry_prob_floor, self.entry_prob_ceiling
+            )
+            if calibrated < calibration_floor:
                 updates["action"] = "DO_NOTHING"
                 updates["expected_return"] = 0.0
                 updates["recommended_stake"] = 0.0
@@ -762,11 +804,7 @@ class PaperTradingLoop:
         self._trade_extrema[trade.id] = (mfe_pct, mae_pct)
         mfe_giveback_pct = max(0.0, mfe_pct - max(0.0, unrealized_pct))
 
-        opened_at = (
-            trade.open_date
-            if trade.open_date.tzinfo is not None
-            else trade.open_date.replace(tzinfo=timezone.utc)
-        )
+        opened_at = _utc_dt(trade.open_date)
         elapsed_minutes = max(0.0, (_utcnow() - opened_at).total_seconds() / 60.0)
         tf_mins = _timeframe_to_minutes(trade.timeframe)
 

@@ -406,7 +406,13 @@ class SystemOneTraderModel:
         except Exception:
             grg = None
 
-        for c_thr in (0.30, 0.35, 0.40, 0.45, 0.48, 0.55):
+        grg_chunk_size = 10
+        grg_min_chunks = 5
+        grg_min_trades = grg_chunk_size * grg_min_chunks
+        use_grg = grg is not None and len(X_val) >= grg_min_trades
+        min_trades_required = grg_min_trades if use_grg else 4
+
+        for c_thr in (0.15, 0.18, 0.20, 0.22, 0.25, 0.28, 0.30, 0.35, 0.40, 0.45, 0.48, 0.55):
             for p_thr in (0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50):
                 for m_exp in (-0.002, 0.0, 0.0005, 0.0010):
                     active = (
@@ -415,15 +421,19 @@ class SystemOneTraderModel:
                         & (exp_ret_arr >= m_exp)
                     )
                     n_taken = int(np.sum(active))
-                    if n_taken < 4:
+                    if n_taken < min_trades_required:
                         continue
                     aligned_ret = pred_dir[active] * realized_ret_val[active] - fee
+                    if not np.all(np.isfinite(aligned_ret)):
+                        continue
 
-                    if grg is not None:
+                    if use_grg:
                         profits_usdt = aligned_ret * 100.0
-                        eff_k = 10 if n_taken >= 20 else max(2, n_taken // 2)
-                        m_chunks = n_taken // eff_k
-                        units = [profits_usdt[i * eff_k : (i + 1) * eff_k] for i in range(m_chunks)]
+                        m_chunks = n_taken // grg_chunk_size
+                        units = [
+                            profits_usdt[i * grg_chunk_size : (i + 1) * grg_chunk_size]
+                            for i in range(m_chunks)
+                        ]
                         gm = grg.calculate_moment_sgo_metrics(units, utility_power=1.1, ideal_alpha=-1.0)
                         norm_alpha = float(gm.get("norm_alpha_s_sil", gm.get("normalized_alpha_s_sil", 1.0)))
                         rho_pn_sq = float(gm.get("rho_pn_sq", 1.0))
@@ -435,6 +445,9 @@ class SystemOneTraderModel:
                         norm_alpha = 0.0
                         rho_pn_sq = 0.0
 
+                    if not np.isfinite(loss):
+                        continue
+
                     if loss < best_loss:
                         best_loss = loss
                         best_thr = c_thr
@@ -444,6 +457,7 @@ class SystemOneTraderModel:
                             "val_grg_loss": round(loss, 3),
                             "val_norm_alpha_s_sil": round(norm_alpha, 4),
                             "val_rho_pn_sq": round(rho_pn_sq, 4),
+                            "val_trades_taken": n_taken,
                         }
 
         self.entry_conf_threshold = best_thr

@@ -37,13 +37,18 @@ def compute_equity(
     return equity, exposure, unrealized, realized
 
 
-def daily_loss(trades: Sequence[Trade], since: str) -> Decimal:
-    from datetime import datetime, timezone
+def _as_utc(dt: datetime) -> datetime:
+    """Normalize naive SQLite datetimes and aware datetimes to UTC."""
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
 
-    start = datetime.fromisoformat(since).replace(tzinfo=timezone.utc)
+
+def daily_loss(trades: Sequence[Trade], since: str) -> Decimal:
+    start = _as_utc(datetime.fromisoformat(since))
     loss = Decimal("0")
     for trade in trades:
-        if not trade.is_open and trade.close_date and trade.close_date >= start:
+        if not trade.is_open and trade.close_date and _as_utc(trade.close_date) >= start:
             pnl = trade.realized_profit or Decimal("0")
             if pnl < 0:
                 loss += abs(pnl)
@@ -73,23 +78,15 @@ def consecutive_losses(
     window instead of requiring an operator restart.
     """
     closed = [t for t in trades if not t.is_open]
-    closed.sort(key=lambda t: t.close_date or t.open_date or utcnow())
+    closed.sort(key=lambda t: _as_utc(t.close_date or t.open_date or utcnow()))
     if not closed:
         return 0
 
     if cooldown_minutes is not None and cooldown_minutes > 0:
-        current = now or datetime.now(timezone.utc)
-        if current.tzinfo is None:
-            current = current.replace(tzinfo=timezone.utc)
-        else:
-            current = current.astimezone(timezone.utc)
+        current = _as_utc(now or datetime.now(timezone.utc))
         last_close = closed[-1].close_date or closed[-1].open_date
         if last_close is not None:
-            if last_close.tzinfo is None:
-                last_close = last_close.replace(tzinfo=timezone.utc)
-            else:
-                last_close = last_close.astimezone(timezone.utc)
-            if current - last_close >= timedelta(minutes=float(cooldown_minutes)):
+            if current - _as_utc(last_close) >= timedelta(minutes=float(cooldown_minutes)):
                 return 0
 
     streak = 0

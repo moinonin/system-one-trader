@@ -62,7 +62,7 @@ trading:
     - TAO/USDC:USDC
 
 system1:
-  model: trader_s1_15m
+  model: trader_s1_15m_binance677
   # Model-level confidence gate.  A decision whose confidence is below this
   # value is treated as an abstention (DO_NOTHING) by the inference engine.
   # Applied identically by the live trading loop and the backtest engine.
@@ -108,7 +108,7 @@ risk:
   # Self-healing cool-down: once the streak limit is hit, entries resume only
   # after the most recent loss is older than this window. 0 keeps the legacy
   # deadlocking behaviour (streak resets only on a win).
-  max_consecutive_loss_cooldown_minutes: 240
+  max_consecutive_loss_cooldown_minutes: 30
   max_exposure_per_pair_pct: 10.0
   # Risk-engine gate: the minimum confidence an existing entry signal must
   # carry to be approved for execution.  Lower it to allow lower-confidence

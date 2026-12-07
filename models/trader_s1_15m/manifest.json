@@ -219,10 +219,10 @@
     "holdout_s1_realized_profit_factor": 1.393,
     "holdout_policy": "dominant_directional_side",
     "holdout_round_trip_cost": 0.0015,
-    "elapsed_sec": 19.78,
+    "elapsed_sec": 24.58,
     "provenance": {
-      "built_at_utc": "2026-12-05T07:59:58+00:00",
-      "git_sha": "231a09c814d566b45f364c3f9c4a41164bb3feea-dirty",
+      "built_at_utc": "2026-12-05T13:50:24+00:00",
+      "git_sha": "4cbc1f4349188d535b2c6c23fc6eb331038af596-dirty",
       "python_version": "3.11.13",
       "libraries": {
         "numpy": "2.4.6",

@@ -67,6 +67,35 @@ def _sigmoid(value: float) -> float:
     return z / (1.0 + z)
 
 
+# A probability floor must stay below the maximum the entry head can emit.
+# Otherwise the floor is unreachable and silently blocks every trade until the
+# overlay expires (2026-12-06 audit: floor 0.45 vs head cap 0.3867).
+OVERLAY_FLOOR_HEADROOM = 0.98
+
+
+def clamp_entry_prob_floor(
+    entry_prob_floor: float,
+    entry_prob_ceiling: float | None,
+) -> float:
+    """Cap a floor at the calibrated entry head's attainable maximum.
+
+    ``entry_prob_ceiling`` is the highest ``probability_profitable`` the model
+    can emit (for example the manifest's ``entry_prof_iso_max``).  A floor at
+    or above that value can never be cleared, so keep a small headroom below
+    it.  ``None`` disables the clamp for models that do not expose a ceiling.
+    """
+    floor = float(entry_prob_floor)
+    if entry_prob_ceiling is None:
+        return floor
+    try:
+        ceiling = float(entry_prob_ceiling)
+    except (TypeError, ValueError):
+        return floor
+    if not 0.0 < ceiling <= 1.0:
+        return floor
+    return min(floor, max(0.0, ceiling * OVERLAY_FLOOR_HEADROOM))
+
+
 @dataclass(frozen=True)
 class CalibrationOverlay:
     """Runtime calibration map + conservative sizing policy.
@@ -180,6 +209,7 @@ def fit_calibration_overlay(
     now_ms: int,
     ttl_s: float = 86_400.0,
     min_samples: int = 12,
+    entry_prob_ceiling: float | None = None,
 ) -> CalibrationOverlay:
     """Build an :class:`CalibrationOverlay` from the rolling live window."""
     if status.n_observations < min_samples or not status.recalibration_required:
@@ -211,7 +241,10 @@ def fit_calibration_overlay(
 
     win_rate = float(status.rolling_win_rate)
     stake_multiplier = min(1.0, max(0.25, win_rate / 0.5))
-    entry_prob_floor = min(0.45, max(0.25, win_rate))
+    entry_prob_floor = clamp_entry_prob_floor(
+        min(0.45, max(0.25, win_rate)),
+        entry_prob_ceiling,
+    )
 
     return CalibrationOverlay(
         platt_a=round(platt_a, 6),
@@ -270,6 +303,7 @@ class AutoCalibrator:
         rebuild_cooldown_s: float = 21_600.0,
         rebuild_min_new_observations: int = 6,
         rebuild_timeout_s: float = 1_800.0,
+        entry_prob_ceiling: float | None = None,
     ) -> None:
         self.overlay_path = Path(overlay_path)
         self.audit_path = Path(audit_path)
@@ -281,6 +315,7 @@ class AutoCalibrator:
         self.rebuild_cooldown_s = float(rebuild_cooldown_s)
         self.rebuild_min_new_observations = max(1, int(rebuild_min_new_observations))
         self.rebuild_timeout_s = float(rebuild_timeout_s)
+        self.entry_prob_ceiling = entry_prob_ceiling
         self._last_overlay_ms: int | None = None
         self._last_rebuild_ms: int | None = None
         self._observations_at_last_rebuild: int = 0
@@ -351,6 +386,7 @@ class AutoCalibrator:
             status,
             now_ms=now_ms,
             ttl_s=self.overlay_ttl_s,
+            entry_prob_ceiling=self.entry_prob_ceiling,
         )
         save_overlay(overlay, self.overlay_path)
         self._last_overlay_ms = now_ms
@@ -521,6 +557,7 @@ __all__ = [
     "AutoCalibrationResult",
     "AutoCalibrator",
     "CalibrationOverlay",
+    "clamp_entry_prob_floor",
     "fit_calibration_overlay",
     "load_overlay",
     "save_overlay",
