@@ -319,6 +319,12 @@ class AutoCalibrator:
         self._last_overlay_ms: int | None = None
         self._last_rebuild_ms: int | None = None
         self._observations_at_last_rebuild: int = 0
+        # Observation count the last fitted overlay was trained on.  A refit
+        # without new closed trades would rebuild the identical map and, worse,
+        # re-arm a blocking overlay past its TTL (which is the designed escape
+        # hatch when a frozen window keeps vetoing entries).  -1 = nothing
+        # fitted yet, so the first fit only needs the ready conditions below.
+        self._observations_at_last_overlay: int = -1
         self._load_audit()
 
     # -- audit ------------------------------------------------------------
@@ -333,6 +339,10 @@ class AutoCalibrator:
         rebuild = payload.get("rebuild") or {}
         self._last_overlay_ms = overlay.get("fitted_at_ms")
         self._last_rebuild_ms = rebuild.get("attempted_at_ms")
+        try:
+            self._observations_at_last_overlay = int(overlay.get("n_samples") or 0)
+        except (TypeError, ValueError):
+            pass
         self._observations_at_last_rebuild = int(
             rebuild.get("n_observations", 0) or 0
         )
@@ -380,6 +390,17 @@ class AutoCalibrator:
                 overlay=current,
                 detail="overlay cool-down",
             )
+        if status.n_observations <= self._observations_at_last_overlay:
+            # The window has not produced a new closed trade since the last
+            # fit: refitting would reproduce the identical overlay.  This skip
+            # is what lets an expired overlay stay expired (and trading
+            # resume) while zero trades keep the window frozen; a new closed
+            # trade raises the count and re-enables the fit.
+            return AutoCalibrationResult(
+                triggered=False,
+                overlay=current,
+                detail="no new observations since last overlay",
+            )
 
         overlay = fit_calibration_overlay(
             observations,
@@ -390,6 +411,7 @@ class AutoCalibrator:
         )
         save_overlay(overlay, self.overlay_path)
         self._last_overlay_ms = now_ms
+        self._observations_at_last_overlay = int(status.n_observations)
         rebuild_scheduled = self.should_rebuild(now_ms, status.n_observations)
         self._write_audit(overlay=overlay)
         logger.warning(

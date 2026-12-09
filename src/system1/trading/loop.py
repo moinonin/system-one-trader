@@ -163,6 +163,14 @@ class TradingConfig:
     auto_calibration_audit_path: str = "data/calibration/auto_calibration.json"
     auto_calibration_overlay_ttl_s: float = 86_400.0
     auto_calibration_cooldown_s: float = 3_600.0
+    # Calibration self-check cadence.  Historically the overlay was refitted
+    # only inside the trade-close path, so with zero open trades a flagged
+    # drift window could never re-run the fit check and a missed refit (loop
+    # restart, swallowed exception) was never caught up.  The loop now re-runs
+    # the check on this timer too; the calibrator itself still refuses to fit
+    # without NEW closed-trade observations, so a frozen window cannot re-arm
+    # a blocking overlay past its TTL (TTL expiry stays the escape hatch).
+    calibration_check_interval_s: float = 900.0
     auto_rebuild_artifact: bool = False
     auto_rebuild_cooldown_s: float = 21_600.0
     auto_rebuild_min_new_observations: int = 6
@@ -278,6 +286,7 @@ class PaperTradingLoop:
             entry_prob_ceiling=self.entry_prob_ceiling,
         )
         self.last_auto_calibration: dict[str, Any] | None = None
+        self._last_calibration_check_mono: float = 0.0
         self._calibration_tasks: set[asyncio.Task] = set()
         # Bars on which a position was closed.  A close and a fresh entry on
         # the same closed bar would churn trades inside one bar and bypass the
@@ -348,6 +357,7 @@ class PaperTradingLoop:
                         await self.process_candles(symbol, timeframe, candles)
                 self.iterations += 1
                 self._heartbeat("running")
+                self._maybe_periodic_calibration()
                 now_mono = time.monotonic()
                 trade_changed = (self.opened != prev_opened) or (self.closed != prev_closed)
                 report_due = (
@@ -371,6 +381,33 @@ class PaperTradingLoop:
                 )
                 self._heartbeat("degraded")
                 await asyncio.sleep(self.config.poll_interval_seconds)
+
+    def _maybe_periodic_calibration(self) -> None:
+        """Re-run the calibration fit check on a timer, not only on trade close.
+
+        Catches up a refit the trade-close path missed (loop restart, swallowed
+        exception) and keeps the overlay lifecycle moving while no trades
+        close.  Never calls ``calibration_monitor.push`` here: pushing would
+        replay a stale alpha into the GRG early-warning state machine.  The
+        auto-calibrator refuses to fit without new closed-trade observations,
+        so this cannot re-arm a blocking overlay from a frozen window.
+        """
+        now_mono = time.monotonic()
+        if (
+            self._last_calibration_check_mono
+            and (now_mono - self._last_calibration_check_mono)
+            < self.config.calibration_check_interval_s
+        ):
+            return
+        self._last_calibration_check_mono = now_mono
+        if not self.config.auto_calibration_enabled:
+            return
+        status = self.calibration_status
+        if status is None:
+            return
+        now_ms = int(_utcnow().timestamp() * 1000)
+        with self.database.session() as session:
+            self._run_auto_calibration(session, status, now_ms)
 
     async def process_candles(
         self, symbol: str, timeframe: str, candles: list[list[float]]

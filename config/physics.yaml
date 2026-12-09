@@ -43,13 +43,20 @@ entry:
   # GO_LONG/GO_SHORT or abstains (DO_NOTHING).  They are independent of
   # config/default.yaml risk.min_confidence, which is the risk-engine gate
   # applied to a signal the model already produced.
-  # Production GRG-calibrated thresholds (restored after loose execution test).
-  conf_threshold_override: 0.40
-  # Was 0.35, but the OOF-refitted entry profitability isotonic tops out near
-  # 0.33-0.40 on this corpus, so a 0.35 gate rejected every bar.  0.25 is the
-  # validated cut selected by the walk-forward sweep.
-  min_prob_profitable_override: 0.25
-  min_expected_return_override: 0.001
+  #
+  # All three overrides are null: each deployed artifact's OWN manifest gates
+  # govern (trader_s1/model.py falls back to the manifest when an override is
+  # null).  Pinning numbers here shadows whichever head is deployed and goes
+  # stale on every model swap — the 2026-12-07..08 outage: these 0.40/0.25/0.001
+  # values were calibrated for the retired trader_s1_15m head, while the
+  # deployed trader_s1_15m_binance677 head (manifest 0.15/0.15/-0.002) emitted
+  # directional confidence 0.19-0.22, so every entry was vetoed for ~38h with
+  # reason LOW_EDGE_NO_TRADE.  To pin a deliberate experiment, copy this file,
+  # edit the copy, and point TRADER_S1_PHYSICS_CONFIG at it (the live loop
+  # hot-reloads this file).
+  conf_threshold_override: null
+  min_prob_profitable_override: null
+  min_expected_return_override: null
   # Bayes directional prior adjustment (tau=0.75) for the Oct-Nov 2026 bear-market
   # training imbalance (64 GO_LONG vs 167 GO_SHORT hard labels; 0.143 vs 0.236 soft):
   # adds +delta/2 to GO_LONG logit and -delta/2 to GO_SHORT logit while keeping

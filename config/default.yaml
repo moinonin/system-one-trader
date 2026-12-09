@@ -68,7 +68,11 @@ system1:
   # Applied identically by the live trading loop and the backtest engine.
   # This is NOT the same as risk.min_confidence below: that one is the
   # risk-engine gate applied to a signal the model already produced.
-  confidence_threshold: 0.40  # production calibrated threshold
+  # Keep in sync with the deployed artifact's manifest entry_conf_threshold
+  # (0.15 for trader_s1_15m_binance677): the previous 0.40 was calibrated for
+  # the retired trader_s1_15m head and, stacked on top of it, vetoed 100% of
+  # entries 2026-12-07..08 (live dir_conf 0.19-0.22).
+  confidence_threshold: 0.15
   # Per-inference wall-clock budget.  100 ms was too tight for the
   # multi-symbol live loop under CPU contention and produced recurring
   # "inference exceeded configured timeout" errors; 1000 ms matches the
@@ -113,7 +117,11 @@ risk:
   # Risk-engine gate: the minimum confidence an existing entry signal must
   # carry to be approved for execution.  Lower it to allow lower-confidence
   # signals through (see `s1 risk configure --set-min-confidence`).
-  min_confidence: 0.40  # production calibrated threshold
+  # Backstop at the deployed head's manifest entry_conf_threshold (0.15 for
+  # trader_s1_15m_binance677): the previous 0.40 belonged to the retired
+  # trader_s1_15m calibration and rejected every signal the current head can
+  # emit (live dir_conf 0.19-0.22), freezing trading 2026-12-07..08.
+  min_confidence: 0.15
   min_expected_return: 0.0
   min_reward_risk: 1.0
   min_available_balance: 0.0

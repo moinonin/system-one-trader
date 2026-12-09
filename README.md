@@ -121,8 +121,8 @@ market the venue does not list.
 | `trading.default_stake` / `risk.max_stake_per_trade` | 3807.69 | Per-trade ceiling = `balance × 0.99 / 26`; the loop clips the model's Kelly-sized recommendation to it |
 | `risk.max_total_exposure_pct` | 99 | Must accommodate every slot being open at the ceiling |
 | `risk.max_order_size` | 100000 | Must be ≥ the stake ceiling or entries die on `ORDER_SIZE_EXCEEDS_LIMIT` |
-| `risk.min_confidence` / `system1.confidence_threshold` | 0.40 | Risk-engine gate / model-level abstention gate |
-| `config/physics.yaml entry.*` | conf 0.40, p_prof 0.25, exp_ret 0.001 | Model-level entry gates (hot-reloadable) |
+| `risk.min_confidence` / `system1.confidence_threshold` | 0.15 | Risk-engine gate / model-level abstention gate; keep at the deployed artifact's manifest `entry_conf_threshold` |
+| `config/physics.yaml entry.*` | overrides null | Model-level entry gates: null = the deployed artifact's own manifest-calibrated thresholds govern |
 
 **Two things that bite new users:**
 

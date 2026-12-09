@@ -449,6 +449,87 @@ def test_auto_calibrator_waits_for_twelve_trades_and_cools_down(tmp_path: Path) 
     assert second.detail == "overlay cool-down"
 
 
+def test_auto_calibrator_skips_refit_without_new_observations(tmp_path: Path) -> None:
+    """A frozen window must never refit — TTL expiry is the deadlock escape."""
+    from system1.monitoring.auto_calibration import AutoCalibrator
+
+    def _calibrator() -> AutoCalibrator:
+        return AutoCalibrator(
+            overlay_path=tmp_path / "overlay.json",
+            audit_path=tmp_path / "audit.json",
+            model_dir=tmp_path / "model",
+            rebuild_enabled=False,
+            overlay_cooldown_s=60.0,
+        )
+
+    monitor = OnlineCalibrationMonitor(window_size=40, min_samples=12)
+    calibrator = _calibrator()
+    for i in range(12):
+        status = monitor.push(_calibration_obs(i, predicted=0.90, won=False))
+    assert status.recalibration_required
+
+    fit_ms = 1_700_000_001_000
+    first = calibrator.maybe_calibrate(
+        status=status, observations=monitor.observations, now_ms=fit_ms
+    )
+    assert first.triggered is True
+
+    # Two hours later, cool-down long passed, but the window is unchanged
+    # (zero trades closed since the fit): the refit must be refused.
+    stale = calibrator.maybe_calibrate(
+        status=status, observations=monitor.observations, now_ms=fit_ms + 7_200_000
+    )
+    assert stale.triggered is False
+    assert stale.detail == "no new observations since last overlay"
+
+    # A restart reloads the audit and must honour the same guard.
+    reloaded = _calibrator()
+    still_stale = reloaded.maybe_calibrate(
+        status=status, observations=monitor.observations, now_ms=fit_ms + 7_200_000
+    )
+    assert still_stale.triggered is False
+    assert still_stale.detail == "no new observations since last overlay"
+
+    # One new closed trade re-enables the fit.
+    status = monitor.push(_calibration_obs(12, predicted=0.90, won=False))
+    assert status.n_observations == 13
+    refit = calibrator.maybe_calibrate(
+        status=status, observations=monitor.observations, now_ms=fit_ms + 7_200_000
+    )
+    assert refit.triggered is True
+
+
+def test_loop_periodic_calibration_check_runs_and_throttles(tmp_path: Path) -> None:
+    """The loop must re-run the fit check off the trade-close path, throttled."""
+    from system1.monitoring.auto_calibration import (
+        AutoCalibrationResult,
+        CalibrationOverlay,
+    )
+
+    model = _DoNothingModel()
+    loop = _loop(tmp_path, model)
+    calls: list[dict] = []
+
+    def _spy(**kwargs):
+        calls.append(kwargs)
+        return AutoCalibrationResult(
+            triggered=False, overlay=CalibrationOverlay(), detail="spy"
+        )
+
+    loop.auto_calibrator.maybe_calibrate = _spy  # type: ignore[method-assign]
+
+    loop.config.calibration_check_interval_s = 0.0
+    loop._maybe_periodic_calibration()
+    assert len(calls) == 1
+    assert calls[0]["status"] is loop.calibration_status
+    # Fresh loop, no closed trades: the monitor reports a clean window.
+    assert calls[0]["status"].recalibration_required is False
+
+    loop.config.calibration_check_interval_s = 3_600.0
+    loop._maybe_periodic_calibration()
+    assert len(calls) == 1  # throttled by the cadence
+
+
 def test_auto_calibrator_restores_artifact_when_build_fails(tmp_path: Path) -> None:
     from system1.monitoring.auto_calibration import AutoCalibrator
 

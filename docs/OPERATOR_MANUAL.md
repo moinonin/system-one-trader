@@ -175,10 +175,16 @@ when you save it — you do not need to restart. You can change:
 
 | Key | Meaning |
 | --- | --- |
-| `entry.confidence_threshold` | Minimum model confidence for a new trade. |
-| `entry.min_prob_profitable` | Minimum probability of a profitable trade. |
-| `entry.min_expected_return` | Minimum expected return. |
+| `entry.conf_threshold_override` | Minimum model confidence for a new trade. `null` (the default) uses the deployed artifact's own calibrated threshold — only override it for a deliberate, temporary experiment via `TRADER_S1_PHYSICS_CONFIG`. |
+| `entry.min_prob_profitable_override` | Minimum probability of a profitable trade. `null` uses the artifact's calibrated value. |
+| `entry.min_expected_return_override` | Minimum expected return. `null` uses the artifact's calibrated value. |
 | `entry.directional_logit_bias` | A long/short balance adjustment. |
+
+A pinned number here shadows whichever model is deployed and goes stale on
+the next model swap: in December 2026 a confidence gate calibrated for one
+head vetoed every entry of the next head for ~38 hours before anyone noticed.
+Leave the three overrides `null` unless you are running a controlled
+experiment, and re-check them after every model change.
 
 Be careful with `directional_logit_bias`. It was fitted to the data that
 trained the current model. If your markets trade long and short equally,

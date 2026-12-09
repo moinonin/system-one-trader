@@ -71,9 +71,13 @@ Related:
       over the live model.
 - [ ] Candidate metadata recorded: model version, feature version, training
       period, corpus size, holdout metrics, sweep path.
-- [ ] `config/physics.yaml` thresholds match the reviewed candidate.
+- [ ] `config/physics.yaml` entry overrides are `null` (artifact manifest
+      gates govern) or, if deliberately pinned for this candidate, match the
+      reviewed candidate's manifest.
 - [ ] `config/default.yaml` `system1.confidence_threshold` and
-      `risk.min_confidence` are consistent with the model-level gate.
+      `risk.min_confidence` are consistent with the candidate's manifest
+      `entry_conf_threshold` — a stale higher value vetoes every signal the
+      new head can emit (2026-12-07..08 outage).
 - [ ] Model registry version bumped; old artifact retained for rollback.
 
 ## 5. Paper Trading Gate
